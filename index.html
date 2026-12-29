@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Musi天命AI｜八字紫微塔羅算命 App－免費排盤、合婚、文王卦</title>
+<meta name="description" content="Musi天命AI 是結合八字排盤、紫微斗數、78張塔羅牌、文王卦、合婚配對、星座運勢、寶寶取名、解夢與水晶配對的算命 App。免費看基本命盤與運勢，完整解讀只要 NT$60，支援繁體中文、英文、日文、韓文、越南文、印尼文、泰文。">
+<meta name="keywords" content="算命,八字,八字排盤,紫微斗數,塔羅,塔羅牌,文王卦,六爻,合婚,合八字,星座運勢,寶寶取名,姓名學,解夢,水晶配對,流年運勢,每日運勢,Musi天命AI,算命App,免費算命">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Musi天命AI">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Musi天命AI｜八字紫微塔羅算命 App">
+<meta property="og:description" content="免費排盤看運勢：八字一生大運、紫微十二宮、78張塔羅、文王卦尋物應期、合婚配對，完整解讀 NT$60。">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Musi天命AI｜八字紫微塔羅算命 App">
+<meta name="twitter:description" content="免費排盤看運勢，完整解讀 NT$60。八字、紫微、塔羅、文王卦、合婚一次看。">
+<meta name="theme-color" content="#f7a8c4">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Musi天命AI",
+  "applicationCategory": "EntertainmentApplication",
+  "operatingSystem": "iOS, Android",
+  "inLanguage": ["zh-Hant","en","ja","ko","vi","id","th"],
+  "description": "結合八字排盤、紫微斗數、塔羅牌、文王卦、合婚配對與星座運勢的算命 App，免費看基本命盤，完整解讀 NT$60。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+}
+</script>
+<style>
+  :root{
+    --pink:#ff8fb8; --pink-soft:#ffd9e8; --blue:#7ec8ff; --blue-soft:#d9efff;
+    --gold:#e8b64c; --gold-soft:#f7e3b0; --ink:#3a2b4f; --muted:#6f6486;
+    --card:rgba(255,255,255,.86); --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+    color:var(--ink); line-height:1.7; overflow-x:hidden;
+    background:
+      radial-gradient(900px 500px at 85% -5%, rgba(126,200,255,.45), transparent 60%),
+      radial-gradient(800px 480px at 5% 8%, rgba(255,143,184,.45), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, rgba(232,182,76,.30), transparent 60%),
+      linear-gradient(160deg,#fff5f9 0%,#eef7ff 55%,#fff9ec 100%);
+    min-height:100vh;
+  }
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      radial-gradient(2px 2px at 12% 18%,rgba(232,182,76,.9),transparent 60%),
+      radial-gradient(2px 2px at 78% 12%,rgba(255,143,184,.9),transparent 60%),
+      radial-gradient(1.6px 1.6px at 34% 66%,rgba(126,200,255,.9),transparent 60%),
+      radial-gradient(2px 2px at 90% 52%,rgba(232,182,76,.8),transparent 60%),
+      radial-gradient(1.6px 1.6px at 58% 30%,rgba(255,143,184,.8),transparent 60%),
+      radial-gradient(2px 2px at 22% 88%,rgba(126,200,255,.8),transparent 60%),
+      radial-gradient(1.6px 1.6px at 66% 82%,rgba(232,182,76,.8),transparent 60%);
+  }
+  header,main,footer{position:relative;z-index:1}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;flex-wrap:wrap;gap:10px}
+  .logo{font-size:1.35rem;font-weight:900;letter-spacing:.5px;
+    background:linear-gradient(90deg,#e86aa0,#5aa7e8 60%,#c9932b);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;gap:18px;flex-wrap:wrap}
+  .nav-links a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem}
+  .nav-links a:hover{color:#e86aa0}
+  .hero{text-align:center;padding:56px 0 44px}
+  .moon{font-size:3rem;color:var(--gold);text-shadow:0 4px 24px rgba(232,182,76,.55);line-height:1}
+  h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.25;margin:14px 0 10px;font-weight:900}
+  h1 .grad{background:linear-gradient(90deg,#e86aa0,#5aa7e8 55%,#c9932b);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:clamp(1rem,2.6vw,1.2rem);color:var(--muted);max-width:720px;margin:0 auto 8px}
+  .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 26px}
+  .badge{background:var(--card);border:1.5px solid var(--gold-soft);border-radius:999px;
+    padding:6px 16px;font-weight:800;font-size:.92rem;box-shadow:0 4px 14px rgba(232,182,76,.18)}
+  .badge b{color:#d97706}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;text-decoration:none;font-weight:900;border-radius:999px;
+    padding:14px 30px;font-size:1.05rem;transition:transform .15s ease,box-shadow .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-main{color:#fff;background:linear-gradient(90deg,#ff7fae,#6db9f2);
+    box-shadow:0 10px 26px rgba(255,127,174,.4)}
+  .btn-gold{color:#6b4a08;background:linear-gradient(90deg,#f7d98a,#e8b64c);
+    box-shadow:0 10px 26px rgba(232,182,76,.4)}
+  .btn[aria-disabled="true"]{opacity:.75;cursor:default}
+  .note{font-size:.88rem;color:var(--muted);margin-top:12px}
+  section{padding:44px 0 8px}
+  h2{text-align:center;font-size:clamp(1.5rem,4vw,2.1rem);font-weight:900;margin-bottom:8px}
+  h2::before,h2::after{content:" ✦ ";color:var(--gold);font-size:.75em;vertical-align:middle}
+  .sub{text-align:center;color:var(--muted);max-width:680px;margin:0 auto 28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{background:var(--card);border:1.5px solid rgba(232,182,76,.45);border-radius:var(--radius);
+    padding:24px 22px;box-shadow:0 10px 30px rgba(90,70,140,.10);backdrop-filter:blur(4px)}
+  .card .icon{font-size:1.9rem;line-height:1;margin-bottom:10px}
+  .card h3{font-size:1.12rem;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.96rem}
+  .tag{display:inline-block;margin-top:12px;font-size:.8rem;font-weight:800;border-radius:999px;padding:3px 12px}
+  .tag-free{background:var(--blue-soft);color:#1d6fb8}
+  .tag-paid{background:var(--pink-soft);color:#c2437c}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;text-align:center}
+  .step .num{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;
+    font-size:1.3rem;font-weight:900;color:#fff;background:linear-gradient(135deg,#ff8fb8,#7ec8ff);
+    border:2.5px solid var(--gold-soft);box-shadow:0 8px 20px rgba(126,200,255,.4)}
+  .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;align-items:stretch}
+  .price{text-align:center;display:flex;flex-direction:column}
+  .price.hot{border:2.5px solid var(--gold);transform:scale(1.03);
+    background:linear-gradient(180deg,rgba(255,243,214,.95),rgba(255,255,255,.9))}
+  .price .amount{font-size:2.2rem;font-weight:900;margin:8px 0 2px}
+  .price .amount small{font-size:.95rem;color:var(--muted);font-weight:700}
+  .price ul{list-style:none;text-align:left;margin:14px auto 6px;color:var(--muted);font-size:.96rem}
+  .price li{padding:4px 0 4px 26px;position:relative}
+  .price li::before{content:"✦";position:absolute;left:2px;color:var(--gold);font-weight:900}
+  .hot-label{display:inline-block;background:linear-gradient(90deg,#ff7fae,#e8b64c);color:#fff;
+    font-weight:900;font-size:.82rem;border-radius:999px;padding:3px 14px}
+  .faq{max-width:780px;margin:0 auto}
+  details{background:var(--card);border:1.5px solid rgba(232,182,76,.45);border-radius:16px;
+    padding:16px 20px;margin-bottom:12px}
+  summary{font-weight:800;cursor:pointer}
+  details p{color:var(--muted);margin-top:8px;font-size:.96rem}
+  .download{text-align:center;padding:52px 0 30px}
+  footer{text-align:center;color:var(--muted);font-size:.88rem;padding:34px 20px 44px}
+  footer .logo{font-size:1.05rem}
+  @media (max-width:560px){ .price.hot{transform:none} .hero{padding-top:36px} }
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+
+<header class="wrap">
+  <nav>
+    <div class="logo">Musi天命AI</div>
+    <div class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#how">怎麼用</a>
+      <a href="#price">價格</a>
+      <a href="#faq">常見問題</a>
+      <a href="#download">下載</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="moon" aria-hidden="true">☾ ✦</div>
+    <h1><span class="grad">Musi天命AI</span><br>八字・紫微・塔羅算命 App</h1>
+    <p class="lead">不用等老師、不用跑命理館。輸入生日，免費排八字命盤、看紫微十二宮、抽 78 張塔羅牌，白話講給你聽。</p>
+    <div class="badges">
+      <span class="badge">基本排盤 <b>免費</b></span>
+      <span class="badge">完整解讀 <b>NT$60</b></span>
+      <span class="badge">支援 <b>7 種語言</b></span>
+      <span class="badge">長輩大字模式</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-main" href="#download" aria-disabled="true">App Store 下載（即將上架）</a>
+      <a class="btn btn-gold" href="#download" aria-disabled="true">Google Play 下載（即將上架）</a>
+    </div>
+    <p class="note">下載連結上架後放在這裡，先收藏這一頁。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="features">
+    <h2>一個 App，全部算命功能</h2>
+    <p class="sub">照傳統命理規則排盤，用白話解讀。基本免費看，完整版再解鎖，不用先付錢。</p>
+    <div class="grid">
+      <article class="card">
+        <div class="icon" aria-hidden="true">☯</div>
+        <h3>八字排盤・一生大運</h3>
+        <p>四柱、十神、藏干、納音、神煞、格局調候，一生大運每十年一柱列到 90 歲，流年流月、財運感情事業健康白話總看。國曆農曆都能輸入。</p>
+        <span class="tag tag-free">基本免費</span>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">✶</div>
+        <h3>紫微斗數十二宮</h3>
+        <p>十四主星亮度、四化、雜曜、十二神，大限小限、流年流月流日，十二宮逐宮白話解讀。</p>
+        <span class="tag tag-free">基本免費</span>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">♠</div>
+        <h3>塔羅牌 78 張</h3>
+        <p>正式 78 張牌、自己洗牌選牌，過去現在未來三張牌，還有十字牌陣與凱爾特十字。第一次基本解牌免費。</p>
+        <span class="tag tag-free">第一次免費</span>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">☰</div>
+        <h3>文王卦・尋物應期</h3>
+        <p>三枚銅錢逐爻起卦，六親六神世應用神完整排盤，還能問尋物方向與事情應期時間。</p>
+        <span class="tag tag-paid">完整版 NT$60</span>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">♥</div>
+        <h3>合婚配對・結婚擇日</h3>
+        <p>兩人八字與紫微夫妻宮對照，看合不合、哪幾年最順；結婚好日子附農民曆宜忌、沖煞與吉時。</p>
+        <span class="tag tag-free">基本免費</span>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">♈</div>
+        <h3>星座運勢</h3>
+        <p>太陽月亮上升、八大行星位置與相位、今日行運，每日運勢與星座配對。</p>
+        <span class="tag tag-free">基本免費</span>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">✎</div>
+        <h3>寶寶取名・姓名學</h3>
+        <p>五格三才、生肖字根、喜用五行，還會檢查名字有沒有跟爸爸媽媽對衝。</p>
+        <span class="tag tag-paid">完整版 NT$60</span>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">☁</div>
+        <h3>解夢・求籤・每日運勢</h3>
+        <p>84 類夢境解析、每日一句與今日宜忌，早上打開看一眼，一天有方向。</p>
+        <span class="tag tag-free">免費</span>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">◆</div>
+        <h3>水晶配對・符文桌布</h3>
+        <p>照你的喜用五行配水晶，算手圍要幾顆珠；17 種平安招財姻緣符文桌布，免費下載換手機背景。</p>
+        <span class="tag tag-free">基本免費</span>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">♪</div>
+        <h3>AI 語音教學</h3>
+        <p>八字、紫微、文王卦、星座一步步教，自然語音講解，邊聽邊學，自己也會看命盤。</p>
+        <span class="tag tag-paid">教學付費版</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>三步驟開始算</h2>
+    <p class="sub">生日只要輸入一次，記住之後每個功能自動帶入，不用重複打。</p>
+    <div class="steps">
+      <div class="card step">
+        <div class="num">1</div>
+        <h3>輸入生日</h3>
+        <p>國曆或農曆都可以，勾「記住我」存進命盤庫，最多存 50 個人，家人朋友一起算。</p>
+      </div>
+      <div class="card step">
+        <div class="num">2</div>
+        <h3>免費看基本盤</h3>
+        <p>八字分數、紫微命宮、塔羅三張牌、今日運勢，先免費看，不用註冊、不用付錢。</p>
+      </div>
+      <div class="card step">
+        <div class="num">3</div>
+        <h3>想看完整再解鎖</h3>
+        <p>完整感情財運報告、尋物應期、合婚細節，NT$60 一次解鎖，看廣告也能免費解鎖一次。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <h2>價格簡單，不綁約</h2>
+    <p class="sub">先免費玩，覺得有用再付。以下為預計價格，上架後以 App 內顯示為準。</p>
+    <div class="prices">
+      <div class="card price">
+        <h3>免費版</h3>
+        <div class="amount">NT$0</div>
+        <ul>
+          <li>八字、紫微基本排盤</li>
+          <li>塔羅第一次基本解牌</li>
+          <li>每日運勢、解夢、求籤</li>
+          <li>命盤庫存 50 人</li>
+          <li>符文桌布基本版</li>
+        </ul>
+      </div>
+      <div class="card price hot">
+        <span class="hot-label">最多人選</span>
+        <h3>完整解讀</h3>
+        <div class="amount">NT$60<small> / 次</small></div>
+        <ul>
+          <li>感情、財運、事業完整報告</li>
+          <li>文王卦尋物方向＋應期</li>
+          <li>合婚細節與順利年份</li>
+          <li>取名完整清單＋父母對衝檢查</li>
+          <li>付費版沒有廣告</li>
+        </ul>
+      </div>
+      <div class="card price">
+        <h3>進階版</h3>
+        <div class="amount">NT$180<small> 起</small></div>
+        <ul>
+          <li>AI 命理聊天問到飽（一天）</li>
+          <li>整年流年運勢 NT$599</li>
+          <li>八字紫微文王卦教學版</li>
+          <li>邀請朋友，雙方免費試用</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>常見問題</h2>
+    <p class="sub">還有問題，App 裡面有說明與客服信箱。</p>
+    <div class="faq">
+      <details>
+        <summary>算命準嗎？</summary>
+        <p>排盤照傳統命理規則計算，解讀是傾向與時間窗參考，不保證結果。重大決定請搭配現實情況一起判斷。</p>
+      </details>
+      <details>
+        <summary>要註冊或給身分證嗎？</summary>
+        <p>不用註冊，也不要給身分證字號。命盤只存在你的手機裡，可以隨時刪除，不會上傳。</p>
+      </details>
+      <details>
+        <summary>不知道出生時辰可以算嗎？</summary>
+        <p>可以選「不知道時辰」，八字與紫微會先用年月日排，結果標明僅供參考；知道時辰會更完整。</p>
+      </details>
+      <details>
+        <summary>有其他語言嗎？</summary>
+        <p>介面支援繁體中文、English、日本語、한국어、Tiếng Việt、Bahasa Indonesia、ไทย，長篇解讀會陸續翻譯補上。</p>
+      </details>
+      <details>
+        <summary>付費會自動續訂嗎？</summary>
+        <p>完整解讀是單次購買，不自動續訂。訂閱型方案會在購買前清楚標示，隨時可在商店取消。</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="download" class="download">
+    <h2>下載 Musi天命AI</h2>
+    <p class="sub">iOS 與 Android 都會上架，174 個國家地區都能下載（中國大陸除外）。連結上架後放在這裡。</p>
+    <div class="cta">
+      <!-- 下載連結預留：上架後把 href 換成 App Store 正式連結 -->
+      <a class="btn btn-main" href="#download" aria-disabled="true">App Store（即將上架）</a>
+      <!-- 下載連結預留：上架後把 href 換成 Google Play 正式連結 -->
+      <a class="btn btn-gold" href="#download" aria-disabled="true">Google Play（即將上架）</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo">Musi天命AI</div>
+  <p>八字・紫微・塔羅・文王卦・合婚・星座・取名・解夢</p>
+  <p>本 App 內容為娛樂與民俗文化參考，不保證準確或改運，不取代醫療、法律與投資專業意見。</p>
+  <p>© 2026 Musi天命AI</p>
+</footer>
+</body>
+</html>
