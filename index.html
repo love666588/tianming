@@ -319,7 +319,7 @@
         <div><b>✦ Musi天命AI 線上算命</b> <span>生日只存在自己的手機／瀏覽器，不上傳</span></div>
         <button class="btn btn-gold btn-small" type="button" id="fsBtn">全螢幕算命</button>
       </div>
-      <iframe id="fortuneFrame" title="Musi天命AI 線上算命" loading="eager" allow="microphone; clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads" srcdoc="&lt;!doctype html&gt;
+      <iframe id="fortuneFrame" title="Musi天命AI 線上算命" loading="eager" allow="microphone; clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups allow-modals" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;zh-Hant&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot; /&gt;
@@ -1832,6 +1832,17 @@
           &lt;option value=&quot;114.17&quot;&gt;香港（東經114.2°）&lt;/option&gt;
           &lt;option value=&quot;121.47&quot;&gt;上海（東經121.5°）&lt;/option&gt;
           &lt;option value=&quot;116.40&quot;&gt;北京（東經116.4°）&lt;/option&gt;
+          &lt;option value=&quot;139.69&quot;&gt;東京（東經139.7°）&lt;/option&gt;
+          &lt;option value=&quot;126.98&quot;&gt;首爾（東經127.0°）&lt;/option&gt;
+          &lt;option value=&quot;105.85&quot;&gt;河內（東經105.9°）&lt;/option&gt;
+          &lt;option value=&quot;100.50&quot;&gt;曼谷（東經100.5°）&lt;/option&gt;
+          &lt;option value=&quot;106.85&quot;&gt;雅加達（東經106.9°）&lt;/option&gt;
+          &lt;option value=&quot;101.69&quot;&gt;吉隆坡（東經101.7°）&lt;/option&gt;
+          &lt;option value=&quot;103.85&quot;&gt;新加坡（東經103.9°）&lt;/option&gt;
+          &lt;option value=&quot;-118.24&quot;&gt;洛杉磯（西經118.2°）&lt;/option&gt;
+          &lt;option value=&quot;-74.01&quot;&gt;紐約（西經74.0°）&lt;/option&gt;
+          &lt;option value=&quot;-0.13&quot;&gt;倫敦（西經0.1°）&lt;/option&gt;
+          &lt;option value=&quot;151.21&quot;&gt;雪梨（東經151.2°）&lt;/option&gt;
         &lt;/select&gt;
       &lt;/div&gt;
       &lt;div&gt;
@@ -1839,7 +1850,39 @@
         &lt;input type=&quot;time&quot; id=&quot;bazi-exact-time&quot;&gt;
       &lt;/div&gt;
     &lt;/div&gt;
-    &lt;p class=&quot;sub&quot; style=&quot;margin:8px 0 0&quot;&gt;真太陽時＝鐘錶時間＋（出生地經度－120°）×4分鐘＋均時差。只知道時辰也可以排，會用時辰中間時間估算並標明；出生在時辰交界前後，填準確時間才不會排錯時柱。&lt;/p&gt;
+    &lt;div class=&quot;row2&quot;&gt;
+      &lt;div&gt;
+        &lt;label class=&quot;f&quot; for=&quot;bazi-tz&quot;&gt;出生時區（真太陽時標準經線）&lt;/label&gt;
+        &lt;select id=&quot;bazi-tz&quot;&gt;
+          &lt;option value=&quot;8&quot; selected&gt;台灣 UTC+8（標準經線東經120°）&lt;/option&gt;
+          &lt;option value=&quot;8&quot;&gt;中國 UTC+8（標準經線東經120°）&lt;/option&gt;
+          &lt;option value=&quot;9&quot;&gt;日本 UTC+9（標準經線東經135°）&lt;/option&gt;
+          &lt;option value=&quot;9&quot;&gt;韓國 UTC+9（標準經線東經135°）&lt;/option&gt;
+          &lt;option value=&quot;7&quot;&gt;越南 UTC+7（標準經線東經105°）&lt;/option&gt;
+          &lt;option value=&quot;7&quot;&gt;泰國 UTC+7（標準經線東經105°）&lt;/option&gt;
+          &lt;option value=&quot;7&quot;&gt;印尼西部 UTC+7（標準經線東經105°）&lt;/option&gt;
+          &lt;option value=&quot;8&quot;&gt;馬來西亞／新加坡 UTC+8（標準經線東經120°）&lt;/option&gt;
+          &lt;option value=&quot;-8&quot;&gt;美國西岸 UTC-8（標準經線西經120°）&lt;/option&gt;
+          &lt;option value=&quot;-5&quot;&gt;美國東岸 UTC-5（標準經線西經75°）&lt;/option&gt;
+          &lt;option value=&quot;0&quot;&gt;英國 UTC+0（標準經線0°）&lt;/option&gt;
+          &lt;option value=&quot;10&quot;&gt;澳洲東岸 UTC+10（標準經線東經150°）&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;label class=&quot;f&quot; for=&quot;bazi-zi-mode&quot;&gt;子時換日流派&lt;/label&gt;
+        &lt;select id=&quot;bazi-zi-mode&quot;&gt;
+          &lt;option value=&quot;late23&quot; selected&gt;23時換日（晚子時算隔天，現行預設）&lt;/option&gt;
+          &lt;option value=&quot;midnight&quot;&gt;0時換日（23–24時仍算當天，時柱子時）&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;label class=&quot;f&quot; for=&quot;bazi-school&quot;&gt;排盤流派（喜用說明）&lt;/label&gt;
+    &lt;select id=&quot;bazi-school&quot;&gt;
+      &lt;option value=&quot;balanced&quot; selected&gt;扶抑兼調候（預設）&lt;/option&gt;
+      &lt;option value=&quot;fuyi&quot;&gt;扶抑為主（先看日主旺衰）&lt;/option&gt;
+      &lt;option value=&quot;tiaohou&quot;&gt;調候為主（先看寒暖燥濕）&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;p class=&quot;sub&quot; style=&quot;margin:8px 0 0&quot;&gt;真太陽時＝鐘錶時間＋（出生地經度－所選時區標準經線）×4分鐘＋均時差；標準經線＝時區×15°。出生地經度請選與出生時區相符的地點。只知道時辰也可以排，會用時辰中間時間估算並標明；出生在時辰交界前後，填準確時間才不會排錯時柱。夏令時間請依出生當地當年規則自行換算成標準時間再填。&lt;/p&gt;
 
     &lt;label class=&quot;f&quot;&gt;性別&lt;/label&gt;
     &lt;div class=&quot;seg&quot; id=&quot;gender&quot;&gt;
@@ -1869,6 +1912,7 @@
       &lt;h3&gt;命盤四運&lt;/h3&gt;
       &lt;div class=&quot;scores&quot; id=&quot;scores&quot;&gt;&lt;/div&gt;
       &lt;div class=&quot;verdict&quot; id=&quot;bazi-plain&quot;&gt;&lt;/div&gt;
+      &lt;div id=&quot;bazi-pro-extra&quot;&gt;&lt;/div&gt;
 
       &lt;h3&gt;你的開運密碼&lt;/h3&gt;
       &lt;div class=&quot;luck&quot; id=&quot;luck&quot;&gt;&lt;/div&gt;
@@ -1887,6 +1931,9 @@
       &lt;div class=&quot;verdict&quot; id=&quot;bazi-deep&quot;&gt;&lt;/div&gt;
       &lt;button class=&quot;copy-btn&quot; id=&quot;bazi-img&quot; type=&quot;button&quot;&gt;做成命盤圖，傳給朋友&lt;/button&gt;
       &lt;button class=&quot;copy-btn&quot; id=&quot;copy&quot; type=&quot;button&quot;&gt;複製我的命盤結果（傳給朋友看）&lt;/button&gt;
+      &lt;button class=&quot;copy-btn&quot; id=&quot;bazi-pdf&quot; type=&quot;button&quot;&gt;下載PDF（列印視窗選「另存為PDF」）&lt;/button&gt;
+      &lt;button class=&quot;copy-btn&quot; id=&quot;bazi-line&quot; type=&quot;button&quot;&gt;LINE分享（不帶出生年月日）&lt;/button&gt;
+      &lt;p class=&quot;sub&quot; id=&quot;bazi-share-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
     &lt;/div&gt;
   &lt;/section&gt;
 
@@ -1952,6 +1999,9 @@
       &lt;div class=&quot;verdict&quot; id=&quot;zw-deep&quot;&gt;&lt;/div&gt;
 
       &lt;button class=&quot;copy-btn&quot; id=&quot;zw-copy&quot; type=&quot;button&quot;&gt;複製我的紫微命盤（傳給朋友看）&lt;/button&gt;
+      &lt;button class=&quot;copy-btn&quot; id=&quot;zw-pdf&quot; type=&quot;button&quot;&gt;下載PDF（列印視窗選「另存為PDF」）&lt;/button&gt;
+      &lt;button class=&quot;copy-btn&quot; id=&quot;zw-line&quot; type=&quot;button&quot;&gt;LINE分享（不帶出生年月日）&lt;/button&gt;
+      &lt;p class=&quot;sub&quot; id=&quot;zw-share-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
       &lt;p class=&quot;sub&quot; style=&quot;margin:14px 0 0&quot;&gt;排法照《紫微斗數全書》安星訣：寅宮起正月逆數生時定命宮、順數定身宮；五虎遁定宮干，命宮納音定五行局；生日與局數定紫微星，紫微系逆排、天府系順排；生年天干定四化。閏月出生：上半月照本月、下半月照下一個月排。紫微看的是傾向與時機，不保證結果，人生還是自己做主。&lt;/p&gt;
     &lt;/div&gt;
   &lt;/section&gt;
@@ -2116,6 +2166,9 @@
       &lt;div class=&quot;verdict&quot; id=&quot;match-deep&quot;&gt;&lt;/div&gt;
       &lt;button class=&quot;copy-btn&quot; id=&quot;match-img&quot; type=&quot;button&quot;&gt;做成姻緣圖，傳給對方&lt;/button&gt;
       &lt;button class=&quot;copy-btn&quot; id=&quot;match-copy&quot; type=&quot;button&quot;&gt;複製合八字結果（傳給對方看）&lt;/button&gt;
+      &lt;button class=&quot;copy-btn&quot; id=&quot;match-pdf&quot; type=&quot;button&quot;&gt;下載PDF（列印視窗選「另存為PDF」）&lt;/button&gt;
+      &lt;button class=&quot;copy-btn&quot; id=&quot;match-line&quot; type=&quot;button&quot;&gt;LINE分享（不帶出生年月日）&lt;/button&gt;
+      &lt;p class=&quot;sub&quot; id=&quot;match-share-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
     &lt;/div&gt;
     &lt;a class=&quot;copy-btn&quot; href=&quot;#wedding&quot;&gt;要結婚了？去「結婚喜慶排盤」挑吉日和吉時 →&lt;/a&gt;
   &lt;/section&gt;
@@ -2628,6 +2681,7 @@
       &lt;div class=&quot;verdict&quot; id=&quot;div-deep&quot; style=&quot;display:none&quot;&gt;&lt;/div&gt;
       &lt;div class=&quot;div-btns&quot;&gt;
         &lt;button class=&quot;copy-btn&quot; id=&quot;div-copy&quot; type=&quot;button&quot;&gt;複製占卜結果，傳給朋友&lt;/button&gt;
+        &lt;button class=&quot;copy-btn&quot; id=&quot;div-line&quot; type=&quot;button&quot;&gt;LINE分享塔羅結果&lt;/button&gt;
         &lt;button class=&quot;copy-btn&quot; id=&quot;div-img&quot; type=&quot;button&quot;&gt;做成占卜圖，傳給朋友&lt;/button&gt;
         &lt;button class=&quot;copy-btn&quot; id=&quot;div-again&quot; type=&quot;button&quot;&gt;換一個問題再抽&lt;/button&gt;
         &lt;button class=&quot;copy-btn&quot; id=&quot;div-deep-btn&quot; type=&quot;button&quot;&gt;免費看完整版（測試期間，不會扣款）&lt;/button&gt;
@@ -2751,7 +2805,8 @@
       &lt;li&gt;&lt;b&gt;文王卦手動起卦&lt;/b&gt;：可自己擲銅錢逐爻填，也可 App 擲；六爻排盤、尋物、應期照舊，完整解卦測試期間免費看。&lt;/li&gt;
       &lt;li&gt;&lt;b&gt;星座、水晶、解夢&lt;/b&gt;：星盤加天頂、整宮制宮位、&lt;b&gt;水星到冥王星八大行星&lt;/b&gt;的星座、宮位、逆行與行星間主要相位；水晶加手圍珠數計算與淨化保養；解夢加本機夢境紀錄與重複夢提醒。&lt;/li&gt;
       &lt;li&gt;&lt;b&gt;保平安符文桌布&lt;/b&gt;：平安、招財、姻緣、健康、文昌、事業、貴人、化煞、安胎、鎮宅、驅邪、防小人、考試、升官、長壽、求子、行車共 17 種主題基本款免費下載設桌面，每種另有星光版，測試期間免費下載、不扣款。參考傳統符籙方向原創繪製，娛樂參考、不保證。&lt;/li&gt;
-      &lt;li&gt;&lt;b&gt;之後版本&lt;/b&gt;：真完整版使用、真 AI 問答、推播提醒要等上架後接正式服務；現在不會假裝已或已連雲端。&lt;/li&gt;
+      &lt;li&gt;&lt;b&gt;v1.1 新增（2026-12-30）&lt;/b&gt;：八字出生時區與真太陽時標準經線、子時換日流派、扶抑／調候流派說明，格局與從格判定、調候、通關、流日與未來7天；紫微夫妻／財帛／官祿三方四正與命宮、夫妻宮飛星四化；合婚五行對照、夫妻宮三方四正、目前大運與未來5年流年同步；塔羅每張位置意義、正逆位牌義與建議；康熙筆畫校正（邵12、湯13、補邢11）與筆畫來源標示；八字／紫微／合婚下載PDF（列印另存）與 LINE 分享（不帶出生年月日）。&lt;/li&gt;
+      &lt;li&gt;&lt;b&gt;規劃中（未推出）&lt;/b&gt;：真 AI 聊天、會員帳號、雲端備份、管理後台、付費驗證與推播提醒都還在規劃中，現在不能用、不收費；目前問答是本機規則式、非雲端 AI，命盤只存本機。現在免費測試不扣款；未來完整版規劃一次性參考 NT$60、不用訂閱，正式價格與方式推出前會先公告。&lt;/li&gt;
     &lt;/ul&gt;
     &lt;h3&gt;隱私與你的資料&lt;/h3&gt;
     &lt;p class=&quot;sub&quot;&gt;本 App 不建立帳號、不收集姓名、生日、出生時間、問題、照片、影片或聯絡方式到伺服器；命盤庫只保存在你的裝置。分享圖與複製文字只在你主動按分享或複製時，交給你選的 App。完整隱私政策與支援聯絡方式，公布在 App Store 的 App 頁面。&lt;/p&gt;
@@ -3210,18 +3265,21 @@ function equationOfTimeMin(y,m,d){
   var B=360/365*(n-81)*Math.PI/180;
   return 9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
 }
-function trueSolarTime(y,m,d,hourSelect,lon,exact){
+function trueSolarTime(y,m,d,hourSelect,lon,exact,tzOffset){
+  var tz=(tzOffset===undefined||tzOffset===null||isNaN(+tzOffset))?8:+tzOffset;
+  var stdLon=tz*15; /* 時區標準經線：UTC+8=東經120°、UTC-5=西經75° */
   var clockMin,exactUsed=false;
   if(exact&amp;&amp;/^\d{1,2}:\d{2}$/.test(exact)){
     var ep=exact.split(&quot;:&quot;);clockMin=(+ep[0])*60+(+ep[1]);exactUsed=true;
   }else if(hourSelect===23){clockMin=23*60+30}
   else{clockMin=hourSelect*60} /* 時辰選單的值就是時辰中間（子0、丑2、…、亥22） */
-  var lonMin=(lon-120)*4,eot=equationOfTimeMin(y,m,d);
-  var total=Math.round(clockMin+lonMin+eot);
+  var lonMin=(lon-stdLon)*4,eot=equationOfTimeMin(y,m,d);
+  var corrMin=lonMin+eot;
+  var total=Math.round(clockMin+corrMin);
   var dt=new Date(Date.UTC(y,m-1,d)+total*60000);
   return {y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate(),
     hour:dt.getUTCHours(),minute:dt.getUTCMinutes(),clockMin:clockMin,
-    lonMin:lonMin,eotMin:eot,exactUsed:exactUsed,lon:lon};
+    lonMin:lonMin,eotMin:eot,corrMin:corrMin,tz:tz,stdLon:stdLon,exactUsed:exactUsed,lon:lon};
 }
 function palaceStem(yearStem,branch){
   return (((yearStem%5)*2+2)+mod12(branch-2))%10; /* 五虎遁：寅宮起 */
@@ -3280,7 +3338,7 @@ function monthBranch(y,m,d){
   if(m===1&amp;&amp;d&lt;6) b=0;
   return b;
 }
-function pillars(y,m,d,hour){
+function pillars(y,m,d,hour,opts){ /* opts.ziMode: late23（預設23時換日）/ midnight（0時換日） */
   /* 節氣換月、立春換年照太陽黃經算（立春315°起寅月，每30°換一節），
      比固定日期準：立春有時在2月3日晚上，固定2月4日就會排錯年柱月柱。
      出生時間只到時辰，節氣交界前後兩小時內出生的，月柱可能差一柱，先講清楚。 */
@@ -3293,9 +3351,10 @@ function pillars(y,m,d,hour){
   var mStem=(((yStem%5)*2+2)+mOffset)%10;
   var ref=Date.UTC(1900,0,1), cur=Date.UTC(y,m-1,d);
   var days=Math.round((cur-ref)/86400000);
-  /* 子時換日：23:00 後（晚子時）日柱進到隔天，時干照隔天的日干起五鼠遁；
-     00:00–00:59（早子時）日柱用當天。選單選「子時」是早子時。 */
-  if(hour&gt;=23)days+=1;
+  /* 子時換日流派：預設23時換日，23:00後（晚子時）日柱進到隔天，時干照隔天的日干起五鼠遁；
+     0時換日流派23–24時仍算當天、時柱子時，時干照當天日干起五鼠遁。00:00–00:59（早子時）兩派都用當天。 */
+  var ziMode=(opts&amp;&amp;opts.ziMode===&quot;midnight&quot;)?&quot;midnight&quot;:&quot;late23&quot;;
+  if(hour&gt;=23&amp;&amp;ziMode!==&quot;midnight&quot;)days+=1;
   var dIdx=((10+days)%60+60)%60;                   /* 1900-01-01 甲戌 */
   var dStem=dIdx%10, dBranch=dIdx%12;
   var hBranch=Math.floor(((hour+1)%24)/2);
@@ -3381,8 +3440,10 @@ $(&quot;go&quot;).addEventListener(&quot;click&quot;,function(){
   if($(&quot;bazi-remember&quot;)&amp;&amp;$(&quot;bazi-remember&quot;).checked&amp;&amp;typeof baziRememberSave===&quot;function&quot;)baziRememberSave(true);
   var parts=v.split(&quot;-&quot;),y=+parts[0],m=+parts[1],d=+parts[2],hour=+$(&quot;hour&quot;).value;
   var name=$(&quot;name&quot;).value.trim();
-  var ts=trueSolarTime(y,m,d,hour,+$(&quot;bazi-place&quot;).value,$(&quot;bazi-exact-time&quot;).value);
-  var P=pillars(ts.y,ts.m,ts.d,ts.hour);
+  var tzSel=$(&quot;bazi-tz&quot;),ziSel=$(&quot;bazi-zi-mode&quot;),schoolSel=$(&quot;bazi-school&quot;);
+  var tzOffset=tzSel?+tzSel.value:8,ziMode=ziSel?ziSel.value:&quot;late23&quot;,baziSchool=schoolSel?schoolSel.value:&quot;balanced&quot;;
+  var ts=trueSolarTime(y,m,d,hour,+$(&quot;bazi-place&quot;).value,$(&quot;bazi-exact-time&quot;).value,tzOffset);
+  var P=pillars(ts.y,ts.m,ts.d,ts.hour,{ziMode:ziMode});
   var list=[[&quot;年柱&quot;,P.year],[&quot;月柱&quot;,P.month],[&quot;日柱&quot;,P.day],[&quot;時柱&quot;,P.hour]];
   var dayStem=P.day.stem, dayEl=STEM_EL[dayStem];
   myDayEl=dayEl;
@@ -3419,9 +3480,9 @@ $(&quot;go&quot;).addEventListener(&quot;click&quot;,function(){
     [&quot;命宮&quot;,aux.ming,&quot;一生基調與天賦方向&quot;],[&quot;身宮&quot;,aux.body,&quot;後天著力與人生重心&quot;]];
   var stageList=list.map(function(it){return it[0].charAt(0)+&quot;支&quot;+BRANCHES[it[1].branch]+&quot;「&quot;+changshengOf(dayStem,it[1].branch)+&quot;」&quot;}).join(&quot;、&quot;);
   $(&quot;bazi-aux&quot;).innerHTML=&#x27;&lt;h3&gt;專業排盤：真太陽時與輔助柱&lt;/h3&gt;&#x27;+
-    &#x27;&lt;div class=&quot;verdict&quot; style=&quot;margin-top:0&quot;&gt;&lt;b&gt;真太陽時：&lt;/b&gt;鐘錶時間 &#x27;+clockText+(ts.exactUsed?&quot;（你填的準確時間）&quot;:&quot;（時辰中間估算）&quot;)+
-    &quot;，出生地東經 &quot;+ts.lon+&quot;° 經度校正 &quot;+(ts.lonMin&gt;=0?&quot;+&quot;:&quot;&quot;)+ts.lonMin.toFixed(1)+&quot; 分鐘、均時差 &quot;+(ts.eotMin&gt;=0?&quot;+&quot;:&quot;&quot;)+ts.eotMin.toFixed(1)+
-    &quot; 分鐘，校正後 &lt;b&gt;&quot;+tsText+&quot;&lt;/b&gt;，四柱照校正後時間排。出生在時辰交界前後，填準確時間最準。&lt;/div&gt;&quot;+
+    &#x27;&lt;div class=&quot;verdict&quot; style=&quot;margin-top:0&quot;&gt;&lt;b&gt;真太陽時：&lt;/b&gt;出生時區 UTC&#x27;+(ts.tz&gt;=0?&quot;+&quot;:&quot;&quot;)+ts.tz+&quot;（標準經線 &quot;+(ts.stdLon&gt;=0?&quot;東經&quot;:&quot;西經&quot;)+Math.abs(ts.stdLon)+&quot;°），鐘錶時間 &quot;+clockText+(ts.exactUsed?&quot;（你填的準確時間）&quot;:&quot;（時辰中間估算）&quot;)+
+    &quot;，出生地經度 &quot;+ts.lon+&quot;° 經度校正 &quot;+(ts.lonMin&gt;=0?&quot;+&quot;:&quot;&quot;)+ts.lonMin.toFixed(1)+&quot; 分鐘、均時差 &quot;+(ts.eotMin&gt;=0?&quot;+&quot;:&quot;&quot;)+ts.eotMin.toFixed(1)+
+    &quot; 分鐘，總校正 &lt;b&gt;&quot;+(ts.corrMin&gt;=0?&quot;+&quot;:&quot;&quot;)+ts.corrMin.toFixed(1)+&quot; 分鐘&lt;/b&gt;，校正後 &lt;b&gt;&quot;+tsText+&quot;&lt;/b&gt;，四柱照校正後時間排。子時換日：&quot;+(ziMode===&quot;midnight&quot;?&quot;0時換日（23–24時仍算當天）&quot;:&quot;23時換日（晚子時算隔天）&quot;)+&quot;。出生在時辰交界前後，填準確時間最準。&lt;/div&gt;&quot;+
     &#x27;&lt;div class=&quot;aux-grid&quot;&gt;&#x27;+auxCards.map(function(c){
       return &#x27;&lt;div class=&quot;aux-card&quot;&gt;&lt;div class=&quot;cap&quot;&gt;&#x27;+c[0]+&#x27;&lt;/div&gt;&lt;div class=&quot;gz&quot;&gt;&#x27;+c[1].gz+&#x27;&lt;/div&gt;&#x27;+
         &#x27;&lt;p&gt;納音 &#x27;+c[1].nayin+&#x27; · &#x27;+tenGod(dayStem,c[1].stem)+&#x27;&lt;br&gt;&#x27;+c[2]+&#x27;&lt;/p&gt;&lt;/div&gt;&#x27;;
@@ -3444,16 +3505,26 @@ $(&quot;go&quot;).addEventListener(&quot;click&quot;,function(){
 
   var an=analyzeEl(P),strong=an.strong,weakEl=an.weakEl,favor=an.favor,favor2=an.favor2;
   var dm=DAYMASTER[dayStem];
+  /* 可能從格對照（條件與下面 v11 從格偵測相同）：避免喜用與從格方向相反看不懂 */
+  var congCats=[{name:&quot;從財格&quot;,el:(dayEl+2)%5,label:&quot;財星&quot;},{name:&quot;從殺格&quot;,el:(dayEl+3)%5,label:&quot;官殺&quot;},{name:&quot;從兒格&quot;,el:(dayEl+1)%5,label:&quot;食傷&quot;}];
+  congCats.forEach(function(c){c.score=an.scores[c.el]});
+  var congDom=congCats.slice().sort(function(a,b){return b.score-a.score})[0];
+  var congTotal=an.scores.reduce(function(a,b){return a+b},0);
+  var congSupport=[P.year.stem,P.month.stem,P.hour.stem].filter(function(st){var e=STEM_EL[st];return e===dayEl||e===(dayEl+4)%5}).length;
+  var congNote=(an.ratio&lt;=0.20&amp;&amp;congDom.score/congTotal&gt;=0.42&amp;&amp;congSupport===0)
+    ? &quot;&lt;br&gt;&lt;b&gt;從格對照（兩說並列，請複核）：&lt;/b&gt;本盤另判可能&quot;+congDom.name+&quot;傾向（詳見下面從格偵測）。若從格成立，喜用改以順勢五行「&lt;b&gt;&quot;+ELS[congDom.el]+&quot;&lt;/b&gt;」（&quot;+congDom.label+&quot;）為主，順&quot;+ELS[congDom.el]+&quot;之勢看；上面簡化喜用「&quot;+ELS[favor]+&quot;／&quot;+ELS[favor2]+&quot;」僅是正格（扶抑）參考，下面格局名稱也是月令正格名稱。兩說方向不同不是寫錯，是正格與從格取用相反；從格門檻各派差異大，兩說並列，重大決定請找老師複核後再定，不要只照一邊。&quot;
+    : &quot;&quot;;
   $(&quot;verdict&quot;).innerHTML=
     &quot;&lt;b&gt;日主&quot;+STEMS[dayStem]+ELS[dayEl]+&quot;，命盤偏&quot;+(strong?&quot;旺&quot;:&quot;弱&quot;)+&quot;。&lt;/b&gt;&quot;+dm[0]+
-    &quot;&lt;br&gt;五行最弱「&lt;b&gt;&quot;+ELS[weakEl]+&quot;&lt;/b&gt;」，簡化喜用取「&lt;b&gt;&quot;+ELS[favor]+&quot;&lt;/b&gt;」（「&quot;+ELS[favor2]+&quot;」也幫你）：多用&quot;+EL_INFO[favor].color+&quot;、往&quot;+EL_INFO[favor].dir+&quot;發展，&quot;+EL_INFO[favor].thing+
+    &quot;&lt;br&gt;五行最弱「&lt;b&gt;&quot;+ELS[weakEl]+&quot;&lt;/b&gt;」，簡化喜用取「&lt;b&gt;&quot;+ELS[favor]+&quot;&lt;/b&gt;」（「&quot;+ELS[favor2]+&quot;」也幫你）：多用&quot;+EL_INFO[favor].color+&quot;、往&quot;+EL_INFO[favor].dir+&quot;發展，&quot;+EL_INFO[favor].thing+congNote+
     &quot;&lt;br&gt;&lt;b&gt;格局：&lt;/b&gt;&quot;+baziGeJu(P)+
     ([11,0,1].indexOf(P.month.branch)&gt;-1?&quot;&lt;br&gt;&lt;b&gt;調候：&lt;/b&gt;生於冬月，命局偏寒，調候喜火暖局，與扶抑喜用一起參看。&quot;:
      [5,6,7].indexOf(P.month.branch)&gt;-1?&quot;&lt;br&gt;&lt;b&gt;調候：&lt;/b&gt;生於夏月，命局偏燥，調候喜水潤局，與扶抑喜用一起參看。&quot;:
      &quot;&lt;br&gt;&lt;b&gt;調候：&lt;/b&gt;生於春秋，寒暖較平，調候以扶抑喜用為主、寒暖為輔。&quot;)+
     &quot;&lt;br&gt;&lt;b&gt;神煞與空亡：&lt;/b&gt;&quot;+baziShenSha(P).join(&quot;；&quot;)+
     &quot;&lt;br&gt;&lt;b&gt;干支合沖刑害破：&lt;/b&gt;&quot;+baziRelations(P).join(&quot;；&quot;)+
-    &quot;&lt;br&gt;&lt;span class=\&quot;sub\&quot;&gt;喜用為扶抑簡化判斷並參調候，未論從格與格局成敗；分數依十神與五行強弱規則計算，是傾向參考。&lt;/span&gt;&quot;;
+    &quot;&lt;br&gt;&lt;b&gt;排盤流派：&lt;/b&gt;&quot;+(baziSchool===&quot;fuyi&quot;?&quot;扶抑為主——先看日主旺衰定喜用，調候只作輔助；旺則喜洩耗剋、弱則喜生扶。&quot;:baziSchool===&quot;tiaohou&quot;?&quot;調候為主——先看出生月份寒暖燥濕定方向，再用扶抑喜用對照；寒局先暖、燥局先潤。&quot;:&quot;扶抑兼調候——旺衰喜用與寒暖調候一起參看，兩邊同方向時最明確。&quot;)+
+    &quot;&lt;br&gt;&lt;span class=\&quot;sub\&quot;&gt;喜用為簡化判斷；格局、從格、調候、通關、流日看下面專區。分數依十神與五行強弱規則計算，是傾向參考，不保證。&lt;/span&gt;&quot;;
 
   /* 四運分數 */
   var tg=tenGodCounts(P),an2=an;
@@ -3475,6 +3546,10 @@ $(&quot;go&quot;).addEventListener(&quot;click&quot;,function(){
     &quot;&lt;br&gt;&lt;b&gt;感情&lt;/b&gt; &quot;+cats[1][1]+&quot;分：&quot;+cats[1][2]+&quot;。配偶星與夫妻宮一起看，緣分靠相處，不保證何時結婚。&quot;+
     &quot;&lt;br&gt;&lt;b&gt;事業&lt;/b&gt; &quot;+cats[2][1]+&quot;分：&quot;+cats[2][2]+
     &quot;&lt;br&gt;&lt;b&gt;健康&lt;/b&gt; &quot;+cats[3][1]+&quot;分：&quot;+cats[3][2]+&quot;命理不代替就醫。&quot;;
+
+  if(window.v11BaziExtra)$(&quot;bazi-pro-extra&quot;).innerHTML=window.v11BaziExtra(P,an,baziSchool);
+  window.__v11Line=window.__v11Line||{};
+  window.__v11Line.bazi=&quot;【Musi天命AI · 八字】日主&quot;+STEMS[dayStem]+ELS[dayEl]+&quot;偏&quot;+(strong?&quot;旺&quot;:&quot;弱&quot;)+&quot;，喜用&quot;+ELS[favor]+&quot;；財運&quot;+cats[0][1]+&quot;分、感情&quot;+cats[1][1]+&quot;分、事業&quot;+cats[2][1]+&quot;分。傾向參考，不保證。&quot;;
 
   /* 開運 */
   var fi=EL_INFO[favor];
@@ -3790,7 +3865,8 @@ function matchProData(A,B){
       escapeHtml(B.name)+&quot;紅鸞在&quot;+BRANCHES[zb.hongluan]+&quot;宮、天喜在&quot;+BRANCHES[zb.tianxi]+&quot;宮（看桃花喜事落在哪個生活面向）。&quot;+
       &quot;&lt;br&gt;夫妻宮主星看的是各自期待的伴侶樣子與相處模式，要跟八字日柱、配偶星一起看，不單獨斷合不合。完整合婚會再拆兩人夫妻宮三方四正與流年紅鸞天喜。&lt;/div&gt;&quot;;
   }
-  var html=&#x27;&lt;div class=&quot;pro-grid&quot;&gt;&#x27;+ca.html+cb.html+&#x27;&lt;/div&gt;&#x27;+zwHtml+
+  var v11Extra=(window.v11MatchExtra?window.v11MatchExtra(A,B,ca,cb,za,zb,sync):&quot;&quot;);
+  var html=&#x27;&lt;div class=&quot;pro-grid&quot;&gt;&#x27;+ca.html+cb.html+&#x27;&lt;/div&gt;&#x27;+zwHtml+v11Extra+
     &#x27;&lt;div class=&quot;verdict&quot;&gt;&lt;b&gt;十神互看：&lt;/b&gt;&#x27;+escapeHtml(A.name)+&quot;看&quot;+escapeHtml(B.name)+&quot;是&lt;b&gt;&quot;+crossA+&quot;&lt;/b&gt;，&quot;+escapeHtml(B.name)+&quot;看&quot;+escapeHtml(A.name)+&quot;是&lt;b&gt;&quot;+crossB+&quot;&lt;/b&gt;。&quot;+
     (favorHelp.length?&quot;&lt;br&gt;&lt;b&gt;五行互補：&lt;/b&gt;&quot;+favorHelp.map(escapeHtml).join(&quot;；&quot;)+&quot;。&quot;:&quot;&lt;br&gt;&lt;b&gt;五行互補：&lt;/b&gt;兩人喜用互補不明顯，靠生活習慣互相配合。&quot;)+
     &quot;&lt;br&gt;&lt;b&gt;大運同步：&lt;/b&gt;未來十年較同步的是 &lt;b&gt;&quot;+syncText+&quot;&lt;/b&gt;，適合一起推進結婚、買房、事業等大事（傾向參考）。&lt;/div&gt;&quot;;
@@ -3896,6 +3972,8 @@ $(&quot;match-go&quot;).addEventListener(&quot;click&quot;,function(){
     &quot;十神互看：&quot;+A.name+&quot;看&quot;+B.name+&quot;是&quot;+pro.crossA+&quot;，&quot;+B.name+&quot;看&quot;+A.name+&quot;是&quot;+pro.crossB+&quot;；大運同步較好：&quot;+pro.syncText+&quot;\n&quot;+
     &quot;未來三年最旺：&quot;+bestYear+&quot; 年（&quot;+bestScore+&quot; 分）&quot;+
     &quot;\n—— 用「Musi天命AI」合的八字，你也來合合看你和他的緣分幾分！&quot;;
+  window.__v11Line=window.__v11Line||{};
+  window.__v11Line.match=&quot;【Musi天命AI · 合婚】緣分&quot;+total+&quot;分（&quot;+level+&quot;），未來三年以&quot;+bestYear+&quot;年較旺。感情靠相處，傾向參考不保證。&quot;;
   matchCard={a:A.name,b:B.name,total:total,level:level,bestYear:bestYear,bestScore:bestScore};
   var r=$(&quot;match-result&quot;);r.classList.add(&quot;show&quot;);
   r.scrollIntoView({behavior:&quot;auto&quot;,block:&quot;start&quot;});
@@ -5763,10 +5841,10 @@ BABY_CHARS.forEach(function(list,el){
 });
 var BABY_THEME={h:&quot;健康平安&quot;,s:&quot;聰明有才&quot;,r:&quot;富貴好命&quot;,g:&quot;溫柔善良&quot;,b:&quot;勇敢大方&quot;};
 /* ---- 姓名學：康熙筆畫、五格、三才 ---- */
-var STROKES={};
-&quot;柏9 松8 楓13 桐10 梓11 榕14 樺16 棠12 楠13 柔9 榮14 杰8 楷13 棋12 植12 森12 林8 芷10 芸10 若11 茵12 莉13 華14 英11 茂11 彬11 彥9 炎8 炫9 煜13 燁16 煊13 旭6 昊8 昱9 晟11 晨11 晴12 暖13 彤7 丹4 靈24 寧14 樂15 曜18 景12 智12 明8 昌8 昕8 晏10 昭9 念8 安6 宇6 宸10 宥9 容10 婉11 宛8 宜8 怡9 恩10 惠12 悠11 岳8 峰10 峻10 坤8 培11 城10 堂11 堅11 聖13 允4 羽6 翔12 依8 偉11 佑7 佳8 銘14 鋒15 錦16 鈞12 鈺13 鈴13 鑫24 鎮18 鋐15 鑑22 儒16 倫10 修10 俊9 倩10 姿9 姍9 婕11 嫻15 如6 孜7 承8 尚8 書10 詩13 誠14 謙17 譽21 浩11 海10 洋10 澤16 潤15 涵11 淳11 清12 潔15 湘13 沛8 沁7 汐7 泓8 淇12 淑12 婷12 媛12 妍7 妙7 文4 雯12 雲12 霖16 震15 雪11 露21 希7 宏7 弘5 陳16 黃12 張11 李7 王4 吳7 劉15 蔡17 楊13 許11 鄭19 謝17 郭15 洪10 邱12 曾12 廖14 賴16 徐10 周8 葉15 蘇22 江7 莊13 呂7 何7 羅20 高10 蕭18 潘16 朱6 簡18 鍾17 彭12 游13 詹13 胡11 施9 沈8 余7 盧16 梁11 趙14 顏18 柯9 翁10 魏18 孫10 戴18 范11 方4 宋7 鄧19 杜7 侯9 曹11 薛19 丁2 卓8 馬10 董15 唐10 藍20 石5 姚9 連14 汪8 古5 毛4 姜9 湯12 傅12 康11 白5 田5 陶11 伍6 顧21 尤4 孟8 龔22 程12 袁10 柳9 錢16 馮12 韓17 孔4 嚴20 金8 歐15 陽17 司5 諸16 葛15 夏10 上3 官8 令5 狐8 皇9 甫7 尉11 遲16 公4 冶7 太4 史5 仲6 軒10 轅17 東8 西6 門8 南9 宮10 北5 長8 慕15 徒10 空8 申5 屠15 正5 宗8 政9 濮18 于3 單12 亓4 叔8 羊6 離19 鮮17 閭15 丘5 寇11 仉4 督13 子3 車7 顓18 端14 木4 巫7 漆14 雕16 壤20 駟14 良7 拓9 跋12 夾7 谷7 宰11 父4 穀15 晉10 楚13 閆6 法8 汝7 鄢13 涂11 欽12 歸18 帥9 緱15 亢4 況8 後9 有6 琴12 左5 商11 牟6 佘7 佴8 伯7 賞15 墨15 哈9 譙19 笪12 年6 愛13 佟7 第11 五4 言7 福14 齊14 元4 卜2 平5 和8 穆16 尹4 邵7 湛12 祁8 禹9 狄7 米6 貝7 臧14 計9 伏6 成7 談15 茅9 龐19 熊14 紀9 舒12 屈8 項12 祝10 阮12 閔12 席10 季8 麻11 強11 賈13 路13 婁11 危6 童12 梅11 盛12 刁2 陸16 荀10 於8 甄14 曲6 家10 封9 芮10 羿11 儲17 靳13 汲7 邴8 糜17 井4 段9 富12 烏10 焦12 巴4 弓3 牧9 隗17 山3 宓10 蓬17 全6 郗10 班10 仰6 秋9 伊6 仇4 欒23 暴15 甘5 鈄12 厲15 戎6 祖10 武8 符11 束7 龍16 幸8 韶14 郜11 黎15 薊17 薄17 印6 宿11 懷20 蒲14 邰8 從11 鄂12 索10 咸9 籍20 藺21 蒙14 池7 喬12 陰11 鬱29 胥10 能11 蒼15 雙20 聞14 莘11 黨21 翟15 譚20 貢10 勞12 逄11 姬10 扶8 堵12 冉5 酈26 雍13 郤10 璩18 桑11 桂11 牛4 壽14 通11 邊19 扈11 燕16 冀16 郟10 浦11 農13 溫14 別7 柴10 瞿18 閻16 充6 茹12 習11 宦10 艾7 魚11 向6 易8 慎14 戈5 庾12 終11 暨14 居8 衡16 步7 都12 耿11 滿14 匡6 國11 廣15 祿13 闕18 殳9 沃7 利7 蔚15 越13 夔21 隆18 師10 鞏17 厙13 聶23 晁10 勾4 敖11 融16 冷8 訾14 辛8 闞18 那7 饒21 毋5 沙8 乜2 養15 鞠17 須12 豐18 巢12 關20 蒯17 相9 查9 荊13 紅9 竺9 權22 逯11 蓋14 益10 桓11 万3 俟10 女3 小3 大3 天4 心4 日4 月4 志7 忠8 仁4 義13 禮18 信9 勇9 健11 喜12 春9 冬5 中4 民5 建9 豪14 雄12 美9 麗19 娟10 雅12 慧15 敏11 靜16 蘭21 菊13 竹6 玉5 銀14 珍9 珠10 琳12 瑤14 璇17 嘉14 欣8 庭10 廷7 哲10 學16 斌12 萱15 曦20 馨20 悅11 笑10 夢14 望11 未5 來8 永5 恆9 毅15 剛10 孝7 讓24 情12 緣15 分4 合6 圓13 盈9 收6 功5 名6 達13 進12 遠14 深11 博12 問11 思9 想13 感13 慶15 賀12 歡22 快8 壯7 猛11 威9 德15 道13 理11 真10 善12 好6 賢15 冠9 憲16 逸11 然12 亦6 睿14 貴12 財10 源13 泉9 河8 湖12 溪13 地6 人2 一1 二2 三3 四5 六4 七2 八2 九2 十2 百6 千3 萬15 億15 兆6 京8 市5 縣16 區11 鄉13 村7 里7 鄰15 品9 晶12 磊15 焱12 淼12 垚9 犇12 光6 亮9 星9 辰7 宙8 飛9 虎8 鳳14 麟23 麒19 瑞13 祥11 吉6 順12 興16 寶20 青8 綠14 紫12 黑12&quot;.split(&quot; &quot;).forEach(function(t){STROKES[t.charAt(0)]=+t.slice(1)});
+var STROKES={}; var STROKES_MANUAL={}; /* 手動填入的筆畫來源標記 */
+&quot;柏9 松8 楓13 桐10 梓11 榕14 樺16 棠12 楠13 柔9 榮14 杰8 楷13 棋12 植12 森12 林8 芷10 芸10 若11 茵12 莉13 華14 英11 茂11 彬11 彥9 炎8 炫9 煜13 燁16 煊13 旭6 昊8 昱9 晟11 晨11 晴12 暖13 彤7 丹4 靈24 寧14 樂15 曜18 景12 智12 明8 昌8 昕8 晏10 昭9 念8 安6 宇6 宸10 宥9 容10 婉11 宛8 宜8 怡9 恩10 惠12 悠11 岳8 峰10 峻10 坤8 培11 城10 堂11 堅11 聖13 允4 羽6 翔12 依8 偉11 佑7 佳8 銘14 鋒15 錦16 鈞12 鈺13 鈴13 鑫24 鎮18 鋐15 鑑22 儒16 倫10 修10 俊9 倩10 姿9 姍9 婕11 嫻15 如6 孜7 承8 尚8 書10 詩13 誠14 謙17 譽21 浩11 海10 洋10 澤16 潤15 涵11 淳11 清12 潔15 湘13 沛8 沁7 汐7 泓8 淇12 淑12 婷12 媛12 妍7 妙7 文4 雯12 雲12 霖16 震15 雪11 露21 希7 宏7 弘5 陳16 黃12 張11 李7 王4 吳7 劉15 蔡17 楊13 許11 鄭19 謝17 郭15 洪10 邱12 曾12 廖14 賴16 徐10 周8 葉15 蘇22 江7 莊13 呂7 何7 羅20 高10 蕭18 潘16 朱6 簡18 鍾17 彭12 游13 詹13 胡11 施9 沈8 余7 盧16 梁11 趙14 顏18 柯9 翁10 魏18 孫10 戴18 范11 方4 宋7 鄧19 杜7 侯9 曹11 薛19 丁2 卓8 馬10 董15 唐10 藍20 石5 姚9 連14 汪8 古5 毛4 姜9 湯13 傅12 康11 白5 田5 陶11 伍6 顧21 尤4 孟8 龔22 程12 袁10 柳9 錢16 馮12 韓17 孔4 嚴20 金8 歐15 陽17 司5 諸16 葛15 夏10 上3 官8 令5 狐8 皇9 甫7 尉11 遲16 公4 冶7 太4 史5 仲6 軒10 轅17 東8 西6 門8 南9 宮10 北5 長8 慕15 徒10 空8 申5 屠15 正5 宗8 政9 濮18 于3 單12 亓4 叔8 羊6 離19 鮮17 閭15 丘5 寇11 仉4 督13 子3 車7 顓18 端14 木4 巫7 漆14 雕16 壤20 駟14 良7 拓9 跋12 夾7 谷7 宰11 父4 穀15 晉10 楚13 閆6 法8 汝7 鄢13 涂11 欽12 歸18 帥9 緱15 亢4 況8 後9 有6 琴12 左5 商11 牟6 佘7 佴8 伯7 賞15 墨15 哈9 譙19 笪12 年6 愛13 佟7 第11 五4 言7 福14 齊14 元4 卜2 平5 和8 穆16 尹4 邵12 湛12 祁8 禹9 狄7 米6 貝7 臧14 計9 伏6 成7 談15 茅9 龐19 熊14 紀9 舒12 屈8 項12 祝10 阮12 閔12 席10 季8 麻11 強11 賈13 路13 婁11 危6 童12 梅11 盛12 刁2 陸16 荀10 於8 甄14 曲6 家10 封9 芮10 羿11 儲17 靳13 汲7 邴8 糜17 井4 段9 富12 烏10 焦12 巴4 弓3 牧9 隗17 山3 宓10 蓬17 全6 郗10 班10 仰6 秋9 伊6 仇4 欒23 暴15 甘5 鈄12 厲15 戎6 祖10 武8 符11 束7 龍16 幸8 韶14 郜11 黎15 薊17 薄17 印6 宿11 懷20 蒲14 邰8 從11 鄂12 索10 咸9 籍20 藺21 蒙14 池7 喬12 陰11 鬱29 胥10 能11 蒼15 雙20 聞14 莘11 黨21 翟15 譚20 貢10 勞12 逄11 姬10 扶8 堵12 冉5 酈26 雍13 郤10 璩18 桑11 桂11 牛4 壽14 通11 邊19 扈11 燕16 冀16 郟10 浦11 農13 溫14 別7 柴10 瞿18 閻16 充6 茹12 習11 宦10 艾7 魚11 向6 易8 慎14 戈5 庾12 終11 暨14 居8 衡16 步7 都12 耿11 滿14 匡6 國11 廣15 祿13 闕18 殳9 沃7 利7 蔚15 越13 夔21 隆18 師10 鞏17 厙13 聶23 晁10 勾4 敖11 融16 冷8 訾14 辛8 闞18 那7 饒21 毋5 沙8 乜2 養15 鞠17 須12 豐18 巢12 關20 蒯17 相9 查9 荊13 紅9 竺9 權22 逯11 蓋14 益10 桓11 万3 俟10 女3 小3 大3 天4 心4 日4 月4 志7 忠8 仁4 義13 禮18 信9 勇9 健11 喜12 春9 冬5 中4 民5 建9 豪14 雄12 美9 麗19 娟10 雅12 慧15 敏11 靜16 蘭21 菊13 竹6 玉5 銀14 珍9 珠10 琳12 瑤14 璇17 嘉14 欣8 庭10 廷7 哲10 學16 斌12 萱15 曦20 馨20 悅11 笑10 夢14 望11 未5 來8 永5 恆9 毅15 剛10 孝7 讓24 情12 緣15 分4 合6 圓13 盈9 收6 功5 名6 達13 進12 遠14 深11 博12 問11 思9 想13 感13 慶15 賀12 歡22 快8 壯7 猛11 威9 德15 道13 理11 真10 善12 好6 賢15 冠9 憲16 逸11 然12 亦6 睿14 貴12 財10 源13 泉9 河8 湖12 溪13 地6 人2 一1 二2 三3 四5 六4 七2 八2 九2 十2 百6 千3 萬15 億15 兆6 京8 市5 縣16 區11 鄉13 村7 里7 鄰15 品9 晶12 磊15 焱12 淼12 垚9 犇12 光6 亮9 星9 辰7 宙8 飛9 虎8 鳳14 麟23 麒19 瑞13 祥11 吉6 順12 興16 寶20 青8 綠14 紫12 黑12&quot;.split(&quot; &quot;).forEach(function(t){STROKES[t.charAt(0)]=+t.slice(1)});
 /* 補字庫：穎、妤、婧等常用名字字與常見姓氏，一次補齊，查名字不再卡住 */
-&quot;穎16 妤7 婧11 婭11 嫚14 嫣15 嫦14 嬋15 嬌15 妘7 妡7 妞7 妃6 妹8 妻8 妾8 姊8 始8 姐9 姑9 娃9 姣9 姮9 姻10 姵10 婢11 婦11 媚12 嫂13 嬰17 孀20 玲10 珊10 珮10 瑩15 璃16 玎7 玖7 珏9 珂10 珈10 珉10 珞11 琦13 琪13 琬13 琰13 瑋14 瑜14 璟17 環17 瓊20 瓏21 宬10 定8 寓12 寬15 寵19 守6 完7 客9 宣9 室9 害10 寄11 密11 寒12 實14 彰14 影15 斐12 旋11 族11 旗14 慈14 憂15 意13 映9 晉10 暢14 曉16 朗11 朝12 期12 朔10 杏7 材7 村7 杞7 杉7 板8 枝8 柱9 柚9 柄9 柑9 染9 柿9 栩10 桃10 桔10 梧11 梨11 梢11 梯11 桶11 梵11 條11 棟12 棲12 楨13 楣13 榛14 榆13 槐14 樑15 樟15 樹16 橋16 機16 檸18 櫻21 汶7 沅7 沐7 沂7 波8 泡8 泣8 泥8 注8 泳8 治8 沿8 泄8 洗9 洞9 津9 洲9 活9 洽9 派9 浪10 流10 浮10 浴10 淚11 淵12 添11 混11 港12 湊12 湧12 滄14 漁14 漂14 漩14 漾14 潮15 濂16 濃16 瀚20 瀾21 灰6 災7 炊8 炒8 炳9 烈10 烘10 烙10 烽11 焉11 焙11 焚12 焰12 無12 煉13 煒13 煙13 煦13 照13 煥13 煌13 煩13 煮13 熙14 熔14 熱15 熟15 燦17 營17 爍20 圳6 坊7 址7 均7 坡8 坦8 坪8 垂8 型9 垣9 垠9 埃10 埋10 埔10 域11 基11 堯12 報12 場12 堰12 塊13 塑13 塔13 塗13 塘13 塞13 填13 塵14 境14 墊14 墉14 墩15 墾16 壇16 壘18 釗11 釘10 針10 釦11 釵11 銅14 銓14 銳15 銷15 鋼16 錫16 錚16 錯16 錡16 鎧18 鎬18 鏡19 鐘20 鑽27 芊9 芙10 芳10 芬10 芭10 花10 芹10 芥10 芯10 芽11 苗11 苓11 苑11 苒11 苔11 苦11 苞11 苡11 茉11 茜12 荃12 荷13 莎13 莞13 莒13 莓13 菁14 菌14 萍14 萌14 萊14 菱14 葦15 葵15 葶15 蒂15 蓉16 蓮17 蓓16 蔣17 蔭17 蕙18 蕊18 薇19 薰20 藝21 蘋23 仕5 伶7 佩8 佶8 使8 侃8 俐9 俠9 俸10 倪10 偲11 傑12 傀12 備12 傳13 傷13 傾13 傲13 僧14 優17 可5 右5 叮5 叨5 同6 君7 含7 吟7 呈7 命8 哆9 哇9 哉9 員10 唸11 唱11 唯11 啞12 喻12 喧12 嘟15 器16 必5 忌7 忍7 忘7 忙6 忻8 恬10 恪10 恭10 息10 惟11 惡12 悲12 悶12 憐15 懂16 懿22 訂9 訊10 討10 訓10 訖10 記10 訝11 訢11 訪11 設11 訴12 詠12 語14 說14 誌14 認14 誘14 誰15 課15 調15 請15 諾16 謀16 謠17 證19 讀22 岑7 岱8 岡8 岢8 岸8 岩8 峙9 峯10 崇11 崙11 崎11 崢11 嵐12 嵩13 嶄14 嶺17 巔22 雨8 雹13 零13 雷13 電13 需14 霏16 霜17 霞17 霧19 鳥11 鳴14 鴻17 鵬19 鶴21 鷹24 鮑16 鯉19 駿17 騰20 韋9 郎13 魯15 俞9 任6 費12 廉13 滕15 殷10 畢11 郝14 鄔17 常11 時10 皮5 卞4 孤8 孩9 孺17 行6 形7 彷7 彿8 往8 征8 徊9 很9 律9 徑10 得11 徘11 御12 復12 循12 微13 徹15 徵15 力2 加5 助7 努7 勁9 勉9 動11 務11 勝12 勢13 勤13 勳16 勵17 下3 前9 秒9 禾5 秀7 私7 秉8 科9 秧10 秩10 租10 秦10 秤10 稀12 稅12 稚13 種14 稱14 稻15 稼15 積16 穗17 穩19 笙11 笛11 筆12 筠13 筱13 筷13 節15 築16 篤16 簾19 籃20 糸6 約9 純10 紗10 紙10 級10 紛10 素10 細11 紹11 組11 結12 絮12 絲12 絹13 綺14 綸14 綾14 綿14 緯15 練15 緻16 繁17 織18 繡19 繼20 衣6 表8 袖10 被10 裕12 裴14 裹14 褐15 複15 襄17 覽21 見7 規11 視12 親16 覺20 觀25 貞9 負9 貧11 貨11 販11 貪11 責11 買12 貼12 貿12 賓14 質15 賺19 軟11 較13 載13 輔14 輝15 輪15 輯16 輸16 轍22 閏11 閘13 閥14 閱15 闊17 防7 阱8 阪8 阡8 阿8 陀8 附9 陂9 降9 限9 陛10 陡10 院10 陣10 除10 陲11 陪11 隅12 隊12 階12 隔13 際14 障14 隧16 隱17 隴19 邸8 郁9 鄴19 龜16 鹿11 麋17 麝21&quot;.split(&quot; &quot;).forEach(function(t){STROKES[t.charAt(0)]=+t.slice(1)});
+&quot;邢11 穎16 妤7 婧11 婭11 嫚14 嫣15 嫦14 嬋15 嬌15 妘7 妡7 妞7 妃6 妹8 妻8 妾8 姊8 始8 姐9 姑9 娃9 姣9 姮9 姻10 姵10 婢11 婦11 媚12 嫂13 嬰17 孀20 玲10 珊10 珮10 瑩15 璃16 玎7 玖7 珏9 珂10 珈10 珉10 珞11 琦13 琪13 琬13 琰13 瑋14 瑜14 璟17 環17 瓊20 瓏21 宬10 定8 寓12 寬15 寵19 守6 完7 客9 宣9 室9 害10 寄11 密11 寒12 實14 彰14 影15 斐12 旋11 族11 旗14 慈14 憂15 意13 映9 晉10 暢14 曉16 朗11 朝12 期12 朔10 杏7 材7 村7 杞7 杉7 板8 枝8 柱9 柚9 柄9 柑9 染9 柿9 栩10 桃10 桔10 梧11 梨11 梢11 梯11 桶11 梵11 條11 棟12 棲12 楨13 楣13 榛14 榆13 槐14 樑15 樟15 樹16 橋16 機16 檸18 櫻21 汶7 沅7 沐7 沂7 波8 泡8 泣8 泥8 注8 泳8 治8 沿8 泄8 洗9 洞9 津9 洲9 活9 洽9 派9 浪10 流10 浮10 浴10 淚11 淵12 添11 混11 港12 湊12 湧12 滄14 漁14 漂14 漩14 漾14 潮15 濂16 濃16 瀚20 瀾21 灰6 災7 炊8 炒8 炳9 烈10 烘10 烙10 烽11 焉11 焙11 焚12 焰12 無12 煉13 煒13 煙13 煦13 照13 煥13 煌13 煩13 煮13 熙14 熔14 熱15 熟15 燦17 營17 爍20 圳6 坊7 址7 均7 坡8 坦8 坪8 垂8 型9 垣9 垠9 埃10 埋10 埔10 域11 基11 堯12 報12 場12 堰12 塊13 塑13 塔13 塗13 塘13 塞13 填13 塵14 境14 墊14 墉14 墩15 墾16 壇16 壘18 釗11 釘10 針10 釦11 釵11 銅14 銓14 銳15 銷15 鋼16 錫16 錚16 錯16 錡16 鎧18 鎬18 鏡19 鐘20 鑽27 芊9 芙10 芳10 芬10 芭10 花10 芹10 芥10 芯10 芽11 苗11 苓11 苑11 苒11 苔11 苦11 苞11 苡11 茉11 茜12 荃12 荷13 莎13 莞13 莒13 莓13 菁14 菌14 萍14 萌14 萊14 菱14 葦15 葵15 葶15 蒂15 蓉16 蓮17 蓓16 蔣17 蔭17 蕙18 蕊18 薇19 薰20 藝21 蘋23 仕5 伶7 佩8 佶8 使8 侃8 俐9 俠9 俸10 倪10 偲11 傑12 傀12 備12 傳13 傷13 傾13 傲13 僧14 優17 可5 右5 叮5 叨5 同6 君7 含7 吟7 呈7 命8 哆9 哇9 哉9 員10 唸11 唱11 唯11 啞12 喻12 喧12 嘟15 器16 必5 忌7 忍7 忘7 忙6 忻8 恬10 恪10 恭10 息10 惟11 惡12 悲12 悶12 憐15 懂16 懿22 訂9 訊10 討10 訓10 訖10 記10 訝11 訢11 訪11 設11 訴12 詠12 語14 說14 誌14 認14 誘14 誰15 課15 調15 請15 諾16 謀16 謠17 證19 讀22 岑7 岱8 岡8 岢8 岸8 岩8 峙9 峯10 崇11 崙11 崎11 崢11 嵐12 嵩13 嶄14 嶺17 巔22 雨8 雹13 零13 雷13 電13 需14 霏16 霜17 霞17 霧19 鳥11 鳴14 鴻17 鵬19 鶴21 鷹24 鮑16 鯉19 駿17 騰20 韋9 郎13 魯15 俞9 任6 費12 廉13 滕15 殷10 畢11 郝14 鄔17 常11 時10 皮5 卞4 孤8 孩9 孺17 行6 形7 彷7 彿8 往8 征8 徊9 很9 律9 徑10 得11 徘11 御12 復12 循12 微13 徹15 徵15 力2 加5 助7 努7 勁9 勉9 動11 務11 勝12 勢13 勤13 勳16 勵17 下3 前9 秒9 禾5 秀7 私7 秉8 科9 秧10 秩10 租10 秦10 秤10 稀12 稅12 稚13 種14 稱14 稻15 稼15 積16 穗17 穩19 笙11 笛11 筆12 筠13 筱13 筷13 節15 築16 篤16 簾19 籃20 糸6 約9 純10 紗10 紙10 級10 紛10 素10 細11 紹11 組11 結12 絮12 絲12 絹13 綺14 綸14 綾14 綿14 緯15 練15 緻16 繁17 織18 繡19 繼20 衣6 表8 袖10 被10 裕12 裴14 裹14 褐15 複15 襄17 覽21 見7 規11 視12 親16 覺20 觀25 貞9 負9 貧11 貨11 販11 貪11 責11 買12 貼12 貿12 賓14 質15 賺19 軟11 較13 載13 輔14 輝15 輪15 輯16 輸16 轍22 閏11 閘13 閥14 閱15 闊17 防7 阱8 阪8 阡8 阿8 陀8 附9 陂9 降9 限9 陛10 陡10 院10 陣10 除10 陲11 陪11 隅12 隊12 階12 隔13 際14 障14 隧16 隱17 隴19 邸8 郁9 鄴19 龜16 鹿11 麋17 麝21&quot;.split(&quot; &quot;).forEach(function(t){STROKES[t.charAt(0)]=+t.slice(1)});
 var LUCK_BEST={1:1,3:1,5:1,6:1,7:1,8:1,11:1,13:1,15:1,16:1,17:1,18:1,21:1,23:1,24:1,25:1,29:1,31:1,32:1,33:1,35:1,37:1,39:1,41:1,45:1,47:1,48:1,52:1,57:1,58:1,61:1,63:1,65:1,67:1,68:1,81:1};
 var LUCK_HALF={26:1,27:1,30:1,38:1,40:1,42:1,49:1,50:1,51:1,53:1,55:1,71:1,72:1,73:1,74:1,75:1,77:1,78:1};
 function gridLuck(n){var m=n;while(m&gt;81)m-=80; /* 超過81減80查表（82查2），不是取模81 */
@@ -5843,11 +5921,11 @@ function calcNameology(surname,given){
     grids:grids,lucks:lucks,score:Math.round(gridPts*0.85+sancaiPts*0.15),
     sancai:{els:els,pts:sancaiPts,label:sancaiLabel,
       desc:els.map(function(e){return ELS[e]}).join(&quot;&quot;)+&quot; · &quot;+r1.text+&quot;、&quot;+r2.text+&quot;；成功運（天人）&quot;+sancaiRel(els[0],els[1]).text+&quot;、基礎運（人地）&quot;+sancaiRel(els[1],els[2]).text},
-    strokeLine:all.map(function(ch){return escapeHtml(ch)+STROKES[ch]+&quot;畫&quot;}).join(&quot; ＋ &quot;)
+    strokeLine:all.map(function(ch){return escapeHtml(ch)+STROKES[ch]+&quot;畫（&quot;+(STROKES_MANUAL[ch]?&quot;手動&quot;:&quot;字庫&quot;)+&quot;）&quot;}).join(&quot; ＋ &quot;)
   };
 }
 function wugeHtml(nm){
-  if(!nm||nm.unknown)return &#x27;&lt;div class=&quot;wuge&quot;&gt;&lt;span class=&quot;wuge-cap&quot;&gt;姓名學五格&lt;/span&gt;&lt;p class=&quot;strokes-line&quot;&gt;這個姓氏的康熙筆畫字庫還沒收錄，五格先不算；到下面「說明與支援」回報這個字，之後版本會再擴充字庫，或正式取名時請師傅人工核筆畫。&lt;/p&gt;&lt;/div&gt;&#x27;;
+  if(!nm||nm.unknown)return &#x27;&lt;div class=&quot;wuge&quot;&gt;&lt;span class=&quot;wuge-cap&quot;&gt;姓名學五格&lt;/span&gt;&lt;p class=&quot;strokes-line&quot;&gt;這個姓名有字的康熙筆畫字庫未收錄，五格先不算；請在上方手動填入該字筆畫（來源會標示「手動」）再算，或到「說明與支援」回報這個字。&lt;/p&gt;&lt;/div&gt;&#x27;;
   var names=[&quot;天格&quot;,&quot;人格&quot;,&quot;地格&quot;,&quot;外格&quot;,&quot;總格&quot;];
   return &#x27;&lt;div class=&quot;wuge&quot;&gt;&lt;span class=&quot;wuge-cap&quot;&gt;姓名學 · 五格三才（&#x27;+nm.score+&#x27; 分）&lt;/span&gt;&#x27;+
     &#x27;&lt;div class=&quot;wuge-grid&quot;&gt;&#x27;+nm.grids.map(function(g,i){
@@ -6157,7 +6235,7 @@ $(&quot;baby-manual-go&quot;).addEventListener(&quot;click&quot;,function(){
       err.classList.add(&quot;show&quot;);inputs[i].focus({preventScroll:true});return;
     }
   }
-  for(var j=0;j&lt;inputs.length;j++)STROKES[babyManualChars[j]]=parseInt(inputs[j].value,10);
+  for(var j=0;j&lt;inputs.length;j++){STROKES[babyManualChars[j]]=parseInt(inputs[j].value,10);STROKES_MANUAL[babyManualChars[j]]=1}
   babyBatch=0;babyGenerate(true);
 });
 $(&quot;baby-manual-skip&quot;).addEventListener(&quot;click&quot;,function(){
@@ -6246,7 +6324,7 @@ $(&quot;name-manual-go&quot;).addEventListener(&quot;click&quot;,function(){
     }
   }
   err.classList.remove(&quot;show&quot;);
-  for(var j=0;j&lt;inputs.length;j++)STROKES[nameManualChars[j]]=parseInt(inputs[j].value,10);
+  for(var j=0;j&lt;inputs.length;j++){STROKES[nameManualChars[j]]=parseInt(inputs[j].value,10);STROKES_MANUAL[nameManualChars[j]]=1}
   runNameCheck();
 });
 $(&quot;name-manual-report&quot;).addEventListener(&quot;click&quot;,function(){
@@ -6601,10 +6679,13 @@ $(&quot;zw-go&quot;).addEventListener(&quot;click&quot;,function(){
     return &#x27;&lt;div class=&quot;palace-card&quot;&gt;&lt;h4&gt;&#x27;+c[1]+&quot;&lt;/h4&gt;&lt;p&gt;&quot;+ZW_PALACE_MEAN[c[0]]+&quot;&lt;br&gt;&quot;+t.text+&quot;&lt;/p&gt;&lt;/div&gt;&quot;;
   }).join(&quot;&quot;);
   /* 三方四正＋四化 */
-  var sanfang=[0,4,8,6].map(function(idx){
-    var info=chart.mainStarsOfPalace(idx);
-    return ZW_PALACES[idx]+&quot; &quot;+info.stars.join(&quot;、&quot;)+(info.borrowed?&quot;（借對宮）&quot;:&quot;&quot;);
-  }).join(&quot;；&quot;);
+  function sanfangOf(baseIdx){
+    return [baseIdx,(baseIdx+4)%12,(baseIdx+8)%12,(baseIdx+6)%12].map(function(idx){
+      var info=chart.mainStarsOfPalace(idx);
+      return ZW_PALACES[idx]+&quot; &quot;+info.stars.join(&quot;、&quot;)+(info.borrowed?&quot;（空宮借對宮）&quot;:&quot;&quot;);
+    }).join(&quot;；&quot;);
+  }
+  var sanfang=sanfangOf(0);
   var sihuaLines=ZW_SIHUA[chart.yearStem].map(function(star,i){
     var idx=chart.starPalace(star);
     return &quot;&lt;b&gt;&quot;+star+ZW_HUA_NAME[i]+&quot;&lt;/b&gt;在&quot;+(idx&gt;-1?ZW_PALACES[idx]:&quot;&quot;)+&quot;：&quot;+ZW_HUA_MEAN[i];
@@ -6615,7 +6696,17 @@ $(&quot;zw-go&quot;).addEventListener(&quot;click&quot;,function(){
       return star+ZW_HUA_NAME[i]+&quot;飛入&quot;+ZW_PALACES[chart.starPalace(star)];
     }).join(&quot;、&quot;);
   }).join(&quot;&lt;br&gt;&quot;);
-  $(&quot;zw-sihua&quot;).innerHTML=&quot;&lt;b&gt;命宮三方四正&lt;/b&gt;（命宮、財帛、官祿、遷移一起看，才是你的格局）：&quot;+sanfang+&quot;。&lt;br&gt;&lt;br&gt;&quot;+
+  function feiOf(palaceIdx){
+    var b=chart.branchOfPalace(palaceIdx),st=chart.stemOf(b);
+    return ZW_PALACES[palaceIdx]+&quot;宮干&quot;+STEMS[st]+&quot;飛出四化：&quot;+ZW_SIHUA[st].map(function(star,i){
+      return star+ZW_HUA_NAME[i]+&quot;（&quot;+[&quot;祿&quot;,&quot;權&quot;,&quot;科&quot;,&quot;忌&quot;][i]+&quot;）飛入&quot;+ZW_PALACES[chart.starPalace(star)];
+    }).join(&quot;、&quot;);
+  }
+  $(&quot;zw-sihua&quot;).innerHTML=&quot;&lt;b&gt;命宮三方四正&lt;/b&gt;（命宮、財帛、官祿、遷移一起看，才是你的格局）：&quot;+sanfang+&quot;。&lt;br&gt;&quot;+
+    &quot;&lt;b&gt;夫妻宮三方四正&lt;/b&gt;（夫妻、遷移、福德、官祿一起看感情）：&quot;+sanfangOf(2)+&quot;。&lt;br&gt;&quot;+
+    &quot;&lt;b&gt;財帛宮三方四正&lt;/b&gt;（財帛、命宮、官祿、福德一起看錢）：&quot;+sanfangOf(4)+&quot;。&lt;br&gt;&quot;+
+    &quot;&lt;b&gt;官祿宮三方四正&lt;/b&gt;（官祿、命宮、財帛、夫妻一起看事業）：&quot;+sanfangOf(8)+&quot;。&lt;br&gt;&lt;br&gt;&quot;+
+    &quot;&lt;b&gt;飛星四化（宮干依五虎遁）&lt;/b&gt;：&lt;br&gt;&quot;+feiOf(0)+&quot;。&lt;br&gt;&quot;+feiOf(2)+&quot;。&lt;br&gt;&lt;br&gt;&quot;+
     &quot;&lt;b&gt;生年四化&lt;/b&gt;（&quot;+STEMS[chart.yearStem]+&quot;年生）：&lt;br&gt;&quot;+sihuaLines+
     &quot;&lt;br&gt;&lt;br&gt;&lt;b&gt;白話總看（傾向參考，不保證）：&lt;/b&gt;&quot;+
     &quot;&lt;br&gt;&lt;b&gt;財運&lt;/b&gt;看財帛宮 &quot;+zwPalaceText(chart,4).stars+&quot;；&lt;b&gt;事業&lt;/b&gt;看官祿宮 &quot;+zwPalaceText(chart,8).stars+
@@ -6688,6 +6779,8 @@ $(&quot;zw-go&quot;).addEventListener(&quot;click&quot;,function(){
     &quot;生年四化：&quot;+ZW_SIHUA[chart.yearStem].map(function(s,i){return s+ZW_HUA_NAME[i]}).join(&quot;、&quot;)+
     &quot;\n今年小限在&quot;+BRANCHES[xx.branch]+&quot;宮&quot;+ZW_PALACES[xx.palace]+&quot;，本月流月命宮在&quot;+BRANCHES[fl.monthBranch]+&quot;宮（本命&quot;+ZW_PALACES[fl.monthPalace]+&quot;），今日流日命宮在&quot;+BRANCHES[fl.dayBranch]+&quot;宮（本命&quot;+ZW_PALACES[fl.dayPalace]+&quot;）&quot;+
     &quot;\n—— 用「Musi天命AI」排的紫微盤，你也來排排看你的命宮坐什麼星！&quot;;
+  window.__v11Line=window.__v11Line||{};
+  window.__v11Line.ziwei=&quot;【Musi天命AI · 紫微斗數】命宮&quot;+mingInfo.stars+&quot;，財帛宮&quot;+zwPalaceText(chart,4).stars+&quot;、官祿宮&quot;+zwPalaceText(chart,8).stars+&quot;、夫妻宮&quot;+zwPalaceText(chart,2).stars+&quot;。傾向參考，不保證。&quot;;
   chatCtx=ctxFromBirth(y,m,d,hour);myDayEl=chatCtx.dayEl;renderToday();
   var r=$(&quot;ziwei-result&quot;);r.classList.add(&quot;show&quot;);
   r.scrollIntoView({behavior:&quot;auto&quot;,block:&quot;start&quot;});
@@ -8556,9 +8649,11 @@ function finishTarot(drawn){
   $(&quot;div-deep&quot;).style.display=&quot;none&quot;;
   $(&quot;div-cards&quot;).innerHTML=drawn.map(function(d,i){
     var c=d.card;
-    return &#x27;&lt;div class=&quot;div-card&quot;&gt;&lt;div class=&quot;pos&quot;&gt;&#x27;+DIV_POS[i]+&#x27;&lt;/div&gt;&#x27;+
-      &#x27;&lt;div class=&quot;art&#x27;+(d.rev?&quot; rev&quot;:&quot;&quot;)+&#x27;&quot;&gt;&#x27;+tarotArt(d.idx)+&#x27;&lt;/div&gt;&lt;div class=&quot;nm&quot;&gt;&#x27;+c[0]+(d.rev?&quot;（逆位）&quot;:&quot;&quot;)+&#x27;&lt;/div&gt;&#x27;+
-      &#x27;&lt;div class=&quot;kw&quot;&gt;&#x27;+c[2]+&quot;&lt;/div&gt;&lt;p&gt;&quot;+(d.rev?c[7]+&quot; &quot;:&quot;&quot;)+c[field]+&quot;&lt;/p&gt;&lt;/div&gt;&quot;;
+    var posMean=(window.TAROT_POS_MEAN&amp;&amp;window.TAROT_POS_MEAN[DIV_POS[i]])||&quot;這個位置看的是你問的事情在這裡的狀態。&quot;;
+    return &#x27;&lt;div class=&quot;div-card&quot;&gt;&lt;div class=&quot;pos&quot;&gt;&#x27;+DIV_POS[i]+&quot;（&quot;+posMean+&#x27;）&lt;/div&gt;&#x27;+
+      &#x27;&lt;div class=&quot;art&#x27;+(d.rev?&quot; rev&quot;:&quot;&quot;)+&#x27;&quot;&gt;&#x27;+tarotArt(d.idx)+&#x27;&lt;/div&gt;&lt;div class=&quot;nm&quot;&gt;&#x27;+c[0]+&quot;（&quot;+(d.rev?&quot;逆位&quot;:&quot;正位&quot;)+&#x27;）&lt;/div&gt;&#x27;+
+      &#x27;&lt;div class=&quot;kw&quot;&gt;&#x27;+c[2]+&quot;&lt;/div&gt;&lt;p&gt;&lt;b&gt;&quot;+(d.rev?&quot;逆位牌義&quot;:&quot;正位牌義&quot;)+&quot;：&lt;/b&gt;&quot;+(d.rev?c[7]:c[3])+&quot; &quot;+c[field]+&quot;&lt;/p&gt;&quot;+
+      &quot;&lt;p&gt;&lt;b&gt;一句建議：&lt;/b&gt;&quot;+c[8]+&quot;&lt;/p&gt;&lt;/div&gt;&quot;;
   }).join(&quot;&quot;);
   var names=drawn.map(function(d){return d.card[0]+(d.rev?&quot;（逆位）&quot;:&quot;&quot;)});
   var sp=tarotSpreadInfo(),coreIdx=Math.min(sp.core,drawn.length-1),lastIdx=drawn.length-1;
@@ -8580,6 +8675,8 @@ function finishTarot(drawn){
       &quot;&lt;br&gt;時機與避開：最後一張「&quot;+drawn[lastIdx].card[0]+&quot;」顯示的節奏、適合行動的時間窗與地雷，完整版逐段講。&quot;+
       &quot;&lt;br&gt;七天行動計畫：每天做一件小事，完整版一步一步排給你。&lt;/div&gt;&quot;+
       &quot;&lt;br&gt;&lt;b&gt;測試期間免費看完整版，不會扣款。&lt;/b&gt;按上面按鈕就解除模糊看完整內容。&lt;/div&gt;&quot;};
+  window.__v11Line=window.__v11Line||{};
+  window.__v11Line.tarot=&quot;【Musi天命AI · 塔羅&quot;+sp.name+&quot;】&quot;+drawn.map(function(d,i){return DIV_POS[i]+&quot;：&quot;+names[i]}).join(&quot;／&quot;)+&quot;。下一步：&quot;+drawn[lastIdx].card[8]+&quot;傾向參考，不保證。&quot;;
   try{localStorage.setItem(&quot;musi-tarot-free-v1&quot;,&quot;1&quot;)}catch(e){}
   var r=$(&quot;div-result&quot;);r.classList.add(&quot;show&quot;);
   divNote();
@@ -10377,6 +10474,161 @@ function profileWelcomeText(){
   return &quot;你好，我是&lt;b&gt;Musi天命AI 占卜師&lt;/b&gt;，可以跟我聊天算命。\n感情、財運、結婚、工作、水晶、吉日、寶寶取名都可以問，八字、紫微斗數、西洋星座三種命盤我都會排。\n先到上面「&lt;b&gt;命盤庫&lt;/b&gt;」存好自己，之後每次打開都不用再打生日；也可以直接打生日給我，例如「&lt;b&gt;1990年5月20日上午9點生&lt;/b&gt;」，或按上面「&lt;b&gt;用講的問師傅&lt;/b&gt;」直接說話。&quot;;
 }
 
+
+/* ===== v1.1：格局/調候/通關/流日、合婚對照、塔羅位置、PDF與LINE分享（本機產生） ===== */
+window.__v11Line=window.__v11Line||{};
+window.TAROT_POS_MEAN={
+ &quot;核心提醒&quot;:&quot;這張就是你現在最需要看清的一件事&quot;,
+ &quot;過去&quot;:&quot;已經發生、還在影響現在的背景&quot;,
+ &quot;現在&quot;:&quot;你目前的狀態與正在面對的局面&quot;,
+ &quot;未來&quot;:&quot;照目前方向走下去的下一步傾向&quot;,
+ &quot;現況&quot;:&quot;事情現在的樣子&quot;,
+ &quot;挑戰&quot;:&quot;擋在中間、要先處理的阻力&quot;,
+ &quot;建議&quot;:&quot;可以採取的做法與態度&quot;,
+ &quot;根源&quot;:&quot;問題底層的原因&quot;,
+ &quot;目標&quot;:&quot;你心裡想要達到的方向&quot;,
+ &quot;近未來&quot;:&quot;接下來不久會出現的變化&quot;,
+ &quot;自己&quot;:&quot;你自己的態度與位置&quot;,
+ &quot;環境&quot;:&quot;身邊的人與外在條件&quot;,
+ &quot;希望與恐懼&quot;:&quot;你最期待、也最擔心的部分&quot;,
+ &quot;結果&quot;:&quot;整件事最後的走向傾向&quot;
+};
+function v11GodPlain(god){
+ return {&quot;比肩&quot;:&quot;朋友同輩來往多，適合合作商量，錢財自己守好&quot;,&quot;劫財&quot;:&quot;人際花費較多，借貸合夥先講清&quot;,&quot;食神&quot;:&quot;適合表現、吃喝放鬆與做喜歡的事&quot;,&quot;傷官&quot;:&quot;想法多、表達強，說話留分寸&quot;,&quot;偏財&quot;:&quot;機會財與人緣較活絡，見好就收&quot;,&quot;正財&quot;:&quot;適合穩定賺錢、存錢與談實際的事&quot;,&quot;偏官&quot;:&quot;壓力與挑戰較大，穩紮穩打不衝動&quot;,&quot;正官&quot;:&quot;適合處理責任、正式文件與定下來的大事&quot;,&quot;偏印&quot;:&quot;適合學習研究、獨處想清楚&quot;,&quot;正印&quot;:&quot;貴人與長輩助力較明顯，適合學習休息&quot;}[god]||&quot;平穩經營，照日常節奏走&quot;;
+}
+window.v11BaziExtra=function(P,an,school){
+ var dayStem=P.day.stem,dayEl=STEM_EL[dayStem];
+ var total=an.scores.reduce(function(a,b){return a+b},0);
+ var cats=[{name:&quot;從財格&quot;,el:(dayEl+2)%5,label:&quot;財星&quot;},{name:&quot;從殺格&quot;,el:(dayEl+3)%5,label:&quot;官殺&quot;},{name:&quot;從兒格&quot;,el:(dayEl+1)%5,label:&quot;食傷&quot;}];
+ cats.forEach(function(c){c.score=an.scores[c.el]});
+ var dom=cats.slice().sort(function(a,b){return b.score-a.score})[0];
+ var supportStems=[P.year.stem,P.month.stem,P.hour.stem].filter(function(s){
+   var e=STEM_EL[s];return e===dayEl||e===(dayEl+4)%5;}).length;
+ var cong=(an.ratio&lt;=0.20&amp;&amp;dom.score/total&gt;=0.42&amp;&amp;supportStems===0);
+ var congText=cong
+  ? &quot;&lt;b&gt;可能&quot;+dom.name+&quot;傾向&lt;/b&gt;：日主極弱（生扶比例約&quot;+Math.round(an.ratio*100)+&quot;%）、滿盤以&quot;+dom.label+&quot;（&quot;+ELS[dom.el]+&quot;）為一勢且天干無生扶，符合本版從格嚴格條件；從格取用與正格相反，順&quot;+ELS[dom.el]+&quot;之勢看。流派對從格門檻差異很大，這裡只標傾向，重大決定請再找老師複核。&quot;
+  : &quot;&lt;b&gt;未達從格條件，不判從格&lt;/b&gt;：生扶比例約&quot;+Math.round(an.ratio*100)+&quot;%&quot;+((supportStems&gt;0||dom.score/total&lt;0.42)?&quot;，&quot;:&quot;&quot;)+(supportStems&gt;0?&quot;天干有生扶&quot;:&quot;&quot;)+(dom.score/total&lt;0.42?(supportStems&gt;0?&quot;、&quot;:&quot;&quot;)+&quot;最強一勢未滿盤&quot;:&quot;&quot;)+&quot;，照正格與扶抑／調候看，不亂判從財、從殺、從兒。&quot;;
+ var mb=P.month.branch,season=[11,0,1].indexOf(mb)&gt;-1?&quot;冬月寒&quot;:([5,6,7].indexOf(mb)&gt;-1?&quot;夏月燥&quot;:([2,3,4].indexOf(mb)&gt;-1?&quot;春月&quot;:&quot;秋月&quot;));
+ var tiao;
+ if(season===&quot;冬月寒&quot;)tiao=&quot;命局偏寒，調候喜&lt;b&gt;火&lt;/b&gt;暖局&quot;+(dayEl===0?&quot;，木日主冬生再得火土，根才暖得起來&quot;:dayEl===4?&quot;，水日主冬生水旺寒重，火是調候第一優先&quot;:&quot;&quot;)+&quot;，與扶抑喜用同方向時最明確。&quot;;
+ else if(season===&quot;夏月燥&quot;)tiao=&quot;命局偏燥，調候喜&lt;b&gt;水&lt;/b&gt;潤局&quot;+(dayEl===1?&quot;，火日主夏生火炎土燥，水潤最要緊&quot;:dayEl===2?&quot;，土日主夏生燥土，水木疏潤較好&quot;:&quot;&quot;)+&quot;，與扶抑喜用同方向時最明確。&quot;;
+ else if(season===&quot;春月&quot;)tiao=&quot;春月木氣當令、寒暖漸平，調候看日主：&quot;+(dayEl===0?&quot;木旺喜火洩秀、金修剪&quot;:dayEl===3?&quot;金生春月氣弱，喜土生金&quot;:dayEl===4?&quot;水生春月喜金水生扶&quot;:&quot;以扶抑喜用為主、寒暖為輔&quot;)+&quot;。&quot;;
+ else tiao=&quot;秋月金氣當令、漸涼漸燥，調候看日主：&quot;+(dayEl===3?&quot;金旺喜水洩秀、火煉金&quot;:dayEl===0?&quot;木生秋月受金剋，喜水生木&quot;:dayEl===1?&quot;火生秋月氣弱，喜木生火&quot;:&quot;以扶抑喜用為主、寒暖為輔&quot;)+&quot;。&quot;;
+ var pairs=[[0,2,1],[1,3,2],[2,4,3],[3,0,4],[4,1,0]];
+ var war=null;
+ pairs.forEach(function(pr){
+   if(an.scores[pr[0]]&gt;=4.2&amp;&amp;an.scores[pr[1]]&gt;=4.2){
+     if(!war||Math.min(an.scores[pr[0]],an.scores[pr[1]])&gt;Math.min(an.scores[war[0]],an.scores[war[1]]))war=pr;
+   }
+ });
+ var tongText=war
+  ? &quot;&lt;b&gt;&quot;+ELS[war[0]]+&quot;與&quot;+ELS[war[1]]+&quot;交戰&lt;/b&gt;（&quot;+ELS[war[0]]+an.scores[war[0]].toFixed(1)+&quot;、&quot;+ELS[war[1]]+an.scores[war[1]].toFixed(1)+&quot;，&quot;+ELS[war[0]]+&quot;剋&quot;+ELS[war[1]]+&quot;），通關用&lt;b&gt;&quot;+ELS[war[2]]+&quot;&lt;/b&gt;：&quot;+ELS[war[0]]+&quot;生&quot;+ELS[war[2]]+&quot;、&quot;+ELS[war[2]]+&quot;生&quot;+ELS[war[1]]+&quot;，把相剋轉成相生；生活上多用&quot;+EL_INFO[war[2]].color+&quot;、往&quot;+EL_INFO[war[2]].dir+&quot;發展作緩衝。&quot;
+  : &quot;&lt;b&gt;無需通關&lt;/b&gt;：沒有兩行同時強旺又相剋到交戰程度，照喜用走即可，不必硬補通關五行。&quot;;
+ var daysHtml=&quot;&quot;;
+ for(var i=0;i&lt;8;i++){
+   var dt=new Date();dt.setDate(dt.getDate()+i);
+   var dp=pillars(dt.getFullYear(),dt.getMonth()+1,dt.getDate(),12).day;
+   var god=tenGod(dayStem,dp.stem);
+   var label=i===0?&quot;今天流日&quot;:(i===1?&quot;明天&quot;:(dt.getMonth()+1)+&quot;/&quot;+dt.getDate());
+   daysHtml+=&quot;&lt;br&gt;&quot;+label+&quot; &quot;+dt.getFullYear()+&quot;/&quot;+(dt.getMonth()+1)+&quot;/&quot;+dt.getDate()+&quot; &lt;b&gt;&quot;+STEMS[dp.stem]+BRANCHES[dp.branch]+&quot;日&lt;/b&gt;，對日主是&lt;b&gt;&quot;+god+&quot;&lt;/b&gt;：&quot;+v11GodPlain(god)+&quot;。&quot;;
+ }
+ var schoolNote=school===&quot;tiaohou&quot;?&quot;本區照調候為主先看寒暖，再對照扶抑喜用。&quot;:school===&quot;fuyi&quot;?&quot;本區照扶抑為主先看旺衰，調候作輔助。&quot;:&quot;本區扶抑與調候並看。&quot;;
+ return &#x27;&lt;h3&gt;格局、調候、通關與流日（v1.1）&lt;/h3&gt;&lt;div class=&quot;verdict&quot; style=&quot;margin-top:0&quot;&gt;&#x27;+
+  &quot;&lt;b&gt;格局判定：&lt;/b&gt;&quot;+baziGeJu(P)+&quot;（月令&quot;+BRANCHES[mb]+&quot;本氣&quot;+STEMS[HIDDEN_STEMS[mb][0]]+&quot;，對日主為&quot;+tenGod(dayStem,HIDDEN_STEMS[mb][0])+&quot;）。&lt;br&gt;&quot;+
+  &quot;&lt;b&gt;從格偵測：&lt;/b&gt;&quot;+congText+&quot;&lt;br&gt;&quot;+
+  &quot;&lt;b&gt;調候：&lt;/b&gt;生於&quot;+season+&quot;（月支&quot;+BRANCHES[mb]+&quot;），&quot;+tiao+&quot;&lt;br&gt;&quot;+
+  &quot;&lt;b&gt;通關：&lt;/b&gt;&quot;+tongText+&quot;&lt;br&gt;&quot;+
+  &quot;&lt;b&gt;流日與未來7天：&lt;/b&gt;&quot;+daysHtml+
+  &quot;&lt;br&gt;&lt;span class=\&quot;sub\&quot;&gt;&quot;+schoolNote+&quot;以上是傾向參考，不保證；流日分量最輕，挑日子談事情用就好。&lt;/span&gt;&lt;/div&gt;&quot;;
+};
+function v11SanfangText(chart,idx){
+ return [idx,(idx+4)%12,(idx+8)%12,(idx+6)%12].map(function(i){
+   var info=chart.mainStarsOfPalace(i);
+   return ZW_PALACES[i]+&quot; &quot;+info.stars.join(&quot;、&quot;)+(info.borrowed?&quot;（空宮借對宮）&quot;:&quot;&quot;);
+ }).join(&quot;；&quot;);
+}
+window.v11MatchExtra=function(A,B,ca,cb,za,zb,sync){
+ var elLine=ELS.map(function(e,i){
+   return e+&quot;：&quot;+escapeHtml(A.name)+&quot; &quot;+ca.an.scores[i].toFixed(1)+&quot;／&quot;+escapeHtml(B.name)+&quot; &quot;+cb.an.scores[i].toFixed(1);
+ }).join(&quot;、&quot;);
+ var notes=[];
+ if(cb.an.scores[ca.an.favor]&gt;=4)notes.push(B.name+&quot;命裡&quot;+ELS[ca.an.favor]+&quot;較有力，補&quot;+A.name+&quot;喜用（互補）&quot;);
+ if(ca.an.scores[cb.an.favor]&gt;=4)notes.push(A.name+&quot;命裡&quot;+ELS[cb.an.favor]+&quot;較有力，補&quot;+B.name+&quot;喜用（互補）&quot;);
+ function strongest(an){var k=0;for(var i=1;i&lt;5;i++)if(an.scores[i]&gt;an.scores[k])k=i;return k}
+ var sa=strongest(ca.an),sb=strongest(cb.an);
+ if((sa+2)%5===cb.an.favor)notes.push(A.name+&quot;最強的&quot;+ELS[sa]+&quot;剋&quot;+B.name+&quot;喜用&quot;+ELS[cb.an.favor]+&quot;，相處上&quot;+A.name+&quot;氣勢較壓人，要多讓一步（相剋提醒）&quot;);
+ if((sb+2)%5===ca.an.favor)notes.push(B.name+&quot;最強的&quot;+ELS[sb]+&quot;剋&quot;+A.name+&quot;喜用&quot;+ELS[ca.an.favor]+&quot;，相處上&quot;+B.name+&quot;氣勢較壓人，要多讓一步（相剋提醒）&quot;);
+ if(!notes.length)notes.push(&quot;兩人五行互補與相剋都不明顯，靠生活習慣與溝通配合&quot;);
+ function dayunLine(p,info){
+   var c=info.dy.nowCycle;
+   if(!c)return escapeHtml(p.name)+&quot;目前起運前，感情先看本命配偶星與夫妻宮。&quot;;
+   var god=tenGod(p.P.day.stem,c.stem);
+   return escapeHtml(p.name)+&quot;目前大運 &lt;b&gt;&quot;+c.gz+&quot;（&quot;+c.a0+&quot;–&quot;+c.a1+&quot;歲）&lt;/b&gt;，大運干對日主是&lt;b&gt;&quot;+god+&quot;&lt;/b&gt;：&quot;+v11GodPlain(god)+&quot;（感情面同理參考）。&quot;;
+ }
+ function moveReasons(p,z,year){
+   if(!z)return [];
+   var ys=((year-4)%10+10)%10,yb=((year-4)%12+12)%12,out=[];
+   if(yb===z.branch)out.push(&quot;流年太歲入夫妻宮&quot;);
+   if(yb===mod12(z.branch+6))out.push(&quot;流年沖夫妻宮&quot;);
+   if(yb===z.hongluan)out.push(&quot;流年逢紅鸞&quot;);
+   if(yb===z.tianxi)out.push(&quot;流年逢天喜&quot;);
+   ZW_SIHUA[ys].forEach(function(star,i){
+     if(z.chart.starPalace(star)===2&amp;&amp;(i===0||i===3))out.push(star+ZW_HUA_NAME[i]+&quot;入夫妻宮&quot;);
+   });
+   return out;
+ }
+ var five=sync.slice(0,5).map(function(x){
+   var ra=moveReasons(A,za,x.year),rb=moveReasons(B,zb,x.year);
+   var ys=((x.year-4)%10+10)%10,yb=((x.year-4)%12+12)%12;
+   return x.year+&quot; &quot;+STEMS[ys]+BRANCHES[yb]+&quot;年（大運同步&quot;+x.total+&quot;分）：&quot;+
+     escapeHtml(A.name)+(ra.length?&quot;夫妻宮／桃花較動（&quot;+ra.join(&quot;、&quot;)+&quot;）&quot;:&quot;夫妻宮平穩&quot;)+&quot;；&quot;+
+     escapeHtml(B.name)+(rb.length?&quot;夫妻宮／桃花較動（&quot;+rb.join(&quot;、&quot;)+&quot;）&quot;:&quot;夫妻宮平穩&quot;);
+ }).join(&quot;&lt;br&gt;&quot;);
+ var spouseSf=(za&amp;&amp;zb)
+  ? &quot;&lt;b&gt;雙方夫妻宮三方四正對照：&lt;/b&gt;&lt;br&gt;&quot;+escapeHtml(A.name)+&quot;：&quot;+v11SanfangText(za.chart,2)+&quot;&lt;br&gt;&quot;+escapeHtml(B.name)+&quot;：&quot;+v11SanfangText(zb.chart,2)+&quot;&lt;br&gt;&quot;
+  : &quot;&quot;;
+ return &#x27;&lt;div class=&quot;verdict&quot;&gt;&lt;b&gt;五行強弱對照（v1.1）：&lt;/b&gt;&#x27;+elLine+&quot;。&lt;br&gt;&quot;+
+  &quot;&lt;b&gt;互補／相剋：&lt;/b&gt;&quot;+notes.map(escapeHtml).join(&quot;；&quot;)+&quot;。&lt;br&gt;&quot;+spouseSf+
+  &quot;&lt;b&gt;雙方目前大運：&lt;/b&gt;&lt;br&gt;&quot;+dayunLine(A,ca)+&quot;&lt;br&gt;&quot;+dayunLine(B,cb)+&quot;&lt;br&gt;&quot;+
+  &quot;&lt;b&gt;未來5年流年同步看：&lt;/b&gt;&lt;br&gt;&quot;+five+
+  &quot;&lt;br&gt;&lt;span class=\&quot;sub\&quot;&gt;哪一年兩人同時較動，適合一起談定下來的大事；只有一人動，另一人多陪伴。傾向參考，不保證，A／B 對調分數對稱。&lt;/span&gt;&lt;/div&gt;&quot;;
+};
+function v11LineShare(key,btn){
+ var text=(window.__v11Line||{})[key];
+ if(!text){btn.textContent=&quot;先算出結果，再按LINE分享&quot;;setTimeout(function(){btn.textContent=&quot;LINE分享（不帶出生年月日）&quot;},2400);return;}
+ var url=&quot;https://line.me/R/msg/text/?&quot;+encodeURIComponent(text+&quot;\n官網：https://love666588.github.io/tianming/&quot;);
+ var w=window.open(url,&quot;_blank&quot;);
+ if(!w)copyText(text,btn,&quot;彈窗被擋，已複製摘要，貼到LINE即可&quot;);
+}
+function v11Pdf(title,resultId,btn,statusId){
+ var el=document.getElementById(resultId);
+ var text=el?el.innerText.trim():&quot;&quot;;
+ var status=statusId?document.getElementById(statusId):null;
+ if(!text){if(status)status.textContent=&quot;先算出結果，再按下載PDF。&quot;;return;}
+ var w=window.open(&quot;&quot;,&quot;_blank&quot;);
+ if(!w){
+   copyText(text,btn,&quot;彈窗被擋，已複製結果文字&quot;);
+   if(status)status.textContent=&quot;瀏覽器擋住新視窗，已改複製結果文字到剪貼簿，貼到文件再存成PDF也可以。&quot;;
+   return;
+ }
+ var doc=&quot;&lt;!doctype html&gt;&lt;html lang=\&quot;zh-Hant\&quot;&gt;&lt;head&gt;&lt;meta charset=\&quot;utf-8\&quot;&gt;&lt;title&gt;&quot;+escapeHtml(title)+&quot;&lt;/title&gt;&quot;+
+  &quot;&lt;style&gt;body{font-family:&#x27;PingFang TC&#x27;,&#x27;Microsoft JhengHei&#x27;,sans-serif;color:#221a4a;line-height:1.8;padding:32px}h1{font-size:24px}pre{white-space:pre-wrap;font:inherit}.note{color:#554a78;border:1px dashed #c9971c;padding:10px 14px;border-radius:12px}@media print{.note{display:none}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&quot;+
+  &quot;&lt;h1&gt;&quot;+escapeHtml(title)+&quot;&lt;/h1&gt;&lt;p class=\&quot;note\&quot;&gt;這是本機產生的報告，沒有上傳。在列印視窗選「另存為PDF」即可下載；手機選分享／列印再存成PDF。&lt;/p&gt;&quot;+
+  &quot;&lt;pre&gt;&quot;+escapeHtml(text)+&quot;&lt;/pre&gt;&lt;p&gt;Musi天命AI v1.1 · 2026-12-30 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&quot;;
+ w.document.open();w.document.write(doc);w.document.close();w.focus();
+ if(status)status.textContent=&quot;已開列印視窗，請選「另存為PDF」下載。&quot;;
+ setTimeout(function(){try{w.print()}catch(e){}},350);
+}
+(function(){
+ function wire(id,fn){var b=document.getElementById(id);if(b)b.addEventListener(&quot;click&quot;,function(){fn(this)})}
+ wire(&quot;bazi-pdf&quot;,function(b){v11Pdf(&quot;Musi天命AI 八字報告&quot;,&quot;result&quot;,b,&quot;bazi-share-status&quot;)});
+ wire(&quot;zw-pdf&quot;,function(b){v11Pdf(&quot;Musi天命AI 紫微斗數報告&quot;,&quot;ziwei-result&quot;,b,&quot;zw-share-status&quot;)});
+ wire(&quot;match-pdf&quot;,function(b){v11Pdf(&quot;Musi天命AI 合婚報告&quot;,&quot;match-result&quot;,b,&quot;match-share-status&quot;)});
+ wire(&quot;bazi-line&quot;,function(b){v11LineShare(&quot;bazi&quot;,b)});
+ wire(&quot;zw-line&quot;,function(b){v11LineShare(&quot;ziwei&quot;,b)});
+ wire(&quot;match-line&quot;,function(b){v11LineShare(&quot;match&quot;,b)});
+ wire(&quot;div-line&quot;,function(b){v11LineShare(&quot;tarot&quot;,b)});
+})();
 chatAdd(&quot;ai&quot;,profileWelcomeText());
 })();
 &lt;/script&gt;
@@ -10666,6 +10918,8 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <ul>
           <li>真 AI 命理聊天（規劃中，未推出，現在不能用）</li>
           <li>推播提醒、邀請兌換（規劃中，未推出）</li>
+          <li>會員帳號、雲端備份、管理後台、付費驗證（規劃中，未推出，現在沒有）</li>
+          <li>目前問答是本機規則式、非雲端 AI；命盤只存本機</li>
           <li>限制：未推出前不會收費、也不會假裝已連雲端；推出時價格與方式會先公告</li>
         </ul>
       </div>
@@ -10696,7 +10950,23 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>星座：</b>太陽月亮上升與行星位置用天文近似公式，靠近星座交界時請以專業星曆為準。</li>
         <li>全部解讀都是民俗文化與娛樂參考、傾向與時間窗參考，<b>不保證</b>結果，不取代醫療、法律與投資專業意見。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.0.1</b> · 2026-12-30</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1</b> · 2026-12-30（建置 v1.1.0）</p>
+    </div>
+  </section>
+
+  <section id="v11-update">
+    <h2>v1.1 更新（2026-12-30）</h2>
+    <p class="sub">這一版補的是排盤細節與分享方式，現在一樣免費測試、不扣款。</p>
+    <div class="card" style="text-align:left">
+      <ul>
+        <li><b>八字更細：</b>出生時區選項與真太陽時標準經線校正、子時換日兩種流派、扶抑／調候流派說明；結果加格局與從格判定、調候、通關、今天流日與未來7天。</li>
+        <li><b>紫微更完整：</b>夫妻、財帛、官祿三宮也給三方四正，命宮與夫妻宮宮干飛星四化列出祿權科忌飛入哪宮。</li>
+        <li><b>合婚對照：</b>雙方五行強弱與互補相剋、夫妻宮三方四正、目前大運、未來5年流年同步看。</li>
+        <li><b>塔羅與取名：</b>每張牌顯示位置意義、正逆位牌義與一句建議；康熙筆畫校正並標示字庫／手動來源，字庫未收錄可手動填。</li>
+        <li><b>下載與分享：</b>八字、紫微、合婚可下載PDF（列印視窗選「另存為PDF」，本機產生）；LINE分享只帶結論與官網連結，不自動帶出生年月日。</li>
+        <li><b>先講清楚：</b>真 AI 聊天、會員帳號、雲端備份、管理後台、付費驗證都是規劃中、未推出；目前是本機規則式問答。未來完整版規劃一次性參考 NT$60、不用訂閱。</li>
+      </ul>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1</b> · 2026-12-30（建置 v1.1.0）</p>
     </div>
   </section>
 
@@ -10796,10 +11066,10 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
       <li><b>價格：</b>現在免費測試、不扣款；未來若收費會先公告，規劃不用訂閱、不自動續訂。</li>
       <li><b>解讀：</b>照傳統命理規則排盤、白話講傾向與時間窗；民俗文化與娛樂參考，不保證準確或改運，不取代醫療、法律與投資專業意見。</li>
       <li><b>支援：</b><a href="#feedback">建議事項／修改事項／問題回報</a> · <a href="mailto:n0928191276@gmail.com">寄 Email 給作者</a> · <a href="https://www.facebook.com/profile.php?id=61597921484209" target="_blank" rel="noopener">FB 粉專</a>。請不要傳身分證字號、銀行帳號、密碼或驗證碼。</li>
-      <li><b>版本：</b>網站版本 v1.0.1 · 2026-12-30 · <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
+      <li><b>版本：</b>網站版本 v1.1 · 2026-12-30（建置 v1.1.0）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
     </ul>
   </div>
-  <p>© 2026 Musi天命AI · 網站版本 v1.0.1 · 2026-12-30</p>
+  <p>© 2026 Musi天命AI · 網站版本 v1.1 · 2026-12-30</p>
 </footer>
 
 <script>
