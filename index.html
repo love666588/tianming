@@ -3014,20 +3014,31 @@
     });
     $(&quot;talisman-download&quot;).addEventListener(&quot;click&quot;,function(){
       var t=THEMES[cur];
-      if(t.locked){$(&quot;talisman-status&quot;).textContent=&quot;星光版測試期間免費下載，不會扣款。&quot;;return;}
+      /* 星光版測試期間免費下載、不扣款：locked 不可擋下載（與頁面文案一致） */
+      $(&quot;talisman-status&quot;).textContent=&quot;桌布產生中…&quot;;
+      function fallback(blob){
+        var url=URL.createObjectURL(blob);
+        var a=document.createElement(&quot;a&quot;);a.href=url;a.download=&quot;musi-talisman-&quot;+t.id+&quot;.png&quot;;
+        document.body.appendChild(a);a.click();a.remove();
+        /* iOS 下載較慢，晚一點再 revoke，避免檔案還沒存就失效 */
+        setTimeout(function(){URL.revokeObjectURL(url);},60000);
+        $(&quot;talisman-status&quot;).textContent=&quot;桌布已下載。iPhone 存到照片後，到「設定 → 桌布」選這一張；若沒下載，請長按上方桌布圖選「儲存影像」。&quot;;
+      }
       $(&quot;talisman-canvas&quot;).toBlob(function(blob){
         if(!blob){$(&quot;talisman-status&quot;).textContent=&quot;桌布產生失敗，請再按一次。&quot;;return;}
         var file=null;try{file=new File([blob],&quot;musi-talisman-&quot;+t.id+&quot;.png&quot;,{type:&quot;image/png&quot;});}catch(e){}
-        if(file&amp;&amp;navigator.canShare&amp;&amp;navigator.canShare({files:[file]})&amp;&amp;navigator.share){
-          navigator.share({files:[file],title:t.name,text:withSiteLink(t.blessing+&quot;，娛樂參考、不保證，免費線上算命&quot;)}).then(function(){
+        var can=false;try{can=!!(file&amp;&amp;navigator.canShare&amp;&amp;navigator.canShare({files:[file]})&amp;&amp;navigator.share);}catch(e){can=false;}
+        if(can){
+          navigator.share({files:[file],title:t.name,text:t.blessing+&quot;，娛樂參考、不保證。免費線上算命：https://love666588.github.io/tianming/&quot;}).then(function(){
             $(&quot;talisman-status&quot;).textContent=&quot;已開啟分享，請選「儲存影像」，再到設定裡設成桌布。&quot;;
-          }).catch(function(){});
+          }).catch(function(err){
+            /* 使用者自己取消就不動作；其他失敗（如 iPhone 失去點擊授權）改走下載 */
+            if(err&amp;&amp;err.name===&quot;AbortError&quot;){$(&quot;talisman-status&quot;).textContent=&quot;已取消儲存。&quot;;return;}
+            fallback(blob);
+          });
           return;
         }
-        var a=document.createElement(&quot;a&quot;);a.href=URL.createObjectURL(blob);a.download=&quot;musi-talisman-&quot;+t.id+&quot;.png&quot;;
-        document.body.appendChild(a);a.click();a.remove();
-        setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-        $(&quot;talisman-status&quot;).textContent=&quot;桌布已下載。iPhone 存到照片後，到「設定 → 桌布」選這一張；Android 長按桌面選「桌布」加入。&quot;;
+        fallback(blob);
       },&quot;image/png&quot;);
     });
     render();
