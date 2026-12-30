@@ -251,7 +251,7 @@
         <div><b>✦ Musi天命AI 線上算命</b> <span>生日只存在自己的手機／瀏覽器，不上傳</span></div>
         <button class="btn btn-gold btn-small" type="button" id="fsBtn">全螢幕算命</button>
       </div>
-      <iframe id="fortuneFrame" title="Musi天命AI 線上算命" loading="eager" allow="microphone; camera; clipboard-write; fullscreen" srcdoc="&lt;!doctype html&gt;
+      <iframe id="fortuneFrame" title="Musi天命AI 線上算命" loading="eager" allow="microphone; clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;zh-Hant&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot; /&gt;
@@ -1557,7 +1557,7 @@
   &lt;section class=&quot;card&quot; id=&quot;profiles&quot;&gt;
     &lt;h2&gt;命盤庫 · 存很多人的生日&lt;span class=&quot;seal&quot;&gt;免費&lt;/span&gt;&lt;/h2&gt;
     &lt;p class=&quot;sub&quot;&gt;自己、家人、朋友、客人都可以先存起來，存一次就好。之後點「用這個人算」，八字、紫微、星座、水晶和命理問答會自動帶入，不用每次重打生日；合八字和結婚喜慶排盤都可以分別選兩個人。&lt;/p&gt;
-    &lt;div class=&quot;profile-note&quot;&gt;&lt;b&gt;先講清楚：&lt;/b&gt;命盤只存在&lt;b&gt;這支手機的 App 本機儲存&lt;/b&gt;，不會上傳，也沒有帳號雲端同步；刪除 App 或清除 App 資料就會消失。換手機前，請先用下面的「匯出備份／匯入備份」自己保管備份檔。&lt;/div&gt;
+    &lt;div class=&quot;profile-note&quot;&gt;&lt;b&gt;先講清楚：&lt;/b&gt;命盤只存在&lt;b&gt;這支手機的 App 本機儲存&lt;/b&gt;，不會上傳，也沒有帳號雲端同步；刪除 App 或清除 App 資料就會消失。換手機前，請先用下面的「匯出備份／匯入備份」自己保管備份檔。&lt;br&gt;&lt;b&gt;共用手機／瀏覽器提醒：&lt;/b&gt;命盤資料存在這台裝置的瀏覽器裡，如果手機或瀏覽器跟別人共用，別人打開這個網站／App 就可能看到命盤庫裡的姓名、生日等資料；共用裝置請不要存，或用完按下面「刪除全部個人資料」清掉。&lt;br&gt;&lt;b&gt;匯出備份檔提醒：&lt;/b&gt;備份檔含姓名／暱稱、生日、出生時間等個人資料，自己保管好，不要亂傳給別人、不要公開貼到社群。&lt;/div&gt;
     &lt;div class=&quot;profile-status&quot; id=&quot;profile-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
 
     &lt;label class=&quot;f&quot; for=&quot;profile-search&quot; id=&quot;profile-search-label&quot; hidden&gt;找人（打暱稱）&lt;/label&gt;
@@ -1599,7 +1599,9 @@
       &lt;button type=&quot;button&quot; id=&quot;profile-import-btn&quot;&gt;匯入備份（換手機用）&lt;/button&gt;
     &lt;/div&gt;
     &lt;input type=&quot;file&quot; id=&quot;profile-import&quot; accept=&quot;.json,application/json&quot; hidden&gt;
-    &lt;p class=&quot;sub&quot; style=&quot;margin:12px 0 0&quot;&gt;備份檔裡有大家的生日，自己保管好，不要傳給陌生人。存進命盤庫的人最多 50 位。&lt;/p&gt;
+    &lt;p class=&quot;sub&quot; style=&quot;margin:12px 0 0&quot;&gt;備份檔裡有大家的姓名／暱稱、生日、出生時間等個人資料，自己保管好，不要亂傳、不要傳給陌生人、不要公開貼到社群。存進命盤庫的人最多 50 位。&lt;/p&gt;
+    &lt;button class=&quot;ghost-btn&quot; id=&quot;clear-all-data-profiles&quot; type=&quot;button&quot; style=&quot;border-color:#d64541;color:#b3261e;font-weight:900&quot;&gt;刪除全部個人資料（命盤、夢境、寶寶、設定、回報草稿）&lt;/button&gt;
+    &lt;p class=&quot;sub&quot; id=&quot;clear-all-status-profiles&quot; aria-live=&quot;polite&quot; style=&quot;margin:12px 0 0&quot;&gt;&lt;/p&gt;
   &lt;/section&gt;
 
   &lt;!-- ===== 每日一句 ===== --&gt;
@@ -2584,7 +2586,7 @@
 &lt;!-- ===== 說明與支援 ===== --&gt;
   &lt;section class=&quot;card&quot; id=&quot;support&quot;&gt;
     &lt;h2&gt;說明與支援&lt;/h2&gt;
-    &lt;p class=&quot;sub&quot;&gt;基本功能免費、不用登入。完整版測試期間免費看，按「免費看完整版」就解除模糊，&lt;b&gt;不會扣款&lt;/b&gt;；現在一直免費測試。八字、紫微、星座、塔羅、文王卦、解夢、合盤、結婚喜慶、取名、命盤庫與本機命理問答都在你的手機上計算；App 不會把生日、問題、照片或影片傳到伺服器，也沒有廣告追蹤。&lt;/p&gt;
+    &lt;p class=&quot;sub&quot;&gt;基本功能免費、不用登入。完整版測試期間免費看，按「免費看完整版」就解除模糊，&lt;b&gt;不會扣款&lt;/b&gt;；現在一直免費測試。八字、紫微、星座、塔羅、文王卦、解夢、合盤、結婚喜慶、取名、命盤庫與本機命理問答都在你的手機上計算；App 不會把生日、問題、照片或影片傳到伺服器，也沒有廣告追蹤。&lt;b&gt;完整版說明：&lt;/b&gt;完整版目前免費測試、不會扣款。畫面上的模糊只是畫面提示，讓你知道完整版大概有哪些內容，不是付費保護，也不是已經在收費。未來若真的收費，會走 App 內購／後端會員權限驗證，付款與權限確認後才開通，不會只靠前端把文字模糊或隱藏來當付費保護；目前沒有假裝已有後端收費。&lt;/p&gt;
     &lt;div class=&quot;lang-row&quot;&gt;&lt;label class=&quot;lang-wrap&quot;&gt;&lt;span&gt;語言&lt;/span&gt;&lt;select class=&quot;lang-select&quot; aria-label=&quot;語言&quot;&gt;&lt;option value=&quot;zh-Hant&quot;&gt;繁體中文&lt;/option&gt;&lt;option value=&quot;en&quot;&gt;English&lt;/option&gt;&lt;option value=&quot;ja&quot;&gt;日本語&lt;/option&gt;&lt;option value=&quot;ko&quot;&gt;한국어&lt;/option&gt;&lt;option value=&quot;vi&quot;&gt;Tiếng Việt&lt;/option&gt;&lt;option value=&quot;id&quot;&gt;Bahasa Indonesia&lt;/option&gt;&lt;option value=&quot;th&quot;&gt;ไทย&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;p class=&quot;lang-note&quot;&gt;命盤術語保留中文，旁邊附翻譯；長篇解讀目前以中文為主。&lt;/p&gt;&lt;/div&gt;
     &lt;h3&gt;常見疑問，先看這裡&lt;/h3&gt;
     &lt;div class=&quot;faq&quot;&gt;
@@ -2638,7 +2640,7 @@
       &lt;/details&gt;
       &lt;details&gt;
         &lt;summary&gt;完整版推出前會扣款嗎？&lt;/summary&gt;
-        &lt;p&gt;現在看到的完整版測試期間免費看，不會扣款；現在一直免費測試。&lt;/p&gt;
+        &lt;p&gt;完整版目前免費測試、不會扣款。畫面上的模糊只是畫面提示，讓你知道完整版大概有哪些內容，不是付費保護，也不是已經在收費。未來若真的收費，會走 App 內購／後端會員權限驗證，付款與權限確認後才開通，不會只靠前端把文字模糊或隱藏來當付費保護；目前沒有假裝已有後端收費。&lt;/p&gt;
       &lt;/details&gt;
       &lt;details&gt;
         &lt;summary&gt;出生時辰不知道，算得準嗎？&lt;/summary&gt;
@@ -2685,7 +2687,8 @@
     &lt;/ul&gt;
     &lt;h3&gt;隱私與你的資料&lt;/h3&gt;
     &lt;p class=&quot;sub&quot;&gt;本 App 不建立帳號、不收集姓名、生日、出生時間、問題、照片、影片或聯絡方式到伺服器；命盤庫只保存在你的裝置。分享圖與複製文字只在你主動按分享或複製時，交給你選的 App。完整隱私政策與支援聯絡方式，公布在 App Store 的 App 頁面。&lt;/p&gt;
-    &lt;button class=&quot;ghost-btn&quot; id=&quot;clear-local-data&quot; type=&quot;button&quot;&gt;刪除這支手機裡的命盤庫資料&lt;/button&gt;
+    &lt;p class=&quot;sub&quot; style=&quot;margin:12px 0 0&quot;&gt;&lt;b&gt;刪除全部個人資料：&lt;/b&gt;會一次清掉這台裝置瀏覽器裡本站／App 的全部本機資料，含命盤庫與「記住我」、夢境紀錄、寶寶資料、塔羅與文王卦狀態、語言與長輩模式設定、建議回報草稿，以及外層頁面狀態。刪掉後不能復原（有匯出備份檔的，備份檔還在你自己保管的地方）。共用手機／瀏覽器時，建議用完就刪。&lt;/p&gt;
+    &lt;button class=&quot;ghost-btn&quot; id=&quot;clear-local-data&quot; type=&quot;button&quot; style=&quot;border-color:#d64541;color:#b3261e;font-weight:900&quot;&gt;刪除全部個人資料（命盤、夢境、寶寶、設定、回報草稿）&lt;/button&gt;
     &lt;p class=&quot;sub&quot; id=&quot;clear-local-status&quot; aria-live=&quot;polite&quot; style=&quot;margin:12px 0 0&quot;&gt;&lt;/p&gt;
     &lt;p class=&quot;sub&quot; style=&quot;margin:14px 0 0&quot;&gt;需要協助時，請用 App Store 頁面上的支援連結聯絡開發者。不要傳身分證字號、銀行帳號或密碼，支援不需要這些。&lt;/p&gt;
   &lt;/section&gt;
@@ -7454,13 +7457,50 @@ function supportPrefill(cat,feature,text){
   $(&quot;support&quot;).scrollIntoView({behavior:&quot;auto&quot;,block:&quot;start&quot;});
 }
 (function(){
-  var btn=$(&quot;clear-local-data&quot;), armed=false;
-  if(!btn)return;
-  btn.addEventListener(&quot;click&quot;,function(){
-    if(!armed){armed=true;btn.textContent=&quot;確定要刪除命盤庫資料嗎？再按一次確定刪除&quot;;return;}
-    try{localStorage.removeItem(&quot;tianming-profiles-v1&quot;);}catch(e){}
-    $(&quot;clear-local-status&quot;).textContent=&quot;已刪除這支手機裡的命盤庫資料。重新打開 App 後，命盤庫會是空的。&quot;;
-    btn.textContent=&quot;已刪除命盤庫資料&quot;;btn.disabled=true;
+  /* 刪除全部個人資料：用 clear() 全清同源 localStorage + sessionStorage，
+     含已知鍵 tianming-profiles-v1（命盤庫/記住我）、musi-dream-log-v1（夢境）、
+     tianming-baby-v1（寶寶）、musi-tarot-state-v1/musi-tarot-free-v1/musi-gua-free-v1（塔羅/文王卦）、
+     tianming-lang-v1（語言）、musi-inner-page（內層頁面狀態），
+     以及同源外層鍵 musi-site-page/musi-site-fs（外層頁面狀態）、musi-fb-draft（回報草稿），
+     和任何之後新增的本站鍵。長輩模式沒有存鍵，靠重新整理重置。 */
+  var btns=[$(&quot;clear-local-data&quot;),$(&quot;clear-all-data-profiles&quot;)].filter(Boolean);
+  if(!btns.length)return;
+  function setStatus(msg){
+    [&quot;clear-local-status&quot;,&quot;clear-all-status-profiles&quot;].forEach(function(id){
+      var el=$(id); if(el)el.textContent=msg;
+    });
+  }
+  btns.forEach(function(btn){
+    var armed=false, timer=null, label=btn.textContent;
+    btn.addEventListener(&quot;click&quot;,function(){
+      if(!armed){
+        armed=true;
+        btn.textContent=&quot;確定要刪除全部個人資料嗎？刪掉不能復原，再按一次確定刪除&quot;;
+        setStatus(&quot;再按一次紅色按鈕，就會清掉命盤庫、夢境紀錄、寶寶資料、塔羅狀態、記住我、語言、長輩模式、回報草稿與頁面狀態。&quot;);
+        timer=setTimeout(function(){armed=false;btn.textContent=label;},8000);
+        return;
+      }
+      if(timer)clearTimeout(timer);
+      var count=0;
+      try{count+=localStorage.length;}catch(e){}
+      try{count+=sessionStorage.length;}catch(e){}
+      try{localStorage.clear();}catch(e){}
+      try{sessionStorage.clear();}catch(e){}
+      /* 同源外層：storage 已全清，再把外層回報欄位畫面也清掉 */
+      try{
+        if(window.parent&amp;&amp;window.parent!==window){
+          var d=window.parent.document;
+          [&quot;fbContent&quot;,&quot;fbName&quot;,&quot;fbContact&quot;].forEach(function(id){
+            var el=d.getElementById(id); if(el)el.value=&quot;&quot;;
+          });
+          var st=d.getElementById(&quot;fbStatus&quot;);
+          if(st)st.textContent=&quot;已刪除全部個人資料，包含回報草稿。&quot;;
+        }
+      }catch(e){}
+      setStatus(&quot;已刪除全部個人資料（共清除 &quot;+count+&quot; 個本機儲存項目，含命盤庫、夢境紀錄、寶寶資料、塔羅狀態、記住我、語言、長輩模式、回報草稿與頁面狀態）。畫面馬上重新整理，回到乾淨狀態。&quot;);
+      btns.forEach(function(b){b.textContent=&quot;已刪除全部個人資料&quot;;b.disabled=true;});
+      setTimeout(function(){try{location.reload();}catch(e){}},1200);
+    });
   });
 })();
 /* ---- 導覽「更多」展開 ---- */
@@ -10276,7 +10316,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
   backBtn.type=&#x27;button&#x27;;backBtn.className=&#x27;back-home&#x27;;backBtn.textContent=&#x27;←回首頁&#x27;;backBtn.id=&#x27;back-home&#x27;;
   backBtn.style.display=&#x27;none&#x27;;
   grid.parentNode.insertBefore(backBtn,grid.nextSibling);
-  function show(page,mode,anchor){
+  function show(page,mode,anchor,skipSave){
     var isHome=(page===&#x27;home&#x27;||!page);
     hero.classList.toggle(&#x27;page-hidden&#x27;,!isHome);
     grid.classList.toggle(&#x27;page-hidden&#x27;,!isHome);
@@ -10291,7 +10331,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
       var mb=document.querySelector(&#x27;#div-mode button[data-mode=&quot;&#x27;+mode+&#x27;&quot;]&#x27;);
       if(mb&amp;&amp;!mb.classList.contains(&#x27;on&#x27;))mb.click();
     }
-    try{sessionStorage.setItem(&#x27;musi-inner-page&#x27;,isHome?&#x27;home&#x27;:page);}catch(e){}
+    if(!skipSave){try{sessionStorage.setItem(&#x27;musi-inner-page&#x27;,isHome?&#x27;home&#x27;:page);}catch(e){}}
     window.scrollTo(0,0);
     if(anchor){
       var el=document.getElementById(anchor);
@@ -10311,7 +10351,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
     }
   });
   var savedPage=&#x27;home&#x27;;try{savedPage=sessionStorage.getItem(&#x27;musi-inner-page&#x27;)||&#x27;home&#x27;;}catch(e){}
-  show(savedPage);
+  show(savedPage,null,null,true);
   if(window.__restoreTarotState)window.__restoreTarotState();
 })();
 &lt;/script&gt;
@@ -10372,9 +10412,9 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
     Array.prototype.forEach.call(els,function(el){doAttr(el,&quot;placeholder&quot;,force);doAttr(el,&quot;title&quot;,force);doAttr(el,&quot;aria-label&quot;,force);});
     if(root.nodeType===1){doAttr(root,&quot;placeholder&quot;,force);doAttr(root,&quot;title&quot;,force);doAttr(root,&quot;aria-label&quot;,force);}
   }
-  function apply(lang){
+  function apply(lang,save){
     cur=LANGS.indexOf(lang)&gt;=0?lang:&quot;zh-Hant&quot;;
-    try{localStorage.setItem(&quot;tianming-lang-v1&quot;,cur);}catch(e){}
+    if(save!==false){try{localStorage.setItem(&quot;tianming-lang-v1&quot;,cur);}catch(e){}}
     document.documentElement.lang=cur;
     document.querySelectorAll(&quot;.lang-select&quot;).forEach(function(sel){sel.value=cur;});
     walk(document.body,true);
@@ -10391,7 +10431,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
   obs.observe(document.body,{childList:true,subtree:true,characterData:true});
   window.__setLang=apply;
   window.__getLang=function(){return cur;};
-  apply(cur);
+  apply(cur,false);
 })();
 &lt;/script&gt;
 
@@ -10511,6 +10551,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
   <section id="price">
     <h2>免費算命，完整版測試期間免費看</h2>
     <p class="sub">第一次免費、之後一直免費測試。完整版測試期間免費看，不扣款。</p>
+    <p class="fb-note" style="border:1.5px dashed #b8860b;border-radius:14px;padding:12px 14px;background:#fff8e1"><b>先講清楚：</b>完整版目前免費測試、不會扣款。畫面上的模糊只是畫面提示，讓你知道完整版大概有哪些內容，不是付費保護，也不是已經在收費。未來若真的收費，會走 App 內購／後端會員權限驗證，付款與權限確認後才開通，不會只靠前端把文字模糊或隱藏來當付費保護；目前沒有假裝已有後端收費。</p>
     <div class="prices">
       <div class="card price">
         <h3>免費算命</h3>
@@ -10570,7 +10611,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
       </details>
       <details>
         <summary>完整版推出後會自動續訂嗎？</summary>
-        <p>完整版測試期間免費看，不扣款；現在一直免費測試。推出後的方式會在 App 內清楚標示。</p>
+        <p>完整版目前免費測試、不會扣款。畫面上的模糊只是畫面提示，讓你知道完整版大概有哪些內容，不是付費保護，也不是已經在收費。未來若真的收費，會走 App 內購／後端會員權限驗證，付款與權限確認後才開通，不會只靠前端把文字模糊或隱藏來當付費保護；目前沒有假裝已有後端收費。推出後的方式會在 App 內清楚標示，不會自動扣款。</p>
       </details>
     </div>
   </section>
