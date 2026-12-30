@@ -3518,9 +3518,9 @@ $(&quot;go&quot;).addEventListener(&quot;click&quot;,function(){
   $(&quot;bazi-deep&quot;).innerHTML=&#x27;&lt;div class=&quot;deep-preview&quot;&gt;&lt;b&gt;完整八字解盤（完整版）&lt;/b&gt;&lt;br&gt;&#x27;+
     &#x27;&lt;button type=&quot;button&quot; class=&quot;deep-price deep-unlock&quot;&gt;免費看完整版（測試期間，不會扣款）&lt;/button&gt;&lt;br&gt;&#x27;+
     &quot;基本免費已看四柱、真太陽時、胎元命宮身宮、十二長生、五行喜用、格局神煞、大運與流年重點。完整版逐項拆解：&quot;+
-    &#x27;&lt;div class=&quot;deep-locked&quot; aria-hidden=&quot;true&quot;&gt;&lt;br&gt;&lt;b&gt;格局成敗與用神取捨：&lt;/b&gt;月令格局、調候與扶抑哪個優先，完整版講清理由。&#x27;+
-    &quot;&lt;br&gt;&lt;b&gt;大運流年逐年：&lt;/b&gt;未來十年每一年財運、感情、事業的機會與地雷，完整版逐年排。&quot;+
-    &quot;&lt;br&gt;&lt;b&gt;六親與健康提醒：&lt;/b&gt;父母、配偶、子女星的位置與相處建議，完整版一項一項講。&lt;/div&gt;&quot;+
+    '&lt;div class=&quot;deep-locked&quot; aria-hidden=&quot;true&quot;&gt;&lt;br&gt;&lt;b&gt;格局成敗與用神取捨：&lt;/b&gt;月令'+BRANCHES[P.month.branch]+'（'+ELS[BRANCH_EL[P.month.branch]]+'）藏干'+HIDDEN_STEMS[P.month.branch].map(function(hs){return STEMS[hs]+tenGod(dayStem,hs)}).join('、')+'，日主'+STEMS[dayStem]+ELS[dayEl]+'偏'+(analyzeEl(P).strong?'旺':'弱')+'；五行分數'+ELS.map(function(e,i){return e+analyzeEl(P).scores[i].toFixed(1)}).join('、')+'，所以先扶抑取喜用'+ELS[analyzeEl(P).favor]+'、'+ELS[analyzeEl(P).favor2]+'，調候只作季節輔助：冬天重暖、夏天重潤，兩者衝突時先保日主站得住。'+
+    &quot;&lt;br&gt;&lt;b&gt;未來十年逐年：&lt;/b&gt;&quot;+Array.from({length:10},function(_,k){var yy=new Date().getFullYear()+k,idx=((yy-4)%60+60)%60;return yy+&quot;年&quot;+STEMS[idx%10]+BRANCHES[idx%12]+&quot;（流年十神&quot;+tenGod(dayStem,idx%10)+&quot;，五行&quot;+ELS[STEM_EL[idx%10]]+&quot;/&quot;+ELS[BRANCH_EL[idx%12]]+&quot;）&quot;}).join(&quot;；&quot;)+&quot;。流年帶喜用&quot;+ELS[analyzeEl(P).favor]+&quot;的年份較順，帶忌神或沖日支&quot;+BRANCHES[P.day.branch]+&quot;的年份，錢與感情先守、不要衝動決定。&quot;+
+    &quot;&lt;br&gt;&lt;b&gt;六親與健康提醒：&lt;/b&gt;十神分量&quot;+Object.keys(tenGodCounts(P)).map(function(k){return k+tenGodCounts(P)[k].toFixed(1)}).join(&quot;、&quot;)+&quot;。父母看印星、配偶看&quot;+(gender===&quot;女&quot;?&quot;官星&quot;:&quot;財星&quot;)+&quot;、子女看食傷；哪一項分量高就多經營、太高防過度。健康只看五行偏弱處：最弱&quot;+ELS[analyzeEl(P).weakEl]+&quot;，作息、運動、健檢照常做，身體不適請就醫，不用命盤代替醫療。&lt;/div&gt;&quot;+
     &quot;&lt;br&gt;&lt;b&gt;測試期間免費看完整版，不會扣款。&lt;/b&gt;按上面按鈕就解除模糊看完整內容。&lt;/div&gt;&quot;;
 
   /* 五行 */
@@ -3889,7 +3889,7 @@ function matchProData(A,B){
       &quot;對照看：&quot;+escapeHtml(A.name)+&quot;命宮主星&quot;+za.mingStars+&quot;、&quot;+escapeHtml(B.name)+&quot;命宮主星&quot;+zb.mingStars+
       &quot;。&lt;br&gt;紅鸞天喜：&quot;+escapeHtml(A.name)+&quot;紅鸞在&quot;+BRANCHES[za.hongluan]+&quot;宮、天喜在&quot;+BRANCHES[za.tianxi]+&quot;宮；&quot;+
       escapeHtml(B.name)+&quot;紅鸞在&quot;+BRANCHES[zb.hongluan]+&quot;宮、天喜在&quot;+BRANCHES[zb.tianxi]+&quot;宮（看桃花喜事落在哪個生活面向）。&quot;+
-      &quot;&lt;br&gt;夫妻宮主星看的是各自期待的伴侶樣子與相處模式，要跟八字日柱、配偶星一起看，不單獨斷合不合。完整合婚會再拆兩人夫妻宮三方四正與流年紅鸞天喜。&lt;/div&gt;&quot;;
+      &quot;&lt;br&gt;夫妻宮主星看的是各自期待的伴侶樣子與相處模式，要跟八字日柱、配偶星一起看，不單獨斷合不合。三方四正與紅鸞天喜在下面完整合婚直接列出。&lt;/div&gt;&quot;;
   }
   var v11Extra=(window.v11MatchExtra?window.v11MatchExtra(A,B,ca,cb,za,zb,sync):&quot;&quot;);
   var html=&#x27;&lt;div class=&quot;pro-grid&quot;&gt;&#x27;+ca.html+cb.html+&#x27;&lt;/div&gt;&#x27;+zwHtml+v11Extra+
@@ -3901,8 +3901,8 @@ function matchProData(A,B){
     &quot;基本盤已看四柱、日柱、生肖、五行、配偶星與大運同步重點。完整版逐年拆未來十年、衝突地雷與結婚時機：&quot;+
     &#x27;&lt;div class=&quot;deep-locked&quot; aria-hidden=&quot;true&quot;&gt;&lt;br&gt;&lt;b&gt;未來十年逐年同步：&lt;/b&gt;&#x27;+
     sync.map(function(x){return x.year+&quot;年 &quot;+A.name+(x.a.cycle?x.a.cycle.gz+&quot;運&quot;:&quot;起運前&quot;)+&quot;／&quot;+B.name+(x.b.cycle?x.b.cycle.gz+&quot;運&quot;:&quot;起運前&quot;)+&quot;，同步&quot;+x.total+&quot;分&quot;}).join(&quot;；&quot;)+
-    &quot;&lt;br&gt;&lt;b&gt;衝突處理：&lt;/b&gt;日柱與生肖合沖的具體地雷、誰先低頭、錢與家人界線怎麼談，完整版一項一項講。&quot;+
-    &quot;&lt;br&gt;&lt;b&gt;結婚時機：&lt;/b&gt;結合紅鸞天喜、兩人大運與流年，挑最適合定下來的年份與月份。&lt;/div&gt;&quot;+
+    &quot;&lt;br&gt;&lt;b&gt;衝突處理：&lt;/b&gt;&quot;+escapeHtml(A.name)+&quot;看&quot;+escapeHtml(B.name)+&quot;是&quot;+crossA+&quot;、&quot;+escapeHtml(B.name)+&quot;看&quot;+escapeHtml(A.name)+&quot;是&quot;+crossB+&quot;；地雷多半在說話方式與誰做決定。做法：吵架先停十分鐘、重要事用文字確認、錢與家人界線先寫下來；誰先低頭不看輸贏，看誰先冷靜，冷靜的人先開口。&quot;+(favorHelp.length?&quot;五行互補是你們的潤滑劑：&quot;+favorHelp.map(escapeHtml).join(&quot;；&quot;)+&quot;。&quot;:&quot;互補不明顯，更要靠習慣配合。&quot;)+
+    &quot;&lt;br&gt;&lt;b&gt;結婚時機：&lt;/b&gt;未來十年同步最高的是&quot;+syncText+&quot;；優先從同步分高、兩人大運帶配偶星或喜用的年份挑，再避開沖兩人生肖的月份。紅鸞天喜位置：&quot;+(za&amp;&amp;zb?escapeHtml(A.name)+&quot;紅鸞在&quot;+BRANCHES[za.hongluan]+&quot;宮、天喜在&quot;+BRANCHES[za.tianxi]+&quot;宮；&quot;+escapeHtml(B.name)+&quot;紅鸞在&quot;+BRANCHES[zb.hongluan]+&quot;宮、天喜在&quot;+BRANCHES[zb.tianxi]+&quot;宮&quot;:&quot;紫微資料不足，先看八字同步&quot;)+&quot;。月份再用結婚擇日挑吉日，傾向參考、不保證。&lt;/div&gt;&quot;+
     &quot;&lt;br&gt;&lt;b&gt;測試期間免費看完整版，不會扣款。&lt;/b&gt;按上面按鈕就解除模糊看完整內容。&lt;/div&gt;&quot;;
   return {html:html,deep:deep,syncText:syncText,crossA:crossA,crossB:crossB};
 }
@@ -6236,8 +6236,8 @@ function babyGenerate(scroll,allowUnknown){
     &quot;基本免費已給八個名字、五格三才、喜用與父母對衝基本檢查&quot;+(parentSummary?&quot;（&quot;+escapeHtml(parentSummary)+&quot;）&quot;:&quot;（還沒填父母，填了檢查更完整）&quot;)+&quot;。完整版逐名拆父母對衝與登記檢查：&quot;+
     &#x27;&lt;div class=&quot;deep-locked&quot; aria-hidden=&quot;true&quot;&gt;&lt;br&gt;&lt;b&gt;逐名父母對衝：&lt;/b&gt;&#x27;+
     picked.slice(0,3).map(function(c){return surname+c.given+&quot;：&quot;+(c.parNotes.length?c.parNotes.join(&quot;；&quot;):&quot;無犯父母忌字根、不剋父母日主喜用&quot;)}).join(&quot;。&quot;)+
-    &quot;&lt;br&gt;&lt;b&gt;登記前檢查：&lt;/b&gt;諧音、家族輩分、長輩同名、戶口登記用字與唸法，完整版逐項核對。&quot;+
-    &quot;&lt;br&gt;&lt;b&gt;備選排序：&lt;/b&gt;依喜用、五格、生肖字根、父母對衝重新排序，給家人投票的短名單。&lt;/div&gt;&quot;+
+    &quot;&lt;br&gt;&lt;b&gt;登記前檢查（逐名）：&lt;/b&gt;&quot;+picked.slice(0,3).map(function(c){return surname+c.given+&quot;：唸三遍看諧音、寫一遍看筆畫、問長輩有無同名或輩分衝突、戶口登記用字先查戶政可否使用&quot;}).join(&quot;；&quot;)+&quot;。&quot;+(gen?&quot;已保留輩分字「&quot;+gen+&quot;」，登記前再跟家族確認順序。&quot;:&quot;未填輩分字，若家族有輩分先確認再登記。&quot;)+
+    &quot;&lt;br&gt;&lt;b&gt;備選短名單（給家人投票）：&lt;/b&gt;&quot;+picked.slice(0,3).map(function(c,i){return (i+1)+&quot;. &quot;+surname+c.given+&quot;（&quot;+c.score+&quot;分，&quot;+(c.whyText||&quot;&quot;)+&quot;喜用補&quot;+c.favN+&quot;字、五格&quot;+c.nameScore+&quot;分）&quot;}).join(&quot;；&quot;)+&quot;。家人投票後，前兩名再唸給長輩聽、查同名再定。&lt;/div&gt;&quot;+
     &quot;&lt;br&gt;&lt;b&gt;測試期間免費看完整版，不會扣款。&lt;/b&gt;按上面按鈕就解除模糊看完整內容。&lt;/div&gt;&quot;;
   babySummary=&quot;【Musi天命AI · 寶寶取名】姓&quot;+surname+&quot;，希望寓意「&quot;+BABY_THEME[babyTheme]+&quot;」&quot;+
     (favor!==null?&quot;，寶寶喜用神「&quot;+ELS[favor]+&quot;」&quot;:&quot;&quot;)+(parentSummary?&quot;\n父母對衝：&quot;+parentSummary:&quot;&quot;)+&quot;\n&quot;+
@@ -6796,8 +6796,8 @@ $(&quot;zw-go&quot;).addEventListener(&quot;click&quot;,function(){
     &quot;基本免費已看十二宮、主星亮度、雜曜、四化、大限、小限、流年、流月與流日重點。完整版逐宮拆解與疊宮：&quot;+
     &#x27;&lt;div class=&quot;deep-locked&quot; aria-hidden=&quot;true&quot;&gt;&lt;br&gt;&lt;b&gt;十二宮逐宮：&lt;/b&gt;&#x27;+
     ZW_PALACES.map(function(pn,idx){var t=zwPalaceText(chart,idx);return pn+&quot; &quot;+t.stars}).join(&quot;；&quot;)+
-    &quot;&lt;br&gt;&lt;b&gt;大限小限流年疊宮：&lt;/b&gt;今年三層落點互相牽動哪幾宮、化祿化忌碰到哪裡，完整版逐層講。&quot;+
-    &quot;&lt;br&gt;&lt;b&gt;宮干飛化：&lt;/b&gt;每宮天干四化飛入哪一宮，感情財運事業的牽動方向，完整版一宮一宮拆。&lt;/div&gt;&quot;+
+    &quot;&lt;br&gt;&lt;b&gt;大限小限流年疊宮：&lt;/b&gt;今年流年命宮在本命&quot;+ZW_PALACES[lyPalace]+&quot;，小限在&quot;+ZW_PALACES[xx.palace]+(nowDx?&quot;，大限走&quot;+nowDx.a0+&quot;–&quot;+nowDx.a1+&quot;歲&quot;+ZW_PALACES[nowDx.palace]:&quot;&quot;)+&quot;；三層同看：流年化祿&quot;+lyHua[0]+&quot;在&quot;+ZW_PALACES[chart.starPalace(lyHua[0])]+&quot;看機會、化忌&quot;+lyHua[3]+&quot;在&quot;+ZW_PALACES[chart.starPalace(lyHua[3])]+&quot;多留心。大限是十年主題、小限與流年是今年主題，疊到同一宮時感受最明顯。&quot;+
+    &quot;&lt;br&gt;&lt;b&gt;宮干飛化（逐宮）：&lt;/b&gt;&lt;br&gt;&quot;+feihua+&quot;&lt;br&gt;看感情先看夫妻宮飛化、看錢看財帛宮、看事業看官祿宮；化祿飛入處是助力、化忌飛入處是牽掛，傾向參考。&lt;/div&gt;&quot;+
     &quot;&lt;br&gt;&lt;b&gt;測試期間免費看完整版，不會扣款。&lt;/b&gt;按上面按鈕就解除模糊看完整內容。&lt;/div&gt;&quot;;
   zwSummary=&quot;【Musi天命AI · 紫微斗數】&quot;+(name?name+&quot; &quot;:&quot;&quot;)+birthCalendarText(y,m,d)+&quot; &quot;+zwGender+&quot;\n&quot;+
     chart.juEl+[&quot;&quot;,&quot;&quot;,&quot;二&quot;,&quot;三&quot;,&quot;四&quot;,&quot;五&quot;,&quot;六&quot;][chart.ju]+&quot;局，命宮在&quot;+BRANCHES[chart.ming]+&quot;（&quot;+mingInfo.stars+&quot;），身宮在&quot;+BRANCHES[chart.shen]+&quot;（&quot;+ZW_PALACES[shenIdx]+&quot;）\n&quot;+
@@ -8077,6 +8077,126 @@ function jinTuiShen(row){ /* 進神／退神 */
   return &quot;&quot;;
 }
 
+
+/* ---- 完整版真內容：逐爻拆解、伏飛、進退、七天計畫（原創白話） ---- */
+var LINE_POS_MEAN=[&quot;事情的開端與根基&quot;,&quot;內部與身邊的人&quot;,&quot;轉折點、容易卡住的位置&quot;,&quot;開始對外、接近對方&quot;,&quot;核心位置、主事的人&quot;,&quot;事情的結尾與外在環境&quot;];
+function relPlain(rel,who){return {&quot;同&quot;:who+&quot;同氣幫扶&quot;,&quot;生&quot;:who+&quot;生扶&quot;,&quot;剋&quot;:who+&quot;來剋&quot;,&quot;被生&quot;:&quot;這一爻去生&quot;+who+&quot;、付出較多&quot;,&quot;被剋&quot;:&quot;這一爻剋&quot;+who+&quot;、主動權較在這邊&quot;}[rel]||rel}
+function lineDeepText(r,monthBranch,dayBranch,kw){
+  var st=yongStrength(r,monthBranch,dayBranch,kw);
+  var marks=[];if(r.shi)marks.push(&quot;世爻（你自己）&quot;);if(r.ying)marks.push(&quot;應爻（對方／事情本身）&quot;);
+  if(r.moving)marks.push(&quot;動爻（正在變）&quot;);if(kw.indexOf(r.branch)&gt;-1)marks.push(&quot;逢空亡（先落空、等填實）&quot;);
+  if(!marks.length)marks.push(&quot;靜爻（暫時不動）&quot;);
+  var jt=r.moving?jinTuiShen(r):&quot;&quot;;
+  return &quot;&lt;b&gt;&quot;+GUA_LINE_NAMES[r.i]+&quot;&lt;/b&gt;（&quot;+LINE_POS_MEAN[r.i]+&quot;）：&quot;+r.qin+&quot; &quot;+r.stem+r.branch+r.el+&quot;，臨&quot;+r.god+&quot;（&quot;+SIX_GOD_MEAN[r.god]+&quot;），&quot;+marks.join(&quot;、&quot;)+
+    &quot;。月建&quot;+monthBranch+&quot;對它：&quot;+relPlain(elRel(BRANCH_EL_NAME[monthBranch],r.el),&quot;月建&quot;)+&quot;；日辰&quot;+dayBranch+&quot;對它：&quot;+relPlain(elRel(BRANCH_EL_NAME[dayBranch],r.el),&quot;日辰&quot;)+
+    &quot;，所以這一爻偏&lt;b&gt;&quot;+st.level+&quot;&lt;/b&gt;&quot;+(st.why.length?&quot;（&quot;+st.why.join(&quot;、&quot;)+&quot;）&quot;:&quot;&quot;)+&quot;。白話看：&quot;+QIN_MEAN[r.qin]+&quot;這一塊&quot;+
+    (r.moving?&quot;正在變，變成&quot;+r.changed.qin+&quot; &quot;+r.changed.stem+r.changed.branch+r.changed.el+&quot;，往「&quot;+QIN_MEAN[r.changed.qin].split(&quot;、&quot;)[0]+&quot;」走&quot;+(jt?&quot;，&quot;+jt:&quot;&quot;)+&quot;。&quot;:
+      (st.level===&quot;旺&quot;?&quot;有力量、站得住，可以靠這一塊推進。&quot;:st.level===&quot;平&quot;?&quot;力量普通，穩穩做、不要硬衝。&quot;:&quot;力量偏弱，先補強、等時機，不要把大事押在這一塊。&quot;));
+}
+function fuFeiText(rows,pal,dayStem,yongQins){
+  var pure=liuyaoRows(pal.pureLines,[],dayStem).rows,parts=[];
+  [&quot;父母&quot;,&quot;兄弟&quot;,&quot;子孫&quot;,&quot;妻財&quot;,&quot;官鬼&quot;].forEach(function(q){
+    if(rows.some(function(r){return r.qin===q}))return;
+    var fu=pure.filter(function(r){return r.qin===q})[0];
+    if(fu)parts.push(q+&quot;不上卦，伏神在&quot;+GUA_LINE_NAMES[fu.i]+&quot;（&quot;+fu.qin+&quot; &quot;+fu.stem+fu.branch+fu.el+&quot;），飛神是&quot;+rows[fu.i].qin+&quot; &quot;+rows[fu.i].stem+rows[fu.i].branch+rows[fu.i].el+
+      &quot;：代表「&quot;+QIN_MEAN[q].split(&quot;、&quot;)[0]+&quot;」還藏著、被「&quot;+QIN_MEAN[rows[fu.i].qin].split(&quot;、&quot;)[0]+&quot;」遮住，要等逢&quot;+fu.branch+&quot;日、逢&quot;+BRANCH_HE[fu.branch]+&quot;日，或飛神被沖開時才比較容易出現&quot;+
+      (yongQins.indexOf(q)&gt;-1?&quot;（這正是你的用神，先不要急著下結論）&quot;:&quot;&quot;)+&quot;。&quot;);
+  });
+  return parts.length?parts.join(&quot;&lt;br&gt;&quot;):&quot;五種六親在卦中都看得到，沒有需要另外找的伏神；事情多半在明處，照世應與用神看就好。&quot;;
+}
+function jinTuiText(rows){
+  var mv=rows.filter(function(r){return r.moving});
+  if(!mv.length)return &quot;無動爻，所以沒有進神退神；局面暫時穩定，照現在節奏走，有大變化再重起一卦。&quot;;
+  return mv.map(function(r){var jt=jinTuiShen(r);
+    return GUA_LINE_NAMES[r.i]+&quot; &quot;+r.qin+&quot; &quot;+r.branch+&quot;變&quot;+r.changed.branch+&quot;：&quot;+(jt?jt+&quot;。&quot;:&quot;不是進神也不是退神，看變爻六親往哪走：從「&quot;+QIN_MEAN[r.qin].split(&quot;、&quot;)[0]+&quot;」變到「&quot;+QIN_MEAN[r.changed.qin].split(&quot;、&quot;)[0]+&quot;」。&quot;);
+  }).join(&quot;&lt;br&gt;&quot;);
+}
+function sevenDayPlan(topic,score,advice,yongBranch){
+  var strong=score&gt;=65;
+  var plans={
+   love:[&quot;把想說的話寫成三句：我感受到什麼、我希望什麼、我能做什麼，先不要傳。&quot;,&quot;找一個輕鬆時機傳一句關心或邀約，不追問、不連傳。&quot;,&quot;見面或通話30分鐘，只聽對方說完，不翻舊帳。&quot;,&quot;做一件小體貼：記住對方提過的小事並完成。&quot;,&quot;把錢與時間界線寫清楚：約會頻率、費用怎麼分。&quot;,&quot;若對方冷淡，今天不追，改做自己的事、運動或見朋友。&quot;,&quot;回顧這週對方實際行動，不看猜測；有回應就約下一次，沒有就先拉開距離。&quot;],
+   money:[&quot;盤點現金、存款、欠款，寫下安全墊目標，先不買新東西。&quot;,&quot;檢查一筆固定支出，能停就停、能降就降。&quot;,&quot;把想買或想投資的寫下來，冷靜一天，不借錢投入。&quot;,&quot;主動處理一筆收入：請款、賣閒置、或問加班／接案機會。&quot;,&quot;比較兩個方案的總成本與最壞情況，寫下停損點。&quot;,&quot;把一筆錢先存進安全墊，不因配息或別人說法衝動加碼。&quot;,&quot;回顧本週收支，留下做對的一件事，下週照做。&quot;],
+   work:[&quot;把目前工作列清單：最重要一件、能交代一件、要留紀錄一件。&quot;,&quot;先完成最重要那件的一小步，並回報進度。&quot;,&quot;把重要對話改成文字確認，避免口頭誤會。&quot;,&quot;主動問清楚主管期待：期限、標準、誰決定。&quot;,&quot;整理成果證據：完成事項、數字、別人回饋。&quot;,&quot;處理一個拖延小事，不把是非帶回家。&quot;,&quot;回顧本週，寫下下週要爭取或避開的一件事。&quot;],
+   lost:[&quot;照最後使用路線，從起點慢慢重走一遍，只找明處。&quot;,&quot;翻包包、口袋、衣物夾層，逐格清空再放回。&quot;,&quot;查車上、門口、鞋櫃、桌面抽屜與充電處。&quot;,&quot;問最後接觸的人與店家，貴重物品同時掛失停卡。&quot;,&quot;擴大到辦公室、廁所、水槽、洗衣區與陰暗遮蔽處。&quot;,&quot;等應期關鍵日再找一次被壓住、遮住的地方。&quot;,&quot;若還沒找到，先補辦與止損，不要一直停在原地等。&quot;]
+  };
+  var arr=(plans[topic]||plans.work).slice();
+  if(!strong)arr[1]=&quot;先守不衝：&quot;+arr[1];
+  if(yongBranch){arr[1]+=&quot; 聯絡時機先挑 &quot;+branchDateText(yongBranch)+&quot;。&quot;;arr[6]+=&quot; 應期重點看 &quot;+branchDateText(yongBranch)+&quot; 與 &quot;+branchDateText(BRANCH_HE[yongBranch])+&quot;，這兩天有沒有新消息。&quot;;}
+  return arr.map(function(t,i){return &quot;&lt;b&gt;第&quot;+(i+1)+&quot;天：&lt;/b&gt;&quot;+t}).join(&quot;&lt;br&gt;&quot;)+&quot;&lt;br&gt;&lt;b&gt;照這樣說：&lt;/b&gt;&quot;+contactScript(topic)+(advice?&quot;&lt;br&gt;&lt;b&gt;總提醒：&lt;/b&gt;&quot;+advice:&quot;&quot;);
+}
+function branchDateText(branch){
+  var branches=[&quot;子&quot;,&quot;丑&quot;,&quot;寅&quot;,&quot;卯&quot;,&quot;辰&quot;,&quot;巳&quot;,&quot;午&quot;,&quot;未&quot;,&quot;申&quot;,&quot;酉&quot;,&quot;戌&quot;,&quot;亥&quot;];
+  var anchor=Date.UTC(2026,11,30), anchorIdx=2; /* 2026-12-30 日辰寅 */
+  var now=new Date(), today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var diff=Math.round((today-anchor)/86400000);
+  var todayIdx=((anchorIdx+diff)%12+12)%12;
+  var offset=((branches.indexOf(branch)-todayIdx)%12+12)%12;
+  var d=new Date(today+offset*86400000);
+  var wk=[&quot;日&quot;,&quot;一&quot;,&quot;二&quot;,&quot;三&quot;,&quot;四&quot;,&quot;五&quot;,&quot;六&quot;][d.getUTCDay()];
+  var when=offset===0?&quot;今天&quot;:offset===1?&quot;明天&quot;:offset+&quot;天後&quot;;
+  return (d.getUTCMonth()+1)+&quot;月&quot;+d.getUTCDate()+&quot;日（週&quot;+wk+&quot;，&quot;+when+&quot;）逢&quot;+branch+&quot;日&quot;;
+}
+function contactScript(topic){
+  return {love:&quot;照這樣傳一句就好：「最近好嗎？這週找一天一起吃飯，我請你，時間你方便就好。」傳完等回覆，不要連傳第二句追問。&quot;,
+    money:&quot;照這樣問就好：「這筆費用／收入可以先確認金額和日期嗎？我想先把帳算清楚。」問完把答案寫下來，不要當場答應借錢或投資。&quot;,
+    work:&quot;照這樣說就好：「我想先確認三件事：期限、標準、最後誰決定，我照這個做，做完再回報。」說完用訊息再確認一次，留紀錄。&quot;,
+    lost:&quot;照這樣問就好：「不好意思，我東西可能掉在這附近，是一件＿＿，今天有撿到或看到嗎？」問完留電話，貴重物品同時掛失。&quot;}[topic]||&quot;照這樣說就好：「我想先確認下一步怎麼做，期限和標準是什麼？」&quot;;
+}
+function todayAction(topic){
+  return {love:&quot;今天：寫好三句話，先傳一句輕鬆關心或邀約，傳完就停，不要等回覆等到睡不著。&quot;,
+    money:&quot;今天：盤點現金與欠款，停掉一筆不必要支出，想買的先寫下來冷靜一天。&quot;,
+    work:&quot;今天：列出最重要一件事，先做完一小步並用訊息回報進度。&quot;,
+    lost:&quot;今天：照最後使用路線重走一遍，翻包包口袋夾層，貴重物品先掛失停卡。&quot;}[topic]||&quot;今天：先做最小的一步，做完寫下來。&quot;;
+}
+function attractiveHtml(o){
+  var chance=Math.max(3,Math.min(9,Math.round(o.score/10)));
+  var stars=&quot;★★★★★☆☆☆☆☆&quot;.slice(5-Math.round(o.score/20),10-Math.round(o.score/20));
+  return &quot;&lt;div style='background:linear-gradient(135deg,#fff7e0,#ffeef6);border:2px solid #f2c14e;border-radius:16px;padding:14px;margin:10px 0;line-height:1.75'&gt;&quot;+
+    &quot;&lt;div style='font-size:20px;font-weight:900;color:#7c3aed'&gt;✦ 先看結論&lt;/div&gt;&quot;+
+    &quot;&lt;div style='font-size:18px;font-weight:800'&gt;&quot;+o.conclusion+&quot;&lt;/div&gt;&quot;+
+    &quot;&lt;div&gt;機會傾向：&lt;b&gt;約 &quot;+chance+&quot; 成&lt;/b&gt; &quot;+stars+&quot;（&quot;+o.score+&quot; 分，傾向參考、不保證）&lt;/div&gt;&quot;+
+    &quot;&lt;div&gt;📅 &lt;b&gt;關鍵日期：&lt;/b&gt;&quot;+o.keyDates+&quot;&lt;/div&gt;&quot;+
+    &quot;&lt;div&gt;🍀 &lt;b&gt;貴人／助力：&lt;/b&gt;&quot;+o.noble+&quot;&lt;/div&gt;&quot;+
+    &quot;&lt;div&gt;⚠️ &lt;b&gt;阻礙：&lt;/b&gt;&quot;+o.obstacle+&quot;&lt;/div&gt;&quot;+
+    &quot;&lt;div&gt;🚫 &lt;b&gt;不要做：&lt;/b&gt;&quot;+o.dont+&quot;&lt;/div&gt;&quot;+
+    &quot;&lt;div&gt;🎨 &lt;b&gt;幸運色／方位：&lt;/b&gt;&quot;+o.lucky+&quot;&lt;/div&gt;&quot;+
+    &quot;&lt;div&gt;👉 &lt;b&gt;今天先做：&lt;/b&gt;&quot;+o.today+&quot;&lt;/div&gt;&quot;+(o.script?&quot;&lt;div&gt;💬 &lt;b&gt;照這樣說：&lt;/b&gt;&quot;+o.script+&quot;&lt;/div&gt;&quot;:&quot;&quot;)+&quot;&lt;/div&gt;&quot;;
+}
+function guaAttractive(o){
+  var yong=o.yongMain, el=yong?yong.el:o.shiRow.el;
+  var colors={&quot;木&quot;:&quot;綠色&quot;,&quot;火&quot;:&quot;紅色／粉紅色&quot;,&quot;土&quot;:&quot;黃色／米色&quot;,&quot;金&quot;:&quot;白色／金色&quot;,&quot;水&quot;:&quot;藍色／黑色&quot;};
+  var dirs={&quot;木&quot;:&quot;東方&quot;,&quot;火&quot;:&quot;南方&quot;,&quot;土&quot;:&quot;中央／住家附近&quot;,&quot;金&quot;:&quot;西方&quot;,&quot;水&quot;:&quot;北方&quot;};
+  var nums={&quot;木&quot;:&quot;3、8&quot;,&quot;火&quot;:&quot;2、7&quot;,&quot;土&quot;:&quot;5、10&quot;,&quot;金&quot;:&quot;4、9&quot;,&quot;水&quot;:&quot;1、6&quot;};
+  var nobleRows=o.rows.filter(function(r){return r.god===&quot;青龍&quot;||(r.moving&amp;&amp;yong&amp;&amp;elRel(r.el,yong.el)===&quot;生&quot;)});
+  var blockRows=o.rows.filter(function(r){return r.moving&amp;&amp;yong&amp;&amp;elRel(r.el,yong.el)===&quot;剋&quot;});
+  var dont={love:&quot;不要連傳訊息逼答案、不要翻舊帳、不要在情緒最高時說分手。&quot;,
+    money:&quot;不要借錢投資、不要相信保證獲利、不要衝動買大東西。&quot;,
+    work:&quot;不要沒留紀錄就答應、不要跟主管硬吵、不要裸辭。&quot;,
+    lost:&quot;不要只找原位、不要拖延掛失停卡、不要只等卦不找。&quot;}[o.topic]||&quot;不要衝動做不可逆決定。&quot;;
+  var concl=o.score&gt;=78?&quot;機會不錯，順勢推進，先做最重要的一步。&quot;:
+    o.score&gt;=65?&quot;有機會，穩穩推進，不要急著一次到位。&quot;:
+    o.score&gt;=55?&quot;先守後攻，把基礎打好再推進。&quot;:&quot;先低調避險，守住錢與情緒，等時機轉好。&quot;;
+  return attractiveHtml({score:o.score,conclusion:concl,
+    keyDates:yong?(&quot;聯絡／推進先挑 &quot;+branchDateText(yong.branch)+&quot;，再看 &quot;+branchDateText(BRANCH_HE[yong.branch])+&quot;；這兩天前後最有機會有消息。&quot;+o.yingQiText):o.yingQiText,
+    noble:nobleRows.length?nobleRows.map(function(r){return GUA_LINE_NAMES[r.i]+&quot; &quot;+r.qin+&quot;臨&quot;+r.god+&quot;（&quot;+SIX_GOD_MEAN[r.god]+&quot;）&quot;}).join(&quot;、&quot;)+&quot;，這邊的人或事會幫你。&quot;:&quot;貴人不明顯，先靠自己把小事做好，貴人多半在你主動開口之後出現。&quot;,
+    obstacle:blockRows.length?blockRows.map(function(r){return GUA_LINE_NAMES[r.i]+&quot; &quot;+r.qin+&quot;發動來剋用神&quot;}).join(&quot;、&quot;)+&quot;，先處理這邊的阻力。&quot;:(o.kw.indexOf(o.shiRow.branch)&gt;-1?&quot;世爻逢空亡，現在容易落空，先等填實再推進。&quot;:&quot;阻礙不大，主要怕自己太急或想太多。&quot;),
+    dont:dont,lucky:colors[el]+&quot;、往&quot;+dirs[el]+&quot;、幸運數字 &quot;+nums[el]+&quot;（用神屬&quot;+el+&quot;）&quot;,
+    today:todayAction(o.topic)+&quot; &quot;+o.advice,script:contactScript(o.topic)});
+}
+function guaDeepHtml(o){
+  return guaAttractive(o)+&quot;&lt;br&gt;&lt;b&gt;白話結論：&lt;/b&gt;本卦「&quot;+o.ben.name+&quot;」看現在：&quot;+(GUA_MEANING[o.ben.name]||&quot;&quot;)+
+    (o.bian?&quot;動爻變出「&quot;+o.bian.name+&quot;」看之後：&quot;+(GUA_MEANING[o.bian.name]||&quot;&quot;):&quot;無動爻，之後先維持本卦局面。&quot;)+
+    &quot;互卦「&quot;+o.hu.name+&quot;」看過程：&quot;+(GUA_MEANING[o.hu.name]||&quot;&quot;)+&quot;整體傾向 &quot;+o.score+&quot; 分（&quot;+o.band+&quot;），&quot;+(o.scoreWhy.length?&quot;理由是&quot;+o.scoreWhy.join(&quot;；&quot;)+&quot;。&quot;:&quot;&quot;)+
+    &quot;&lt;br&gt;&lt;b&gt;世應：&lt;/b&gt;世爻&quot;+GUA_LINE_NAMES[o.pal.shi]+&quot; &quot;+o.shiRow.qin+&quot; &quot;+o.shiRow.stem+o.shiRow.branch+o.shiRow.el+&quot;是你；應爻&quot;+GUA_LINE_NAMES[o.pal.ying]+&quot; &quot;+o.yingRow.qin+&quot; &quot;+o.yingRow.stem+o.yingRow.branch+o.yingRow.el+&quot;是對方／事情本身，&quot;+o.syText+&quot;。&quot;+
+    &quot;&lt;br&gt;&lt;b&gt;用神：&lt;/b&gt;&quot;+o.yongText+
+    &quot;&lt;br&gt;&lt;b&gt;六爻逐爻拆解（上爻到初爻）：&lt;/b&gt;&lt;br&gt;&quot;+o.rows.slice().reverse().map(function(r){return lineDeepText(r,o.monthBranch,o.dayBranch,o.kw)}).join(&quot;&lt;br&gt;&quot;)+
+    &quot;&lt;br&gt;&lt;b&gt;伏神飛神：&lt;/b&gt;&lt;br&gt;&quot;+fuFeiText(o.rows,o.pal,o.dayStem,o.yongQins)+
+    &quot;&lt;br&gt;&lt;b&gt;進退神：&lt;/b&gt;&lt;br&gt;&quot;+jinTuiText(o.rows)+
+    &quot;&lt;br&gt;&lt;b&gt;應期：&lt;/b&gt;&quot;+o.yingQiText+
+    &quot;&lt;br&gt;&lt;b&gt;七天行動計畫（一步一步）：&lt;/b&gt;&lt;br&gt;&quot;+sevenDayPlan(o.topic,o.score,o.advice,o.yongMain?o.yongMain.branch:null);
+}
+window.__guaDeep={lineDeepText:lineDeepText,fuFeiText:fuFeiText,jinTuiText:jinTuiText,sevenDayPlan:sevenDayPlan,guaDeepHtml:guaDeepHtml};
+
 /* ---- 文王卦尋物（妻財為失物）與應期：傳統取象整理，解讀文字原創，傾向不保證 ---- */
 var EL_DIR={&quot;木&quot;:&quot;東方&quot;,&quot;火&quot;:&quot;南方&quot;,&quot;金&quot;:&quot;西方&quot;,&quot;水&quot;:&quot;北方&quot;,&quot;土&quot;:&quot;中央&quot;};
 var EL_PLACE={&quot;木&quot;:&quot;書櫃、木製家具、植物或紙本文件附近&quot;,&quot;火&quot;:&quot;廚房、燈光、電器或熱源附近&quot;,&quot;土&quot;:&quot;櫃子、牆角、地面、儲物箱或房間中央一帶&quot;,&quot;金&quot;:&quot;金屬抽屜、鑰匙錢包、工具或首飾收納處附近&quot;,&quot;水&quot;:&quot;浴室、水槽、飲水機、洗衣區或潮濕陰涼處附近&quot;};
@@ -8087,10 +8207,10 @@ var EL_WANG_MONTH={&quot;木&quot;:&quot;寅、卯月&quot;,&quot;火&quot;:&quo
 function yongStrength(row,monthBranch,dayBranch,kw){
   var pts=0,why=[];
   var mRel=elRel(BRANCH_EL_NAME[monthBranch],row.el),dRel=elRel(BRANCH_EL_NAME[dayBranch],row.el);
-  if(mRel===&quot;同&quot;||mRel===&quot;生&quot;){pts+=2;why.push(&quot;月建生扶用神&quot;)}
-  else if(mRel===&quot;剋&quot;){pts-=2;why.push(&quot;月建剋用神&quot;)}
-  if(dRel===&quot;同&quot;||dRel===&quot;生&quot;){pts+=2;why.push(&quot;日辰生扶用神&quot;)}
-  else if(dRel===&quot;剋&quot;){pts-=2;why.push(&quot;日辰剋用神&quot;)}
+  if(mRel===&quot;同&quot;||mRel===&quot;生&quot;){pts+=2;why.push(&quot;月建生扶&quot;)}
+  else if(mRel===&quot;剋&quot;){pts-=2;why.push(&quot;月建來剋&quot;)}
+  if(dRel===&quot;同&quot;||dRel===&quot;生&quot;){pts+=2;why.push(&quot;日辰生扶&quot;)}
+  else if(dRel===&quot;剋&quot;){pts-=2;why.push(&quot;日辰來剋&quot;)}
   if(row.moving){pts+=1;why.push(&quot;用神發動&quot;)}
   if(kw.indexOf(row.branch)&gt;-1){pts-=3;why.push(&quot;用神逢空亡&quot;)}
   return {pts:pts,why:why,level:pts&gt;=3?&quot;旺&quot;:pts&gt;=0?&quot;平&quot;:pts&gt;=-2?&quot;弱&quot;:&quot;休囚&quot;};
@@ -8695,11 +8815,12 @@ function finishTarot(drawn){
       &quot;\n—— 你也來親手選塔羅牌，單張、三張、十字、凱爾特十字都可以！&quot;,
     deepPreview:&#x27;&lt;div class=&quot;deep-preview&quot;&gt;&lt;b&gt;完整解牌（完整版）&lt;/b&gt;&lt;br&gt;&#x27;+
       &#x27;&lt;button type=&quot;button&quot; class=&quot;deep-price deep-unlock&quot;&gt;免費看完整版（測試期間，不會扣款）&lt;/button&gt;&lt;br&gt;&#x27;+
-      sp.name+&quot;連起來看，你的&quot;+topicName+&quot;關鍵在「&quot;+DIV_POS[coreIdx]+&quot;」這張「&quot;+drawn[coreIdx].card[0]+&quot;」，完整版把每張牌牽動與時機逐段講清：&quot;+
-      &#x27;&lt;div class=&quot;deep-locked&quot; aria-hidden=&quot;true&quot;&gt;&lt;br&gt;牌與牌的牽動：&#x27;+drawn.map(function(d,i){return DIV_POS[i]+&quot;「&quot;+d.card[0]+&quot;」&quot;}).join(&quot;、&quot;)+
-      &quot;彼此相生相剋與重複花色數字的意思，完整版逐張串起來講。&quot;+
-      &quot;&lt;br&gt;時機與避開：最後一張「&quot;+drawn[lastIdx].card[0]+&quot;」顯示的節奏、適合行動的時間窗與地雷，完整版逐段講。&quot;+
-      &quot;&lt;br&gt;七天行動計畫：每天做一件小事，完整版一步一步排給你。&lt;/div&gt;&quot;+
+      sp.name+&quot;連起來看，你的&quot;+topicName+&quot;關鍵在「&quot;+DIV_POS[coreIdx]+&quot;」這張「&quot;+drawn[coreIdx].card[0]+&quot;」，下面逐張講清：&quot;+
+      '&lt;div class=&quot;deep-locked&quot; aria-hidden=&quot;true&quot;&gt;'+
+      attractiveHtml({score:drawn.filter(function(d){return d.rev}).length&gt;drawn.length/2?55:72,conclusion:drawn[coreIdx].card[8],keyDates:&quot;先看七天內實際回應，最後一張「&quot;+drawn[lastIdx].card[0]+&quot;」是下一步節奏。&quot;,noble:&quot;關鍵牌「&quot;+drawn[coreIdx].card[0]+&quot;」：&quot;+drawn[coreIdx].card[field],obstacle:drawn.filter(function(d){return d.rev}).length?&quot;逆位牌提醒卡住處：&quot;+drawn.filter(function(d){return d.rev}).map(function(d){return d.card[0]}).join(&quot;、&quot;):&quot;阻礙不大，怕太急。&quot;,dont:&quot;不要在情緒最高時做不可逆決定，錢與承諾先寫下來。&quot;,lucky:{love:&quot;粉紅色、東南方、數字 6&quot;,money:&quot;金色、西方、數字 8&quot;,work:&quot;藍色、北方、數字 1&quot;}[tarotSnap.topic]||&quot;金色、東方、數字 7&quot;,today:todayAction(tarotSnap.topic)+&quot; &quot;+drawn[lastIdx].card[8],script:contactScript(tarotSnap.topic)})+&quot;&lt;br&gt;&lt;b&gt;逐張牽動：&lt;/b&gt;&lt;br&gt;&quot;+drawn.map(function(d,i){var c=d.card;return &quot;&lt;b&gt;&quot;+DIV_POS[i]+&quot;「&quot;+c[0]+&quot;」&quot;+(d.rev?&quot;逆位&quot;:&quot;正位&quot;)+&quot;：&lt;/b&gt;&quot;+(d.rev?c[7]:c[3])+&quot; &quot;+c[field]+&quot; 建議：&quot;+c[8]}).join(&quot;&lt;br&gt;&quot;)+
+      &quot;&lt;br&gt;&lt;b&gt;整組節奏：&lt;/b&gt;正位 &quot;+drawn.filter(function(d){return !d.rev}).length+&quot; 張、逆位 &quot;+drawn.filter(function(d){return d.rev}).length+&quot; 張；逆位多代表先處理卡住與內在阻力，正位多代表順勢推進。關鍵牌「&quot;+drawn[coreIdx].card[0]+&quot;」先看，最後一張「&quot;+drawn[lastIdx].card[0]+&quot;」是下一步：&quot;+drawn[lastIdx].card[8]+
+      &quot;&lt;br&gt;&lt;b&gt;時機與避開：&lt;/b&gt;先做最後一張建議的小事，七天內看實際回應再決定要不要加大；避開在情緒最高時做不可逆決定，錢與承諾先寫下來。&quot;+
+      &quot;&lt;br&gt;&lt;b&gt;七天行動計畫（一步一步）：&lt;/b&gt;&lt;br&gt;&quot;+sevenDayPlan(tarotSnap.topic,drawn.filter(function(d){return d.rev}).length&gt;drawn.length/2?55:72,drawn[lastIdx].card[8],null)+&quot;&lt;/div&gt;&quot;+
       &quot;&lt;br&gt;&lt;b&gt;測試期間免費看完整版，不會扣款。&lt;/b&gt;按上面按鈕就解除模糊看完整內容。&lt;/div&gt;&quot;};
   window.__v11Line=window.__v11Line||{};
   window.__v11Line.tarot=&quot;【Musi天命AI · 塔羅&quot;+sp.name+&quot;】&quot;+drawn.map(function(d,i){return DIV_POS[i]+&quot;：&quot;+names[i]}).join(&quot;／&quot;)+&quot;。下一步：&quot;+drawn[lastIdx].card[8]+&quot;傾向參考，不保證。&quot;;
@@ -8849,17 +8970,16 @@ function doDivDraw(){ /* 文王卦專用；塔羅走洗牌＋扇形選牌 */
       divLast={mode:&quot;gua&quot;,topic:topicName,q:q,names:[ben.name],
         summary:&quot;【Musi天命AI · 文王卦】我問&quot;+topicName+&quot;：「&quot;+q+&quot;」\n起卦得「&quot;+ben.name+&quot;」&quot;+(bian?&quot;變「&quot;+bian.name+&quot;」&quot;:&quot;&quot;)+&quot;（&quot;+pal.palace+&quot;宮&quot;+pal.type+&quot;，世在&quot;+GUA_LINE_NAMES[pal.shi]+&quot;），卦象傾向 &quot;+score+&quot; 分（&quot;+band+&quot;）\n&quot;+topicAdvice+
           &quot;\n—— 你也來搖三枚銅錢起一卦，看看你的感情、財運、工作、尋物！&quot;,
-        deepPreview:&#x27;&lt;div class=&quot;deep-preview&quot;&gt;&lt;b&gt;完整解卦（完整版）&lt;/b&gt;&lt;br&gt;&#x27;+
-          &#x27;&lt;button type=&quot;button&quot; class=&quot;deep-price deep-unlock&quot;&gt;免費看完整版（測試期間，不會扣款）&lt;/button&gt;&lt;br&gt;&#x27;+
-          (lostRead?
-            &quot;本卦「&quot;+ben.name+&quot;」&quot;+(bian?&quot;變「&quot;+bian.name+&quot;」&quot;:&quot;&quot;)+&quot;，尋物以妻財爻為失物。完整版看&lt;b&gt;方向、位置特徵、遠近、找得到嗎&lt;/b&gt;，還有&lt;b&gt;應期&lt;/b&gt;（大概什麼時候找得到）：&quot;+
-            &#x27;&lt;div class=&quot;deep-locked&quot; aria-hidden=&quot;true&quot;&gt;&lt;br&gt;&lt;b&gt;尋物細節：&lt;/b&gt;&#x27;+lostRead.text+
-            &quot;&lt;br&gt;&lt;b&gt;應期：&lt;/b&gt;&quot;+yingQiText+&quot;&lt;/div&gt;&quot;
-          :
-            &quot;本卦「&quot;+ben.name+&quot;」&quot;+(bian?&quot;變「&quot;+bian.name+&quot;」&quot;:&quot;&quot;)+&quot;，用神&quot;+yongQins.join(&quot;、&quot;)+&quot;與世應關係是這卦的關鍵：&quot;+(scoreWhy[0]||band)+&quot;。完整版看&lt;b&gt;應期&lt;/b&gt;與逐爻拆解：&quot;+
-            &#x27;&lt;div class=&quot;deep-locked&quot; aria-hidden=&quot;true&quot;&gt;&lt;br&gt;&lt;b&gt;應期：&lt;/b&gt;&#x27;+yingQiText+
-            &quot;&lt;br&gt;伏神飛神與進退神：藏著的用神何時出現、動爻是進是退，完整版一爻一爻拆給你看。&quot;+
-            &quot;&lt;br&gt;七天行動計畫：每天做一件小事，完整版一步一步排給你。&lt;/div&gt;&quot;)+
+        deepPreview:'&lt;div class=&quot;deep-preview&quot;&gt;&lt;b&gt;完整解卦（完整版）&lt;/b&gt;&lt;br&gt;'+
+          '&lt;button type=&quot;button&quot; class=&quot;deep-price deep-unlock&quot;&gt;免費看完整版（測試期間，不會扣款）&lt;/button&gt;&lt;br&gt;'+
+          &quot;本卦「&quot;+ben.name+&quot;」&quot;+(bian?&quot;變「&quot;+bian.name+&quot;」&quot;:&quot;&quot;)+&quot;，下面直接解清楚：白話結論、世應、用神、六爻逐爻、伏神飛神、進退神、應期、七天計畫。&quot;+
+          '&lt;div class=&quot;deep-locked&quot; aria-hidden=&quot;true&quot;&gt;'+
+          (lostRead?&quot;&lt;br&gt;&lt;b&gt;尋物細節：&lt;/b&gt;&quot;+lostRead.text:&quot;&quot;)+
+          guaDeepHtml({ben:ben,bian:bian,hu:hu,score:score,band:band,scoreWhy:scoreWhy,pal:pal,shiRow:shiRow,yingRow:yingRow,
+            syText:({&quot;生&quot;:&quot;應爻生世爻，對方或環境幫你&quot;,&quot;剋&quot;:&quot;應爻剋世爻，對方或環境給你壓力&quot;,&quot;同&quot;:&quot;世應同氣，節奏接近&quot;,&quot;被生&quot;:&quot;世爻生應爻，你付出比較多&quot;,&quot;被剋&quot;:&quot;世爻剋應爻，主動權在你手上&quot;}[syRel]),
+            yongText:yongText,rows:rows,monthBranch:monthBranchName,dayBranch:BRANCHES[P.day.branch],kw:kw,dayStem:P.day.stem,
+            yongQins:yongQins,yingQiText:yingQiText,topic:divTopic,advice:topicAdvice,yongMain:yongMain})+
+          &quot;&lt;/div&gt;&quot;+
           &quot;&lt;br&gt;&lt;b&gt;測試期間免費看完整版，不會扣款。&lt;/b&gt;按上面按鈕就解除模糊看完整內容。&lt;/div&gt;&quot;};
       try{localStorage.setItem(&quot;musi-gua-free-v1&quot;,&quot;1&quot;)}catch(e){}
     }
@@ -9423,9 +9543,9 @@ $(&quot;wed-go&quot;).addEventListener(&quot;click&quot;,function(){
     &#x27;&lt;button type=&quot;button&quot; class=&quot;deep-price deep-unlock&quot;&gt;免費看完整版（測試期間，不會扣款）&lt;/button&gt;&lt;br&gt;&#x27;+
     &quot;基本免費已看合婚盤、婚期年份與三個吉日（含農民曆六十甲子沖煞宜忌）。完整版看剩下吉日與逐時安排：&quot;+
     &#x27;&lt;div class=&quot;deep-locked&quot; aria-hidden=&quot;true&quot;&gt;&#x27;+
-    (days.length&gt;3?days.slice(3).map(function(d,i){return wedDayHtml(d,i+3)}).join(&quot;&quot;):&quot;&lt;br&gt;這段時間其他符合條件的吉日，完整版逐天列出沖煞宜忌。&quot;)+
-    &quot;&lt;br&gt;&lt;b&gt;逐時吉時：&lt;/b&gt;每個吉日迎娶時辰的沖合理由、化妝拜別路程倒推排法，完整版一步一步排。&quot;+
-    &quot;&lt;br&gt;&lt;b&gt;訂婚登記宴客分開挑：&lt;/b&gt;三件事各挑適合日子，避沖新人與父母生肖，完整版分開列。&lt;/div&gt;&quot;+
+    (days.length&gt;3?days.slice(3).map(function(d,i){return wedDayHtml(d,i+3)}).join(&quot;&quot;):&quot;&lt;br&gt;這段時間符合條件的吉日就是上面這幾天，沒有更多可列；想多看幾天，把範圍改一年或關掉避開農曆七月再挑。&quot;)+
+    &quot;&lt;br&gt;&lt;b&gt;逐時吉時與倒推排法：&lt;/b&gt;&quot;+days.slice(0,6).map(function(d){return (d.date.getMonth()+1)+&quot;/&quot;+d.date.getDate()+&quot;迎娶吉時&quot;+d.hours.map(function(h){return h.label}).join(&quot;、&quot;)+&quot;（已避開沖新人生肖時辰）&quot;}).join(&quot;；&quot;)+&quot;。倒推：迎娶時間往前推路程、拜別30分鐘、化妝90分鐘、起床再提前30分鐘，寧可早到不要趕。&quot;+
+    &quot;&lt;br&gt;&lt;b&gt;訂婚登記宴客分開挑：&lt;/b&gt;結婚吉日用上面分數最高者；訂婚可挑結婚前1–3個月的週末，避沖新人與父母生肖；登記挑平日上午、避開沖生肖日即可，不必跟迎娶同一天；宴客先訂場地，再從吉日裡挑場地有空的那天。四件事分開，時間不擠、長輩也好安排。&lt;/div&gt;&quot;+
     &quot;&lt;br&gt;&lt;b&gt;測試期間免費看完整版，不會扣款。&lt;/b&gt;按上面按鈕就解除模糊看完整內容。&lt;/div&gt;&quot;;
 
   $(&quot;wed-notes&quot;).innerHTML=[
