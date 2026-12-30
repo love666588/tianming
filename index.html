@@ -2907,7 +2907,7 @@
   function heart(c,x,y,r,col){c.save();c.fillStyle=col;c.beginPath();c.moveTo(x,y+r*.85);c.bezierCurveTo(x-r*1.25,y+r*.1,x-r*.75,y-r*.95,x,y-r*.35);c.bezierCurveTo(x+r*.75,y-r*.95,x+r*1.25,y+r*.1,x,y+r*.85);c.fill();c.restore();}
   function cloud(c,x,y,s,col){c.save();c.strokeStyle=col;c.lineWidth=10;c.lineCap=&quot;round&quot;;c.beginPath();c.arc(x,y,44*s,Math.PI*.15,Math.PI*1.45);c.arc(x+58*s,y-16*s,34*s,Math.PI*1.05,Math.PI*2.15);c.arc(x+108*s,y,28*s,Math.PI*1.2,Math.PI*.35);c.stroke();c.restore();}
   function vtext(c,text,x,y,size,col,weight){c.save();c.fillStyle=col;c.font=(weight||800)+&quot; &quot;+size+&quot;px &#x27;Noto Serif TC&#x27;,&#x27;Songti TC&#x27;,serif&quot;;c.textAlign=&quot;center&quot;;c.textBaseline=&quot;middle&quot;;for(var i=0;i&lt;text.length;i++)c.fillText(text[i],x,y+i*(size*1.22));c.restore();}
-  function draw(c,t,blessing,seed){
+  function draw(c,t,blessing,seed,clean){
     var rand=rng(seed||1234),i,x,y;
     var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,t.top);g.addColorStop(.48,t.mid);g.addColorStop(1,t.bot);
     c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -2930,10 +2930,16 @@
     c.save();c.strokeStyle=&quot;#e8c468&quot;;c.lineWidth=7;rr(c,44,44,W-88,H-88,64);c.stroke();
     c.strokeStyle=&quot;rgba(255,255,255,.75)&quot;;c.lineWidth=2;rr(c,68,68,W-136,H-136,50);c.stroke();
     [[110,110],[W-110,110],[110,H-110],[W-110,H-110]].forEach(function(pt){spark(c,pt[0],pt[1],30,&quot;#f0d488&quot;);});c.restore();
-    /* 標題 */
+    /* 標題僅供預覽說明；下載乾淨版（clean）不畫品牌/版本文字，改放星光裝飾 */
+    if(!clean){
     c.save();c.textAlign=&quot;center&quot;;c.fillStyle=&quot;rgba(60,40,110,.9)&quot;;c.font=&quot;900 50px &#x27;Noto Sans TC&#x27;,sans-serif&quot;;c.fillText(&quot;Musi天命AI&quot;,W/2,152);
     c.fillStyle=&quot;#5b3ea8&quot;;c.font=&quot;900 86px &#x27;Noto Serif TC&#x27;,&#x27;Songti TC&#x27;,serif&quot;;c.fillText(t.name,W/2,258);
     c.fillStyle=&quot;rgba(60,40,110,.75)&quot;;c.font=&quot;700 38px &#x27;Noto Sans TC&#x27;,sans-serif&quot;;c.fillText(t.blessing+&quot; · 夢幻粉藍金&quot;,W/2,332);c.restore();
+    }else{
+    spark(c,W/2,205,46,&quot;#f0d488&quot;);spark(c,W/2-205,265,27,&quot;rgba(255,255,255,.9)&quot;);spark(c,W/2+205,265,27,&quot;rgba(255,255,255,.9)&quot;);
+    flower(c,W/2-330,205,42,&quot;rgba(255,158,199,.9)&quot;);flower(c,W/2+330,205,42,&quot;rgba(168,216,255,.9)&quot;);
+    heart(c,W/2,330,30,&quot;rgba(231,84,154,.75)&quot;);
+    }
     /* 符紙 */
     var px=330,py=430,pw=510,ph=1580;
     c.save();c.shadowColor=&quot;rgba(60,40,130,.35)&quot;;c.shadowBlur=42;c.shadowOffsetY=18;
@@ -2978,19 +2984,25 @@
     c.save();c.fillStyle=&quot;#8f1f18&quot;;c.font=&quot;900 68px &#x27;Noto Serif TC&#x27;,&#x27;Songti TC&#x27;,serif&quot;;c.textAlign=&quot;center&quot;;c.fillText(t.blessing,W/2-55,1952);c.restore();
     c.save();c.translate(px+pw-108,py+ph-108);c.rotate(-.06);c.fillStyle=&quot;#b3352b&quot;;rr(c,-52,-52,104,104,16);c.fill();
     c.fillStyle=&quot;#fff&quot;;c.font=&quot;900 58px &#x27;Noto Serif TC&#x27;,&#x27;Songti TC&#x27;,serif&quot;;c.textAlign=&quot;center&quot;;c.textBaseline=&quot;middle&quot;;c.fillText(t.seal,0,4);c.restore();
-    /* 底部祝福文字 */
+    /* 底部祝福文字僅供預覽；下載乾淨版（clean）不畫大字/小字浮水印，改放星光裝飾 */
+    if(!clean){
     var words=(blessing||&quot;&quot;).trim()||t.blessing;
     c.save();c.textAlign=&quot;center&quot;;c.shadowColor=&quot;rgba(40,25,90,.45)&quot;;c.shadowBlur=16;
     c.fillStyle=&quot;#fff&quot;;c.font=&quot;900 72px &#x27;Noto Serif TC&#x27;,&#x27;Songti TC&#x27;,serif&quot;;c.fillText(words,W/2,2205);
     c.shadowBlur=0;c.fillStyle=&quot;rgba(255,255,255,.65)&quot;;c.font=&quot;600 20px &#x27;Noto Sans TC&#x27;,sans-serif&quot;;
     c.fillText(&quot;娛樂參考 · 不保證&quot;,W/2,2332);c.restore();
+    }else{
+    spark(c,W/2,2195,44,&quot;#f0d488&quot;);spark(c,W/2-205,2265,26,&quot;rgba(255,255,255,.9)&quot;);spark(c,W/2+205,2265,26,&quot;rgba(255,255,255,.9)&quot;);
+    flower(c,W/2-330,2210,42,&quot;rgba(168,216,255,.9)&quot;);flower(c,W/2+330,2210,42,&quot;rgba(255,158,199,.9)&quot;);
+    heart(c,W/2,2345,28,&quot;rgba(255,183,213,.85)&quot;);
+    }
   }
   function render(){
     var t=THEMES[cur],cv=$(&quot;talisman-canvas&quot;);
     draw(cv.getContext(&quot;2d&quot;),t,$(&quot;talisman-blessing&quot;).value,20261229+cur*977);
     $(&quot;talisman-preview&quot;).classList.toggle(&quot;is-locked&quot;,!!t.locked);
     $(&quot;talisman-lock&quot;).hidden=!t.locked;
-    $(&quot;talisman-desc&quot;).innerHTML=&quot;&lt;b&gt;&quot;+t.name+&quot;&lt;/b&gt;（&quot;+t.kind+&quot;）：&quot;+t.blessing+&quot;。&quot;+(t.id.slice(-5)===&quot;-star&quot;?&quot;星光版測試期間免費看、免費下載，&lt;b&gt;不會扣款&lt;/b&gt;。&quot;:&quot;基本款免費，可直接下載設桌面。&quot;)+&quot;娛樂參考、不保證。&quot;;
+    $(&quot;talisman-desc&quot;).innerHTML=&quot;&lt;b&gt;&quot;+t.name+&quot;&lt;/b&gt;（&quot;+t.kind+&quot;）：&quot;+t.blessing+&quot;。&quot;+(t.id.slice(-5)===&quot;-star&quot;?&quot;星光版測試期間免費看、免費下載，&lt;b&gt;不會扣款&lt;/b&gt;。&quot;:&quot;基本款免費，可直接下載設桌面。&quot;)+&quot;下載圖是乾淨版，沒有浮水印。娛樂參考、不保證。&quot;;
     $(&quot;talisman-download&quot;).textContent=t.locked?&quot;免費下載星光版（測試期間，不會扣款）&quot;:&quot;下載桌布（免費）&quot;;
     Array.prototype.forEach.call($(&quot;talisman-grid&quot;).children,function(b,i){b.classList.toggle(&quot;on&quot;,i===cur);});
   }
@@ -3022,9 +3034,12 @@
         document.body.appendChild(a);a.click();a.remove();
         /* iOS 下載較慢，晚一點再 revoke，避免檔案還沒存就失效 */
         setTimeout(function(){URL.revokeObjectURL(url);},60000);
-        $(&quot;talisman-status&quot;).textContent=&quot;桌布已下載。iPhone 存到照片後，到「設定 → 桌布」選這一張；若沒下載，請長按上方桌布圖選「儲存影像」。&quot;;
+        $(&quot;talisman-status&quot;).textContent=&quot;桌布已下載。iPhone 存到照片後，到「設定 → 桌布」選這一張；下載圖是乾淨版、沒有浮水印；若沒下載，請再按一次下載。&quot;;
       }
-      $(&quot;talisman-canvas&quot;).toBlob(function(blob){
+      /* 下載用乾淨版：另繪一張，只留符文本體與背景裝飾，無品牌/版本/浮水印文字 */
+      var cleanCv=document.createElement(&quot;canvas&quot;);cleanCv.width=W;cleanCv.height=H;
+      draw(cleanCv.getContext(&quot;2d&quot;),t,&quot;&quot;,20261229+cur*977,true);
+      cleanCv.toBlob(function(blob){
         if(!blob){$(&quot;talisman-status&quot;).textContent=&quot;桌布產生失敗，請再按一次。&quot;;return;}
         var file=null;try{file=new File([blob],&quot;musi-talisman-&quot;+t.id+&quot;.png&quot;,{type:&quot;image/png&quot;});}catch(e){}
         var can=false;try{can=!!(file&amp;&amp;navigator.canShare&amp;&amp;navigator.canShare({files:[file]})&amp;&amp;navigator.share);}catch(e){can=false;}
@@ -3044,7 +3059,7 @@
     render();
   }
   if(document.readyState===&quot;loading&quot;)document.addEventListener(&quot;DOMContentLoaded&quot;,build);else build();
-  window.__talismanThemes=THEMES;
+  window.__talismanThemes=THEMES;window.__talismanDraw=draw;
 })();
 &lt;/script&gt;
 
