@@ -138,7 +138,7 @@
   /* ===== 手機 bug 修復：淺色鎖定＋iPhone 可用全螢幕覆蓋 ===== */
   :root{color-scheme:light}
   body{background-color:#fff7fb;color:#3a2b4f}
-  .fortune-box.fs-open{position:fixed;inset:0;z-index:9999;margin:0;border-radius:0;padding:10px 10px calc(86px + env(safe-area-inset-bottom,0px));background:#f3eefc;display:flex;flex-direction:column}
+  .fortune-box.fs-open{position:fixed;inset:0;z-index:9999;margin:0;border-radius:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));background:#f3eefc;display:flex;flex-direction:column}
   .fortune-box.fs-open #fortuneFrame{flex:1;height:auto;min-height:0;border-radius:14px}
   body.fs-lock{overflow:hidden}
 
@@ -159,6 +159,10 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 0;cursor:pointer}
   .site-bottom-nav button .ic{font-size:24px;line-height:1}
   .site-bottom-nav button.on{color:#7c3fa0}
+  body.fs-lock .site-bottom-nav{display:none}
+  .fortune-box.fs-open .fortune-bar{margin:0 2px 6px}
+  .fortune-box.fs-open .fortune-bar span{display:none}
+  body.fs-lock{padding-bottom:0}
   section[id]{padding:8px 0 26px}
   #fortuneFrame{height:calc(100dvh - 390px);min-height:460px}
   @media (max-width:560px){.home-tiles{gap:9px}.home-tile{font-size:16px;min-height:88px}#fortuneFrame{height:calc(100dvh - 380px);min-height:440px}}
@@ -1226,6 +1230,8 @@
   .profile-note b{color:var(--ink)}
   .profile-status{display:none;margin-top:14px;background:var(--card2);border:1.5px solid var(--gold2);border-radius:14px;padding:12px 16px;font-weight:700}
   .profile-status.show{display:block}
+  .ghost-btn.save-done{background:#e7f6ec;border-color:#3d9d63;color:#17663a}
+  .profile-status .go-profiles{display:inline-block;margin-top:8px;background:#7c3fa0;color:#fff;border:none;border-radius:999px;padding:10px 18px;font-weight:900;font-size:15px;cursor:pointer;font-family:inherit}
   .profile-list{display:flex;flex-direction:column;gap:12px;margin-top:16px}
   .profile-empty{border:1.5px dashed var(--line);border-radius:16px;padding:20px 16px;text-align:center;color:var(--muted);font-size:15.5px}
   .profile-item{border:1.5px solid var(--line);border-radius:18px;background:var(--card2);padding:16px}
@@ -1302,7 +1308,7 @@
     border-right-color:rgba(255,251,240,.97);border-left:0}
   @media (max-width:460px){
     .fortune-master{gap:11px}
-    .fortune-master img{width:92px;height:92px}
+    .fortune-master img{width:68px;height:68px}
     .fortune-bubble{font-size:15.5px;padding:11px 13px}
     .fortune-bubble b{font-size:17px}
   }
@@ -1363,8 +1369,8 @@
   body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   nav.tabs{display:none!important}
   .page-hidden{display:none!important}
-  .home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 8px}
-  .home-tile{min-height:92px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);
+  .home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0 8px}
+  .home-tile{min-height:66px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);
     font-size:19px;font-weight:800;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 6px}
   .home-tile .ic{font-size:30px;line-height:1}
   .home-tile.main{background:linear-gradient(120deg,#e7549a,#7c5cbf 58%,#3b82c4);color:#fff;border:none}
@@ -1377,6 +1383,18 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 0}
   .bottom-nav button .ic{font-size:24px;line-height:1}
   .bottom-nav button.on{color:var(--accent)}
+  @media (max-width:460px){
+    .hero{padding-top:10px;padding-bottom:8px}
+    .hero h1{font-size:27px;margin:2px 0 6px}
+    .fortune-master{margin:0 auto 6px}
+    .fortune-bubble{font-size:14px;line-height:1.45;padding:8px 11px}
+    .fortune-bubble b{font-size:15.5px}
+    .hero-ctas{margin:8px auto 0;gap:7px}
+    .hero-cta{min-height:42px;padding:8px 14px;font-size:15px}
+    .home-tile{min-height:60px;font-size:16.5px;padding:7px 4px;gap:2px;border-radius:16px}
+    .home-tile .ic{font-size:23px}
+    html.elder .home-tile{min-height:88px}
+  }
   html.elder .home-tile{font-size:22px;min-height:104px}
   html.elder .bottom-nav button{font-size:17px}
   html.elder .back-home{font-size:21px}
@@ -1840,6 +1858,7 @@
       &lt;span&gt;記住我，下次自動帶入&lt;small&gt;打勾後按「排紫微命盤」就自動儲存，八字星座水晶共用同一份&lt;/small&gt;&lt;/span&gt;
     &lt;/label&gt;
     &lt;button class=&quot;big-btn&quot; id=&quot;zw-go&quot; type=&quot;button&quot;&gt;排紫微命盤&lt;/button&gt;
+    &lt;button class=&quot;ghost-btn&quot; id=&quot;zw-save-profile&quot; type=&quot;button&quot;&gt;儲存到命盤庫&lt;/button&gt;
     &lt;div class=&quot;profile-status&quot; id=&quot;zw-remember-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;err&quot; id=&quot;zw-err&quot; role=&quot;alert&quot;&gt;&lt;/div&gt;
 
@@ -1916,6 +1935,7 @@
       &lt;span&gt;記住我，下次自動帶入&lt;small&gt;打勾後按「排我的星盤」就自動儲存，八字紫微水晶共用同一份&lt;/small&gt;&lt;/span&gt;
     &lt;/label&gt;
     &lt;button class=&quot;big-btn&quot; id=&quot;zo-go&quot; type=&quot;button&quot;&gt;排我的星盤&lt;/button&gt;
+    &lt;button class=&quot;ghost-btn&quot; id=&quot;zo-save-profile&quot; type=&quot;button&quot;&gt;儲存到命盤庫&lt;/button&gt;
     &lt;div class=&quot;profile-status&quot; id=&quot;zo-remember-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;err&quot; id=&quot;zo-err&quot; role=&quot;alert&quot;&gt;&lt;/div&gt;
 
@@ -2000,6 +2020,7 @@
       &lt;span&gt;記住兩個人，下次自動帶入&lt;small&gt;打勾後按「合八字看姻緣」就自動儲存兩個人，不用再打生日&lt;/small&gt;&lt;/span&gt;
     &lt;/label&gt;
     &lt;button class=&quot;big-btn&quot; id=&quot;match-go&quot; type=&quot;button&quot; style=&quot;margin-top:4px&quot;&gt;合八字看姻緣&lt;/button&gt;
+    &lt;button class=&quot;ghost-btn&quot; id=&quot;match-save-profile&quot; type=&quot;button&quot;&gt;儲存兩個人到命盤庫&lt;/button&gt;
     &lt;div class=&quot;profile-status&quot; id=&quot;match-remember-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;err&quot; id=&quot;match-err&quot; role=&quot;alert&quot;&gt;&lt;/div&gt;
 
@@ -2102,6 +2123,7 @@
       &lt;span&gt;記住兩個人，下次自動帶入&lt;small&gt;打勾後按「排結婚喜慶盤」就自動儲存兩個人，不用再打生日&lt;/small&gt;&lt;/span&gt;
     &lt;/label&gt;
     &lt;button class=&quot;big-btn&quot; id=&quot;wed-go&quot; type=&quot;button&quot;&gt;排結婚喜慶盤&lt;/button&gt;
+    &lt;button class=&quot;ghost-btn&quot; id=&quot;wed-save-profile&quot; type=&quot;button&quot;&gt;儲存兩個人到命盤庫&lt;/button&gt;
     &lt;div class=&quot;profile-status&quot; id=&quot;wed-remember-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;err&quot; id=&quot;wed-err&quot; role=&quot;alert&quot;&gt;&lt;/div&gt;
 
@@ -2172,6 +2194,7 @@
       &lt;span&gt;記住我，下次自動帶入&lt;small&gt;打勾後按「配我的專屬水晶」就自動儲存，八字紫微星座共用同一份&lt;/small&gt;&lt;/span&gt;
     &lt;/label&gt;
     &lt;button class=&quot;big-btn&quot; id=&quot;crystal-go&quot; type=&quot;button&quot;&gt;配我的專屬水晶&lt;/button&gt;
+    &lt;button class=&quot;ghost-btn&quot; id=&quot;crystal-save-profile&quot; type=&quot;button&quot;&gt;儲存到命盤庫&lt;/button&gt;
     &lt;div class=&quot;profile-status&quot; id=&quot;crystal-remember-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;err&quot; id=&quot;crystal-err&quot; role=&quot;alert&quot;&gt;&lt;/div&gt;
 
@@ -2270,6 +2293,7 @@
       &lt;span&gt;記住寶寶資料，下次自動帶入&lt;small&gt;打勾後按「幫寶寶取好名字」就自動儲存姓氏、生日、時辰&lt;/small&gt;&lt;/span&gt;
     &lt;/label&gt;
     &lt;button class=&quot;big-btn&quot; id=&quot;baby-go&quot; type=&quot;button&quot;&gt;幫寶寶取好名字&lt;/button&gt;
+    &lt;button class=&quot;ghost-btn&quot; id=&quot;baby-save-profile&quot; type=&quot;button&quot;&gt;儲存寶寶資料&lt;/button&gt;
     &lt;div class=&quot;profile-status&quot; id=&quot;baby-remember-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;err&quot; id=&quot;baby-err&quot; role=&quot;alert&quot;&gt;&lt;/div&gt;
     &lt;div id=&quot;baby-manual&quot; aria-live=&quot;polite&quot;&gt;
@@ -5358,8 +5382,15 @@ $(&quot;voice-read&quot;).addEventListener(&quot;click&quot;,function(){
   }
 });
 $(&quot;daily-speak&quot;).addEventListener(&quot;click&quot;,function(){
-  if(!speakText(&quot;每日一句。「&quot;+dailyNow.sentence+&quot;」今日&quot;+dailyNow.cat+&quot;，&quot;+dailyNow.act,{interrupt:true}))
-    $(&quot;remind-note&quot;).textContent=&quot;這支手機不支援唸出聲音，先用看的。確認靜音關閉、音量開大再試一次。&quot;;
+  var btn=this;
+  if(btn.dataset.speaking===&quot;1&quot;){
+    if(&quot;speechSynthesis&quot; in window)window.speechSynthesis.cancel();
+    btn.dataset.speaking=&quot;&quot;;btn.textContent=&quot;🔊 唸今天這句給我聽&quot;;return;
+  }
+  if(speakText(&quot;每日一句。「&quot;+dailyNow.sentence+&quot;」今日&quot;+dailyNow.cat+&quot;，&quot;+dailyNow.act,{interrupt:true})){
+    btn.dataset.speaking=&quot;1&quot;;btn.textContent=&quot;⏹ 正在唸…再按一次停止&quot;;
+    setTimeout(function(){btn.dataset.speaking=&quot;&quot;;btn.textContent=&quot;🔊 唸今天這句給我聽&quot;;},12000);
+  }else $(&quot;remind-note&quot;).textContent=&quot;這支手機不支援唸出聲音，先用看的。確認靜音關閉、音量開大再試一次。&quot;;
 });
 function micFallback(msg){
   setVoiceStatus(msg);
@@ -7197,6 +7228,12 @@ function chatAsk(q){
 $(&quot;chat-form&quot;).addEventListener(&quot;submit&quot;,function(e){
   e.preventDefault();
   var v=$(&quot;chat-text&quot;).value;
+  if(!v.trim()){
+    $(&quot;chat-text&quot;).placeholder=&quot;先打問題再按送出，例如：我今年財運如何&quot;;
+    setVoiceStatus(&quot;先打問題再按送出，或點上面一個問題，師傅馬上回答。&quot;);
+    try{$(&quot;chat-text&quot;).focus()}catch(err){}
+    return;
+  }
   $(&quot;chat-text&quot;).value=&quot;&quot;;
   chatAsk(v);
 });
@@ -8643,10 +8680,17 @@ $(&quot;div-again&quot;).addEventListener(&quot;click&quot;,function(){
 document.addEventListener(&quot;click&quot;,function(e){var b=e.target.closest(&quot;.deep-unlock&quot;);if(!b)return;var box=b.closest(&quot;.deep-preview&quot;);if(box){box.classList.add(&quot;open&quot;);box.querySelectorAll(&quot;.deep-locked&quot;).forEach(function(x){x.removeAttribute(&quot;aria-hidden&quot;)});}b.textContent=&quot;完整版已免費開啟（測試期間，不會扣款）&quot;;b.disabled=true;});
 $(&quot;div-deep-btn&quot;).addEventListener(&quot;click&quot;,function(){
   if(!divLast)return;
-  if($(&quot;div-deep&quot;).style.display!==&quot;none&quot;){$(&quot;div-deep&quot;).scrollIntoView({behavior:&quot;auto&quot;,block:&quot;center&quot;});return}
-  /* 完整版完整解牌目前只有預覽，不假、不扣款 */
-  $(&quot;div-deep&quot;).innerHTML=divLast.deepPreview||divLast.deep;
-  $(&quot;div-deep&quot;).style.display=&quot;block&quot;;
+  if($(&quot;div-deep&quot;).style.display===&quot;none&quot;){
+    $(&quot;div-deep&quot;).innerHTML=divLast.deepPreview||divLast.deep;
+    $(&quot;div-deep&quot;).style.display=&quot;block&quot;;
+  }
+  /* 一按就解除模糊，不要按兩次同名按鈕 */
+  var box=$(&quot;div-deep&quot;).querySelector(&quot;.deep-preview&quot;);
+  if(box){box.classList.add(&quot;open&quot;);
+    box.querySelectorAll(&quot;.deep-locked&quot;).forEach(function(x){x.removeAttribute(&quot;aria-hidden&quot;)});
+    var u=box.querySelector(&quot;.deep-unlock&quot;);
+    if(u){u.textContent=&quot;完整版已免費開啟（測試期間，不會扣款）&quot;;u.disabled=true;}}
+  this.textContent=&quot;完整版已免費開啟（測試期間，不會扣款）&quot;;
   $(&quot;div-deep&quot;).scrollIntoView({behavior:&quot;auto&quot;,block:&quot;center&quot;});
 });
 $(&quot;div-copy&quot;).addEventListener(&quot;click&quot;,function(){
@@ -10045,7 +10089,97 @@ function baziRememberSave(fromGo){
   if(!profileValidBirth($(&quot;birth&quot;).value))return null;
   return rememberSavePerson({name:name,birth:$(&quot;birth&quot;).value,hour:rememberHourOf($(&quot;hour&quot;)),gender:gender,setDefault:true,statusId:&quot;bazi-save-status&quot;});
 }
-$(&quot;bazi-save-profile&quot;).addEventListener(&quot;click&quot;,function(){baziRememberSave(false)});
+
+/* 儲存按鈕回饋：按下變「✓ 已儲存」，再按一次去命盤庫看，不像壞掉 */
+function saveBtnDone(btnId,statusId,msg){
+  var btn=$(btnId),st=$(statusId);
+  if(btn){btn.dataset.saved=&quot;1&quot;;btn.classList.add(&quot;save-done&quot;);
+    btn.textContent=btnId===&quot;baby-save-profile&quot;?&quot;✓ 已儲存寶寶資料（下次自動帶入）&quot;:&quot;✓ 已儲存到命盤庫（點我去命盤庫看）&quot;;}
+  if(st){st.innerHTML=msg+(btnId===&quot;baby-save-profile&quot;?&quot;&quot;:&#x27;&lt;br&gt;&lt;button type=&quot;button&quot; class=&quot;go-profiles&quot; data-page=&quot;profiles&quot;&gt;📒 去命盤庫看&lt;/button&gt;&#x27;);
+    st.classList.add(&quot;show&quot;);
+    try{st.scrollIntoView({block:&quot;nearest&quot;,behavior:&quot;smooth&quot;})}catch(e){}}
+}
+function saveBtnReset(btnId,label){
+  var btn=$(btnId);if(!btn)return;
+  btn.dataset.saved=&quot;&quot;;btn.classList.remove(&quot;save-done&quot;);btn.textContent=label;
+}
+function saveNeedBirth(statusId,birthId){
+  var st=$(statusId);
+  if(st){st.textContent=&quot;先選出生日期，再按儲存到命盤庫。&quot;;st.classList.add(&quot;show&quot;);
+    try{st.scrollIntoView({block:&quot;nearest&quot;,behavior:&quot;smooth&quot;})}catch(e){}}
+  var b=$(birthId);if(b)try{b.focus({preventScroll:true})}catch(e){}
+}
+$(&quot;bazi-save-profile&quot;).addEventListener(&quot;click&quot;,function(){
+  if(this.dataset.saved===&quot;1&quot;){if(window.__showPage)window.__showPage(&quot;profiles&quot;);return;}
+  if(!profileValidBirth($(&quot;birth&quot;).value)){saveNeedBirth(&quot;bazi-save-status&quot;,&quot;birth&quot;);return;}
+  var p=baziRememberSave(false);
+  if(p)saveBtnDone(&quot;bazi-save-profile&quot;,&quot;bazi-save-status&quot;,&quot;✓ 已儲存到命盤庫「&quot;+p.name+&quot;」，下次打開自動帶入，不用再打生日。&quot;);
+});
+function mainSaveHandler(btnId,statusId,birthId,cfgFn){
+  $(btnId).addEventListener(&quot;click&quot;,function(){
+    if(this.dataset.saved===&quot;1&quot;){if(window.__showPage)window.__showPage(&quot;profiles&quot;);return;}
+    if(!profileValidBirth($(birthId).value)){saveNeedBirth(statusId,birthId);return;}
+    var p=rememberSavePerson(cfgFn());
+    if(p)saveBtnDone(btnId,statusId,&quot;✓ 已儲存到命盤庫「&quot;+p.name+&quot;」，下次打開自動帶入，不用再打生日。&quot;);
+  });
+}
+mainSaveHandler(&quot;zw-save-profile&quot;,&quot;zw-remember-status&quot;,&quot;zw-birth&quot;,function(){return rememberMainCfg(&quot;zw-name&quot;,&quot;zw-birth&quot;,&quot;zw-hour&quot;,zwGender,&quot;zw-remember-status&quot;)});
+mainSaveHandler(&quot;zo-save-profile&quot;,&quot;zo-remember-status&quot;,&quot;zo-birth&quot;,function(){return rememberMainCfg(null,&quot;zo-birth&quot;,&quot;zo-hour&quot;,null,&quot;zo-remember-status&quot;)});
+mainSaveHandler(&quot;crystal-save-profile&quot;,&quot;crystal-remember-status&quot;,&quot;c-birth&quot;,function(){return rememberMainCfg(null,&quot;c-birth&quot;,&quot;c-hour&quot;,null,&quot;crystal-remember-status&quot;)});
+function pairSaveHandler(btnId,statusId,aPre,bPre,slotB){
+  $(btnId).addEventListener(&quot;click&quot;,function(){
+    if(this.dataset.saved===&quot;1&quot;){if(window.__showPage)window.__showPage(&quot;profiles&quot;);return;}
+    if(!profileValidBirth($(aPre+&quot;-birth&quot;).value)){saveNeedBirth(statusId,aPre+&quot;-birth&quot;);return;}
+    var r=rememberPair(aPre,bPre,slotB,statusId);
+    if(r&amp;&amp;r.a)saveBtnDone(btnId,statusId,&quot;✓ 已儲存到命盤庫「&quot;+r.a.name+&quot;」&quot;+(r.b?&quot;和「&quot;+r.b.name+&quot;」兩個人&quot;:&quot;&quot;)+&quot;，下次打開自動帶入，不用再打生日。&quot;);
+  });
+}
+pairSaveHandler(&quot;match-save-profile&quot;,&quot;match-remember-status&quot;,&quot;a&quot;,&quot;b&quot;,&quot;matchBId&quot;);
+pairSaveHandler(&quot;wed-save-profile&quot;,&quot;wed-remember-status&quot;,&quot;wa&quot;,&quot;wb&quot;,&quot;weddingBId&quot;);
+$(&quot;baby-save-profile&quot;).addEventListener(&quot;click&quot;,function(){
+  if(this.dataset.saved===&quot;1&quot;){var st=$(&quot;baby-remember-status&quot;),btn=this;
+    if(st){st.textContent=&quot;✓ 寶寶資料已經儲存好了，下次打開取名頁自動帶入。&quot;;st.classList.add(&quot;show&quot;);
+      try{st.scrollIntoView({block:&quot;nearest&quot;,behavior:&quot;smooth&quot;})}catch(e){}}
+    btn.textContent=&quot;✓ 已儲存寶寶資料&quot;;setTimeout(function(){btn.textContent=&quot;✓ 已儲存寶寶資料（下次自動帶入）&quot;;},1600);return;}
+  if(!$(&quot;baby-surname&quot;).value.trim()&amp;&amp;!$(&quot;baby-birth&quot;).value){
+    var st2=$(&quot;baby-remember-status&quot;);st2.textContent=&quot;先填寶寶姓氏或出生日期，再按儲存寶寶資料。&quot;;st2.classList.add(&quot;show&quot;);return;}
+  babyRememberSave();
+  saveBtnDone(&quot;baby-save-profile&quot;,&quot;baby-remember-status&quot;,&quot;✓ 已儲存寶寶資料，下次打開取名頁自動帶入姓氏、生日、時辰。&quot;);
+});
+/* 按開始算命自動儲存時，儲存按鈕也顯示已儲存 */
+[[&quot;go&quot;,&quot;bazi-save-profile&quot;,&quot;bazi-save-status&quot;,&quot;bazi-remember&quot;],
+ [&quot;zw-go&quot;,&quot;zw-save-profile&quot;,&quot;zw-remember-status&quot;,&quot;zw-remember&quot;],
+ [&quot;zo-go&quot;,&quot;zo-save-profile&quot;,&quot;zo-remember-status&quot;,&quot;zo-remember&quot;],
+ [&quot;crystal-go&quot;,&quot;crystal-save-profile&quot;,&quot;crystal-remember-status&quot;,&quot;crystal-remember&quot;],
+ [&quot;match-go&quot;,&quot;match-save-profile&quot;,&quot;match-remember-status&quot;,&quot;match-remember&quot;],
+ [&quot;wed-go&quot;,&quot;wed-save-profile&quot;,&quot;wed-remember-status&quot;,&quot;wed-remember&quot;],
+ [&quot;baby-go&quot;,&quot;baby-save-profile&quot;,&quot;baby-remember-status&quot;,&quot;baby-remember&quot;]
+].forEach(function(cfg){
+  var g=$(cfg[0]);if(!g)return;
+  g.addEventListener(&quot;click&quot;,function(){
+    setTimeout(function(){
+      var cb=$(cfg[3]),st=$(cfg[2]);
+      if(cb&amp;&amp;cb.checked&amp;&amp;st&amp;&amp;st.classList.contains(&quot;show&quot;)&amp;&amp;/已記住|已儲存/.test(st.textContent)){
+        var msg=cfg[1]===&quot;baby-save-profile&quot;
+          ?&quot;✓ 已儲存寶寶資料，下次打開取名頁自動帶入姓氏、生日、時辰。&quot;
+          :st.textContent.replace(/^已記住/,&quot;✓ 已儲存到命盤庫&quot;);
+        saveBtnDone(cfg[1],cfg[2],msg);
+      }
+    },0);
+  });
+});
+/* 改了名字/生日，按鈕回到可儲存狀態 */
+[[&quot;bazi-save-profile&quot;,&quot;儲存到命盤庫&quot;,[&quot;name&quot;,&quot;birth&quot;,&quot;hour&quot;]],
+ [&quot;zw-save-profile&quot;,&quot;儲存到命盤庫&quot;,[&quot;zw-name&quot;,&quot;zw-birth&quot;,&quot;zw-hour&quot;]],
+ [&quot;zo-save-profile&quot;,&quot;儲存到命盤庫&quot;,[&quot;zo-birth&quot;,&quot;zo-hour&quot;]],
+ [&quot;crystal-save-profile&quot;,&quot;儲存到命盤庫&quot;,[&quot;c-birth&quot;,&quot;c-hour&quot;]],
+ [&quot;match-save-profile&quot;,&quot;儲存兩個人到命盤庫&quot;,[&quot;a-name&quot;,&quot;a-birth&quot;,&quot;b-name&quot;,&quot;b-birth&quot;]],
+ [&quot;wed-save-profile&quot;,&quot;儲存兩個人到命盤庫&quot;,[&quot;wa-name&quot;,&quot;wa-birth&quot;,&quot;wb-name&quot;,&quot;wb-birth&quot;]],
+ [&quot;baby-save-profile&quot;,&quot;儲存寶寶資料&quot;,[&quot;baby-surname&quot;,&quot;baby-birth&quot;]]
+].forEach(function(cfg){
+  cfg[2].forEach(function(id){var el=$(id);if(el)el.addEventListener(&quot;input&quot;,function(){saveBtnReset(cfg[0],cfg[1])});});
+});
+
 /* 打勾同步：任一頁取消，其他頁一起取消 */
 Array.prototype.forEach.call(document.querySelectorAll(&quot;.remember-check&quot;),function(cb){
   cb.addEventListener(&quot;change&quot;,function(){
@@ -10073,7 +10207,9 @@ function rememberPair(aPre,bPre,slotB,statusId){
   if(bName&amp;&amp;profileValidBirth($(bPre+&quot;-birth&quot;).value)){
     var b=rememberSavePerson({name:bName,birth:$(bPre+&quot;-birth&quot;).value,hour:rememberHourOf($(bPre+&quot;-hour&quot;)),gender:$(bPre+&quot;-gender&quot;)?$(bPre+&quot;-gender&quot;).value:&quot;&quot;,setDefault:false,slot:slotB,statusId:statusId});
     if(b&amp;&amp;a){profileFillMatch(bPre,b);var st=$(statusId);if(st)st.textContent=&quot;已記住「&quot;+a.name+&quot;」和「&quot;+b.name+&quot;」兩個人，下次打開自動帶入，不用再打生日。&quot;;}
+    return {a:a,b:b};
   }
+  return {a:a,b:null};
 }
 $(&quot;match-go&quot;).addEventListener(&quot;click&quot;,function(){
   if($(&quot;match-remember&quot;).checked)rememberPair(&quot;a&quot;,&quot;b&quot;,&quot;matchBId&quot;,&quot;match-remember-status&quot;);
