@@ -751,6 +751,12 @@
   .sancai{margin-top:9px;font-size:15.5px}
   .sancai b{color:var(--gold)}
   .strokes-line{margin-top:4px;color:var(--muted);font-size:14.5px}
+  .wuge-grid .gn{font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:2px;word-break:break-all}
+  .name-detail{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+  .name-detail h4{margin:12px 0 6px;font-size:16px;color:var(--ink)}
+  .name-detail p,.name-detail li{font-size:15px;line-height:1.65}
+  .name-detail ul{margin:4px 0 4px 1.2em;padding:0}
+  .name-detail .nd-note{color:var(--muted);font-size:13.5px}
   #name-check-result{display:none;margin-top:16px}
   #name-check-result.show{display:block}
   .check-card{background:var(--card2);border:2px solid var(--gold2);border-radius:18px;padding:18px}
@@ -1677,10 +1683,10 @@
     <button type=&quot;button&quot; class=&quot;home-tile&quot; data-page=&quot;match&quot;><span class=&quot;ic&quot;>💞</span>合八字</button>
     <button type=&quot;button&quot; class=&quot;home-tile&quot; data-page=&quot;crystal&quot;><span class=&quot;ic&quot;>💎</span>水晶</button>
     <button type=&quot;button&quot; class=&quot;home-tile&quot; data-page=&quot;baby&quot;><span class=&quot;ic&quot;>👶</span>取名</button>
+    <button type=&quot;button&quot; class=&quot;home-tile&quot; data-page=&quot;nameology&quot;><span class=&quot;ic&quot;>✍️</span>姓名學</button>
     <button type=&quot;button&quot; class=&quot;home-tile&quot; data-page=&quot;dream&quot;><span class=&quot;ic&quot;>🌙</span>解夢</button>
     <button type=&quot;button&quot; class=&quot;home-tile&quot; data-page=&quot;divination&quot; data-mode=&quot;gua&quot;><span class=&quot;ic&quot;>🪙</span>文王卦</button>
     <button type=&quot;button&quot; class=&quot;home-tile&quot; data-page=&quot;profiles&quot;><span class=&quot;ic&quot;>📒</span>命盤庫</button>
-    <button type=&quot;button&quot; class=&quot;home-tile&quot; data-page=&quot;talisman&quot;><span class=&quot;ic&quot;>🪷</span>符文桌布</button>
     <button type=&quot;button&quot; class=&quot;home-tile&quot; data-page=&quot;more&quot;><span class=&quot;ic&quot;>✨</span>更多</button>
   </div>
 
@@ -1695,6 +1701,7 @@
     <a href=&quot;#match&quot;>合八字</a>
     <a href=&quot;#crystal&quot;>水晶</a>
     <a href=&quot;#baby&quot;>取名</a>
+    <a href=&quot;#nameology&quot;>姓名學</a>
     <button type=&quot;button&quot; id=&quot;nav-more&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;nav-more-panel&quot;>更多 ▾</button>
     <div class=&quot;nav-more-panel&quot; id=&quot;nav-more-panel&quot; hidden>
       <a href=&quot;#wedding&quot;>結婚喜慶</a>
@@ -2457,6 +2464,7 @@
   <!-- ===== 寶寶取名 ===== -->
   <section class=&quot;card&quot; id=&quot;baby&quot;>
     <h2>寶寶取名<span class=&quot;seal&quot;>免費</span></h2>
+    <p class=&quot;sub&quot; style=&quot;margin-bottom:4px&quot;><b>取名</b>是幫寶寶或改名挑新名字；已經有名字、想算現在的姓名好不好，請到 <button type=&quot;button&quot; class=&quot;copy-btn&quot; data-page=&quot;nameology&quot; style=&quot;display:inline-block;width:auto;padding:2px 12px&quot;>✍️ 姓名學</button> 算五格三才。</p>
     <p class=&quot;sub&quot;>幫人家取小孩名字最受歡迎，三樣一起看才完整：<b>八字喜用神</b>補五行、<b>姓名學</b>算康熙筆畫的五格（天格、人格、地格、外格、總格）和三才相生、再配你想要的寓意，並參看生肖喜忌字根（民俗參考，與喜用衝突以喜用為先；字五行依部首字義流派不一，這裡依字庫分類）。輸入姓氏和寶寶出生日期（還沒生，用預產期也可以），一次給你八個好名字慢慢挑，每個名字都附五格分數。</p>
 
     <div class=&quot;row2&quot;>
@@ -2550,10 +2558,19 @@
       <p class=&quot;sub&quot; style=&quot;margin:14px 0 0&quot;>五格用康熙筆畫算：人格看主運與個性、地格看前運與家庭、總格看一生後運、外格看人際貴人、天格看祖先長輩（姓氏決定，改不了，所以挑名字主要看人格、地格、總格）。三才是天、人、地三格的五行有沒有相生。名字是爸媽給孩子的祝福，正式登記戶口前再確認諧音和家族輩分；孩子的人生，靠爸媽的愛和自己的努力最實在。</p>
     </div>
 
-    <h3>已有名字？查姓名學</h3>
-    <p class=&quot;sub&quot; style=&quot;margin-bottom:4px&quot;>大人小孩都可以查：打完整姓名（2 到 4 個字），馬上看五格吉凶和三才相生。四個字會當複姓（例如歐陽小明）來算。打字有空格沒關係，師傅會自己拿掉；打簡體字也沒關係，會自動換成繁體再算；英文名字沒辦法用筆畫算，請打中文姓名。遇到字庫還沒有的罕字也不會卡住——填它的筆畫就能馬上算，也可以先手動填筆畫馬上算。</p>
+  </section>
+
+  <!-- ===== 姓名學：算現有姓名五格三才 ===== -->
+  <section class=&quot;card&quot; id=&quot;nameology&quot;>
+    <h2>姓名學<span class=&quot;seal&quot;>免費</span></h2>
+    <p class=&quot;sub&quot; style=&quot;margin-bottom:4px&quot;><b>姓名學</b>是算你現在這個名字：康熙筆畫五格（天格、人格、地格、外格、總格）逐格判語、81 數理、三才配置、姓名五行。想幫寶寶或改名挑新名字，請到 <button type=&quot;button&quot; class=&quot;copy-btn&quot; data-page=&quot;baby&quot; style=&quot;display:inline-block;width:auto;padding:2px 12px&quot;>👶 取名</button>。</p>
+    <h3>打完整姓名，馬上算</h3>
+    <p class=&quot;sub&quot; style=&quot;margin-bottom:4px&quot;>大人小孩都可以查：打完整姓名（2 到 4 個字），馬上看五格逐格判語、81 數理名稱、三才配置和姓名五行。四個字會當複姓（例如歐陽小明）來算。打字有空格沒關係，師傅會自己拿掉；打簡體字也沒關係，會自動換成繁體再算；英文名字沒辦法用筆畫算，請打中文姓名。遇到字庫還沒有的罕字也不會卡住——填它的筆畫就能馬上算，也可以先手動填筆畫馬上算。</p>
     <label class=&quot;f&quot; for=&quot;name-check-input&quot;>完整姓名</label>
     <input type=&quot;text&quot; id=&quot;name-check-input&quot; placeholder=&quot;例如：陳小明（簡體、空格也可以）&quot; maxlength=&quot;12&quot; autocomplete=&quot;off&quot;>
+    <label class=&quot;f&quot; for=&quot;name-check-birth&quot;>出生日期（國曆，可以不填）</label>
+    <input type=&quot;date&quot; id=&quot;name-check-birth&quot; min=&quot;1900-01-01&quot; max=&quot;2100-12-31&quot;>
+    <p class=&quot;sub&quot; style=&quot;margin:4px 0 0&quot;>填了出生日期，會再看姓名五行配不配你的八字喜用神、名字字根合不合你的生肖（民俗參考）。不填一樣算五格三才。生日只在這支手機上算，不上傳。</p>
     <button class=&quot;big-btn&quot; id=&quot;name-check-go&quot; type=&quot;button&quot;>查五格三才</button>
     <div class=&quot;err&quot; id=&quot;name-check-err&quot; role=&quot;alert&quot;></div>
     <div id=&quot;name-manual&quot; aria-live=&quot;polite&quot;>
@@ -2855,7 +2872,7 @@
       </details>
       <details>
         <summary>名字裡的字查不到筆畫，怎麼辦？</summary>
-        <p>到「取名」的「已有名字？查姓名學」打完整姓名，畫面會跳出填筆畫的格子，填好馬上算，不會卡住。</p>
+        <p>到首頁「姓名學」打完整姓名，畫面會跳出填筆畫的格子，填好馬上算，不會卡住。</p>
       </details>
       <details>
         <summary>沒有聲音，或用講的沒反應？</summary>
@@ -3204,6 +3221,7 @@
       <button type=&quot;button&quot; class=&quot;home-tile&quot; data-page=&quot;lot&quot;><span class=&quot;ic&quot;>🎋</span>求籤</button>
       <button type=&quot;button&quot; class=&quot;home-tile&quot; data-page=&quot;fengshui&quot;><span class=&quot;ic&quot;>🏠</span>格局自評</button>
       <button type=&quot;button&quot; class=&quot;home-tile&quot; data-page=&quot;fun&quot;><span class=&quot;ic&quot;>🎈</span>好玩專區</button>
+      <button type=&quot;button&quot; class=&quot;home-tile&quot; data-page=&quot;nameology&quot;><span class=&quot;ic&quot;>✍️</span>姓名學</button>
       <button type=&quot;button&quot; class=&quot;home-tile&quot; data-page=&quot;talisman&quot;><span class=&quot;ic&quot;>🪷</span>符文桌布</button>
       <button type=&quot;button&quot; class=&quot;home-tile&quot; data-page=&quot;support&quot;><span class=&quot;ic&quot;>❓</span>說明支援</button>
     </div>
@@ -3555,16 +3573,16 @@ function baziProPanel(P,ts,y,m,d,hour,gender,age,unknownHour){
     var sanqiSets=[[&quot;天上三奇&quot;,[0,4,6]],[&quot;地下三奇&quot;,[1,2,3]],[&quot;人中三奇&quot;,[8,9,7]]];
     var sanqiHit=[];
     sanqiSets.forEach(function(s){
-      for(var k=0;k&lt;2;k++)
+      for(var k=0;k<2;k++)
         if(stemsSeq[k]===s[1][0]&amp;&amp;stemsSeq[k+1]===s[1][1]&amp;&amp;stemsSeq[k+2]===s[1][2])
           sanqiHit.push(s[0]+&quot;（&quot;+s[1].map(function(x){return STEMS[x]}).join(&quot;&quot;)+&quot;順排連續）&quot;);
     });
-    var seasonIdx=[2,3,4].indexOf(P.month.branch)&gt;-1?0:[5,6,7].indexOf(P.month.branch)&gt;-1?1:
-      [8,9,10].indexOf(P.month.branch)&gt;-1?2:3;
+    var seasonIdx=[2,3,4].indexOf(P.month.branch)>-1?0:[5,6,7].indexOf(P.month.branch)>-1?1:
+      [8,9,10].indexOf(P.month.branch)>-1?2:3;
     var siFei=[[&quot;庚申&quot;,&quot;辛酉&quot;],[&quot;壬子&quot;,&quot;癸亥&quot;],[&quot;甲寅&quot;,&quot;乙卯&quot;],[&quot;丙午&quot;,&quot;丁巳&quot;]][seasonIdx];
     var dayGz=STEMS[P.day.stem]+BRANCHES[P.day.branch];
-    var siFeiHit=siFei.indexOf(dayGz)&gt;-1;
-    var siJue=[2,5,8,11].indexOf(nextBranch)&gt;-1&amp;&amp;(nextMs-birthMs)&gt;=0&amp;&amp;(nextMs-birthMs)&lt;=1.5*86400000;
+    var siFeiHit=siFei.indexOf(dayGz)>-1;
+    var siJue=[2,5,8,11].indexOf(nextBranch)>-1&amp;&amp;(nextMs-birthMs)>=0&amp;&amp;(nextMs-birthMs)<=1.5*86400000;
     var tpNow=todayPillars(),lyStem=tpNow.p.year.stem,lyBranch=tpNow.p.year.branch;
     var lmStem=tpNow.p.month.stem,lmBranch=tpNow.p.month.branch;
     var guiRen=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[6,2],[3,5],[3,5]][dayStem];
@@ -3575,7 +3593,7 @@ function baziProPanel(P,ts,y,m,d,hour,gender,age,unknownHour){
     var maOf=function(br){return [2,11,8,5,2,11,8,5,2,11,8,5][br]};
     function shaHits(branch,label){
       var hits=[];
-      if(guiRen.indexOf(branch)&gt;-1)hits.push(&quot;天乙貴人&quot;);
+      if(guiRen.indexOf(branch)>-1)hits.push(&quot;天乙貴人&quot;);
       if(branch===wenChang)hits.push(&quot;文昌&quot;);
       if(branch===luShen)hits.push(&quot;祿神&quot;);
       if(branch===yangRen)hits.push(&quot;羊刃&quot;);
@@ -3588,24 +3606,24 @@ function baziProPanel(P,ts,y,m,d,hour,gender,age,unknownHour){
       (lyBranch+P.year.branch)%12===1?&quot;今年生肖&quot;+ZODIAC[lyBranch]+&quot;與你的屬&quot;+ZODIAC[P.year.branch]+&quot;六合，人際助力較明顯&quot;:
       &quot;今年生肖&quot;+ZODIAC[lyBranch]+&quot;與你的屬&quot;+ZODIAC[P.year.branch]+&quot;沒有沖合，平穩經營&quot;;
     var dyIdx=null,dyText=&quot;起運前&quot;;
-    for(var k2=0;startAge+k2*10&lt;=90;k2++){
-      if(age&gt;=startAge+k2*10&amp;&amp;age&lt;=startAge+k2*10+9){
+    for(var k2=0;startAge+k2*10<=90;k2++){
+      if(age>=startAge+k2*10&amp;&amp;age<=startAge+k2*10+9){
         dyIdx=((P.month.idx+(forward?1:-1)*(k2+1))%60+60)%60;
         dyText=gzName(dyIdx)+&quot;大運（&quot;+(startAge+k2*10)+&quot;–&quot;+(startAge+k2*10+9)+&quot;歲，年干十神&quot;+tenGod(dayStem,dyIdx%10)+&quot;）&quot;;
         break;
       }
     }
-    return &#x27;&lt;br&gt;&lt;b&gt;三奇貴人：&lt;/b&gt;&#x27;+(sanqiHit.length?sanqiHit.join(&quot;、&quot;)+&quot;成立，傳統主聰明才氣與貴人助力，仍看格局喜忌。&quot;:&quot;四柱天干沒有順排連續的三奇（天上甲戊庚、地下乙丙丁、人中壬癸辛），散見不算入格。&quot;)+
-      &#x27;&lt;br&gt;&lt;b&gt;四廢日：&lt;/b&gt;&#x27;+(siFeiHit?&quot;日柱&quot;+dayGz+&quot;生於&quot;+[&quot;春&quot;,&quot;夏&quot;,&quot;秋&quot;,&quot;冬&quot;][seasonIdx]+&quot;季，屬四廢日（八日版），傳統認為日主當季不得氣、做事較費力；原局有生扶或行旺運時減輕，不單斷凶。&quot;:&quot;日柱&quot;+dayGz+&quot;不是當季四廢日。&quot;)+
-      (siJue?&#x27;&lt;br&gt;&lt;b&gt;四絕日：&lt;/b&gt;出生約在&#x27;+JIE_BY_BRANCH[nextBranch]+&#x27;前一天，屬四絕日（擇日標籤，傳統大事勿用；只作曆法參考，不作八字吉凶斷語）。&#x27;:&#x27;&#x27;)+
-      &#x27;&lt;br&gt;&lt;b&gt;流年流月神煞（個人引動）：&lt;/b&gt;今年&#x27;+shaHits(lyBranch,&quot;流年支&quot;)+&#x27;；本月&#x27;+shaHits(lmBranch,&quot;流月支&quot;)+
-      &#x27;。起點照本命日干與年月日支查，落點看流年流月支；貴人文昌看助力、桃花看人緣、驛馬看走動、羊刃說話放軟。&#x27;+
-      &#x27;&lt;br&gt;&lt;b&gt;生肖提示：&lt;/b&gt;&#x27;+sxText+&#x27;。生肖只看年支，完整仍看四柱與大運。&#x27;+
-      &#x27;&lt;br&gt;&lt;b&gt;六柱對照：&lt;/b&gt;年&#x27;+STEMS[P.year.stem]+BRANCHES[P.year.branch]+&#x27;、月&#x27;+STEMS[P.month.stem]+BRANCHES[P.month.branch]+
-      &#x27;、日&#x27;+dayGz+&#x27;、時&#x27;+STEMS[P.hour.stem]+BRANCHES[P.hour.branch]+&#x27;，加目前&#x27;+dyText+&#x27;、今年流年&#x27;+STEMS[lyStem]+BRANCHES[lyBranch]+
-      &#x27;年（年干&#x27;+tenGod(dayStem,lyStem)+&#x27;）、本月流月&#x27;+STEMS[lmStem]+BRANCHES[lmBranch]+&#x27;月（月干&#x27;+tenGod(dayStem,lmStem)+&#x27;），六柱一起看合沖與神煞引動。&#x27;+
-      &#x27;&lt;br&gt;&lt;b&gt;稱骨男女：&lt;/b&gt;骨重男女同算、沒有性別係數；本站判語用通行本男女同文白話版，不抄歌訣。&#x27;+
-      (ts.hour&gt;=23?&#x27;&lt;br&gt;&lt;b&gt;夜子時：&lt;/b&gt;你出生在23時後晚子時，日柱已照上面選的子時換日流派排，換流派日柱會不同，對照別的軟體先看它用哪一派。&#x27;:&#x27;&#x27;);
+    return '<br><b>三奇貴人：</b>'+(sanqiHit.length?sanqiHit.join(&quot;、&quot;)+&quot;成立，傳統主聰明才氣與貴人助力，仍看格局喜忌。&quot;:&quot;四柱天干沒有順排連續的三奇（天上甲戊庚、地下乙丙丁、人中壬癸辛），散見不算入格。&quot;)+
+      '<br><b>四廢日：</b>'+(siFeiHit?&quot;日柱&quot;+dayGz+&quot;生於&quot;+[&quot;春&quot;,&quot;夏&quot;,&quot;秋&quot;,&quot;冬&quot;][seasonIdx]+&quot;季，屬四廢日（八日版），傳統認為日主當季不得氣、做事較費力；原局有生扶或行旺運時減輕，不單斷凶。&quot;:&quot;日柱&quot;+dayGz+&quot;不是當季四廢日。&quot;)+
+      (siJue?'<br><b>四絕日：</b>出生約在'+JIE_BY_BRANCH[nextBranch]+'前一天，屬四絕日（擇日標籤，傳統大事勿用；只作曆法參考，不作八字吉凶斷語）。':'')+
+      '<br><b>流年流月神煞（個人引動）：</b>今年'+shaHits(lyBranch,&quot;流年支&quot;)+'；本月'+shaHits(lmBranch,&quot;流月支&quot;)+
+      '。起點照本命日干與年月日支查，落點看流年流月支；貴人文昌看助力、桃花看人緣、驛馬看走動、羊刃說話放軟。'+
+      '<br><b>生肖提示：</b>'+sxText+'。生肖只看年支，完整仍看四柱與大運。'+
+      '<br><b>六柱對照：</b>年'+STEMS[P.year.stem]+BRANCHES[P.year.branch]+'、月'+STEMS[P.month.stem]+BRANCHES[P.month.branch]+
+      '、日'+dayGz+'、時'+STEMS[P.hour.stem]+BRANCHES[P.hour.branch]+'，加目前'+dyText+'、今年流年'+STEMS[lyStem]+BRANCHES[lyBranch]+
+      '年（年干'+tenGod(dayStem,lyStem)+'）、本月流月'+STEMS[lmStem]+BRANCHES[lmBranch]+'月（月干'+tenGod(dayStem,lmStem)+'），六柱一起看合沖與神煞引動。'+
+      '<br><b>稱骨男女：</b>骨重男女同算、沒有性別係數；本站判語用通行本男女同文白話版，不抄歌訣。'+
+      (ts.hour>=23?'<br><b>夜子時：</b>你出生在23時後晚子時，日柱已照上面選的子時換日流派排，換流派日柱會不同，對照別的軟體先看它用哪一派。':'');
   })();
   return '<h3>專業細盤資料（免費）</h3>'+
    '<div class=&quot;verdict&quot; style=&quot;margin-top:0&quot;>'+
@@ -4206,10 +4224,10 @@ function matchProData(A,B){
   var matchProExtra=(function(){
     var stemHe=(A.P.day.stem+5)%10===B.P.day.stem;
     var branchHe=(A.P.day.branch+B.P.day.branch)%12===1;
-    var stemChong=[0,1,2,3].indexOf(A.P.day.stem)&gt;-1&amp;&amp;Math.abs(A.P.day.stem-B.P.day.stem)===6;
+    var stemChong=[0,1,2,3].indexOf(A.P.day.stem)>-1&amp;&amp;Math.abs(A.P.day.stem-B.P.day.stem)===6;
     var branchChong=Math.abs(A.P.day.branch-B.P.day.branch)===6;
-    var heText=stemHe&amp;&amp;branchHe?&quot;&lt;b&gt;天合地合&lt;/b&gt;：日干&quot;+STEMS[A.P.day.stem]+STEMS[B.P.day.stem]+&quot;五合、日支&quot;+BRANCHES[A.P.day.branch]+BRANCHES[B.P.day.branch]+&quot;六合，傳統特別重視的夫妻緣訊號，彼此互為正財正官；仍要看喜忌，合得黏也要留空間。&quot;:
-      stemChong&amp;&amp;branchChong?&quot;&lt;b&gt;天剋地沖&lt;/b&gt;：日干相沖、日支相沖，相處拉扯較明顯，不代表不能在一起，重點在說話方式與誰做決定先講好。&quot;:
+    var heText=stemHe&amp;&amp;branchHe?&quot;<b>天合地合</b>：日干&quot;+STEMS[A.P.day.stem]+STEMS[B.P.day.stem]+&quot;五合、日支&quot;+BRANCHES[A.P.day.branch]+BRANCHES[B.P.day.branch]+&quot;六合，傳統特別重視的夫妻緣訊號，彼此互為正財正官；仍要看喜忌，合得黏也要留空間。&quot;:
+      stemChong&amp;&amp;branchChong?&quot;<b>天剋地沖</b>：日干相沖、日支相沖，相處拉扯較明顯，不代表不能在一起，重點在說話方式與誰做決定先講好。&quot;:
       stemHe?&quot;日干&quot;+STEMS[A.P.day.stem]+STEMS[B.P.day.stem]+&quot;五合，互相吸引；日支沒有六合，日常節奏靠磨合。&quot;:
       branchHe?&quot;日支&quot;+BRANCHES[A.P.day.branch]+BRANCHES[B.P.day.branch]+&quot;六合，夫妻宮相合，日常相處較順；日干沒有五合，吸引力靠相處培養。&quot;:
       &quot;日柱沒有天合地合，也沒有天剋地沖，緣分看夫妻宮互看與大運同步，不用被一句話定生死。&quot;;
@@ -4234,7 +4252,7 @@ function matchProData(A,B){
         &quot;正印&quot;:&quot;容易得到照顧與理解&quot;,&quot;偏印&quot;:&quot;容易得到理解，也要留獨處空間&quot;,
         &quot;比肩&quot;:&quot;像夥伴也像競爭者，錢與主導權先講清&quot;,&quot;劫財&quot;:&quot;像夥伴也像競爭者，錢與主導權先講清&quot;}[god];
       return escapeHtml(p.name)+&quot;看&quot;+escapeHtml(other.name)+&quot;：&quot;+escapeHtml(other.name)+&quot;夫妻宮日支&quot;+BRANCHES[other.P.day.branch]+
-        &quot;藏&quot;+STEMS[hidden]+&quot;，對&quot;+escapeHtml(p.name)+&quot;是&lt;b&gt;&quot;+god+&quot;&lt;/b&gt;（&quot;+godMean+&quot;），&quot;+favorText+&quot;。&quot;;
+        &quot;藏&quot;+STEMS[hidden]+&quot;，對&quot;+escapeHtml(p.name)+&quot;是<b>&quot;+god+&quot;</b>（&quot;+godMean+&quot;），&quot;+favorText+&quot;。&quot;;
     }
     var guMap={11:[2,10],0:[2,10],1:[2,10],2:[5,1],3:[5,1],4:[5,1],5:[8,4],6:[8,4],7:[8,4],8:[11,7],9:[11,7],10:[11,7]};
     function guText(p,other){
@@ -4259,14 +4277,14 @@ function matchProData(A,B){
       });
       return hits.length?hits.join(&quot;；&quot;):escapeHtml(other.name)+&quot;四柱沒有直接命中&quot;+escapeHtml(p.name)+&quot;的桃花紅鸞天喜&quot;;
     }
-    return &#x27;&lt;div class=&quot;verdict&quot;&gt;&lt;b&gt;專業細盤資料（免費）&lt;/b&gt;&#x27;+
-      &quot;&lt;br&gt;&lt;b&gt;日柱合沖：&lt;/b&gt;&quot;+heText+
-      &quot;&lt;br&gt;&lt;b&gt;年柱納音：&lt;/b&gt;&quot;+naText+
-      &quot;&lt;br&gt;&lt;b&gt;夫妻宮互看：&lt;/b&gt;&quot;+spouseView(A,B,ca)+spouseView(B,A,cb)+&quot;兩邊感受可以不一樣，分開看才準。&quot;+
-      &quot;&lt;br&gt;&lt;b&gt;孤辰寡宿：&lt;/b&gt;&quot;+guText(A,B)+&quot;；&quot;+guText(B,A)+&quot;。不寫喪偶離婚，只看獨處空間需求。&quot;+
-      &quot;&lt;br&gt;&lt;b&gt;桃花紅鸞天喜跨盤：&lt;/b&gt;&quot;+crossSha(A,B)+&quot;；&quot;+crossSha(B,A)+
+    return '<div class=&quot;verdict&quot;><b>專業細盤資料（免費）</b>'+
+      &quot;<br><b>日柱合沖：</b>&quot;+heText+
+      &quot;<br><b>年柱納音：</b>&quot;+naText+
+      &quot;<br><b>夫妻宮互看：</b>&quot;+spouseView(A,B,ca)+spouseView(B,A,cb)+&quot;兩邊感受可以不一樣，分開看才準。&quot;+
+      &quot;<br><b>孤辰寡宿：</b>&quot;+guText(A,B)+&quot;；&quot;+guText(B,A)+&quot;。不寫喪偶離婚，只看獨處空間需求。&quot;+
+      &quot;<br><b>桃花紅鸞天喜跨盤：</b>&quot;+crossSha(A,B)+&quot;；&quot;+crossSha(B,A)+
       &quot;。桃花主容易被看見吸引、紅鸞偏婚嫁喜慶、天喜偏喜事，吸引力強但相處仍看夫妻宮與喜忌，不保證結婚。&quot;+
-      &quot;&lt;br&gt;屬相歌訣只看出生年份，本站已算生肖合沖刑害，不重複加分；完整合婚看日柱、喜忌與大運節奏，不能單憑一句歌決定結不結婚。&lt;/div&gt;&quot;;
+      &quot;<br>屬相歌訣只看出生年份，本站已算生肖合沖刑害，不重複加分；完整合婚看日柱、喜忌與大運節奏，不能單憑一句歌決定結不結婚。</div>&quot;;
   })();
   var html='<div class=&quot;pro-grid&quot;>'+ca.html+cb.html+'</div>'+zwHtml+v11Extra+matchProExtra+
     '<div class=&quot;verdict&quot;><b>十神互看：</b>'+escapeHtml(A.name)+&quot;看&quot;+escapeHtml(B.name)+&quot;是<b>&quot;+crossA+&quot;</b>，&quot;+escapeHtml(B.name)+&quot;看&quot;+escapeHtml(A.name)+&quot;是<b>&quot;+crossB+&quot;</b>。&quot;+
@@ -6269,6 +6287,123 @@ function sancaiRel(a,b){
   if(b===(a+2)%5)return {pts:35,text:ELS[a]+&quot;剋&quot;+ELS[b]};
   return {pts:45,text:ELS[b]+&quot;剋&quot;+ELS[a]};
 }
+/* 81數理：名稱依熊崎式五格派通行稱呼，判語本站原創白話；吉凶採寬鬆派（與上方 LUCK 表一致），各派略有出入 */
+var NUM81=[null,
+&quot;太極之數|開創力強、貴人緣好，做事有主見，適合自己闖出一片天。&quot;,
+&quot;兩儀之數|根基未穩、容易動搖，凡事宜穩紮穩打，不宜衝太快。&quot;,
+&quot;三才之數|天地人和、進取順利，名利雙收的進展之數。&quot;,
+&quot;四象之數|阻礙較多、勞心勞力，守成比冒進更適合。&quot;,
+&quot;五行俱全|福祿俱全、身心安穩，是圓滿吉祥的數。&quot;,
+&quot;六爻之數|安穩有餘慶、家運平順，貴人暗中相助。&quot;,
+&quot;七政之數|剛毅果斷、獨立自主，靠自己的實力往上爬。&quot;,
+&quot;八卦之數|勤勉踏實、意志堅定，努力會有回報。&quot;,
+&quot;大成之數|表面風光、內裡辛苦，健康與錢財要多留意。&quot;,
+&quot;萬事終局|容易半途而廢，凡事要有始有終才守得住成果。&quot;,
+&quot;旱苗逢雨|逢凶化吉、挽回局面，越努力越有轉機。&quot;,
+&quot;薄弱之數|意志較弱、容易受人影響，要學會自己做主。&quot;,
+&quot;春日牡丹|才藝出眾、人緣好，適合靠專長與表現吃飯。&quot;,
+&quot;破兆之數|波折較多、離鄉發展，錢財宜守不宜投機。&quot;,
+&quot;福壽之數|福氣與壽元兼備，家運興旺、晚年安穩。&quot;,
+&quot;厚重之數|貴人相助、根基厚實，是能成大事的數。&quot;,
+&quot;剛強之數|突破萬難、名利可得，但脾氣要收斂一點。&quot;,
+&quot;有志竟成|有志氣、內外運皆佳，努力終有成就。&quot;,
+&quot;多難之數|風波較多、健康留意，宜低調穩健過日子。&quot;,
+&quot;屋下藏金|有才難伸、容易受壓，換個環境反而能出頭。&quot;,
+&quot;明月光照|獨立權威、受人敬重，適合領導與專業路線。&quot;,
+&quot;秋草逢霜|中途容易挫折，感情與合作要多留心眼。&quot;,
+&quot;旭日東昇|氣勢旺盛、發展壯大，是強而有力的吉數。&quot;,
+&quot;家門餘慶|財源廣進、家運興隆，適合經營與累積。&quot;,
+&quot;英俊之數|聰明敏捷、才華出眾，但個性稍固執。&quot;,
+&quot;變怪之數|波瀾起伏、變化多，適合應變強的工作，守財要謹慎。&quot;,
+&quot;自我之數|主見強、欲望高，學會合作運勢更順。&quot;,
+&quot;闊水浮萍|漂泊不定、根基較弱，宜先求安定再求發展。&quot;,
+&quot;智謀之數|頭腦靈活、謀略過人，名利可得但勿貪多。&quot;,
+&quot;非運之數|浮沉不定、吉凶參半，穩健理財最重要。&quot;,
+&quot;春日花開|智勇雙全、貴人提攜，是大展鴻圖的數。&quot;,
+&quot;寶馬金鞍|僥倖多望、貴人運強，機會來了要把握。&quot;,
+&quot;家門隆昌|才德兼備、家運昌隆，適合傳承與經營。&quot;,
+&quot;破家之數|災難波折較多，家庭與錢財要特別用心經營。&quot;,
+&quot;溫和平靜|性情溫和、優雅發展，人緣與福氣都不錯。&quot;,
+&quot;波瀾重疊|俠義心腸但運勢起伏，幫人也要量力而為。&quot;,
+&quot;權威顯達|吉人天相、受人信賴，適合擔任要職。&quot;,
+&quot;磨鐵成針|意志需磨練，堅持到底才有成果，忌半途而廢。&quot;,
+&quot;富貴榮華|財帛豐盈、名聲響亮，是富貴之數。&quot;,
+&quot;退安之數|謹慎保安、退一步海闊天空，守成有福。&quot;,
+&quot;有德之數|品德端正、受人敬重，名利雙收的吉數。&quot;,
+&quot;十藝不成|多才多藝但容易分心，專精一門成就更大。&quot;,
+&quot;散財之數|錢財容易散失，理財與交友都要謹慎。&quot;,
+&quot;愁眉難展|煩悶較多、運勢受阻，宜培養專長等待時機。&quot;,
+&quot;順風之數|新生泰和、順風順水，發展順利的吉數。&quot;,
+&quot;載寶沉舟|浪裡淘金、風險較高，投資務必保守。&quot;,
+&quot;點石成金|開花結果、貴人相助，努力終有收穫。&quot;,
+&quot;古松立鶴|德智兼備、晚年安穩，是長壽有福的數。&quot;,
+&quot;吉凶難分|轉變之數、吉凶參半，關鍵在自己的選擇。&quot;,
+&quot;小舟入海|吉凶參半、起伏較大，宜穩中求進。&quot;,
+&quot;盛衰交加|一盛一衰、起伏明顯，好時要存錢防壞時。&quot;,
+&quot;先見之明|眼光獨到、理想可實現，適合規劃與投資自己。&quot;,
+&quot;內憂外患|先吉後凶的傾向，順境時更要謹慎守成。&quot;,
+&quot;石上栽花|憂愁較多、成果不易，健康與情緒要照顧好。&quot;,
+&quot;善惡之數|外表風光、內裡辛苦，誠實踏實最能化解。&quot;,
+&quot;浪裡行舟|歷盡艱辛、漂泊較多，安定下來運勢才穩。&quot;,
+&quot;日照春松|寒雪青松、越老越旺，是後福綿長的吉數。&quot;,
+&quot;晚行遇月|先苦後甘、晚年有福，年輕時多累積實力。&quot;,
+&quot;寒蟬悲風|時運不濟、阻礙較多，宜守不宜攻。&quot;,
+&quot;無謀之數|黑暗無光的傾向，凡事三思、找貴人商量。&quot;,
+&quot;名利雙收|富貴榮華、名聲與財富兼得的吉數。&quot;,
+&quot;衰敗之數|信用與根基要顧好，誠信經營才能扭轉。&quot;,
+&quot;富貴之數|身心安泰、家運興旺，是圓滿的吉數。&quot;,
+&quot;骨肉分離|家庭緣分要多經營，聚少離多時更要聯繫。&quot;,
+&quot;富貴長壽|家運隆昌、福壽雙全，晚年享福的數。&quot;,
+&quot;內外不和|進退兩難的傾向，溝通與忍讓是化解關鍵。&quot;,
+&quot;天賜幸運|通達順利、貴人運強，是幸運的吉數。&quot;,
+&quot;興家立業|順風吹帆、創業有成，適合自己做主。&quot;,
+&quot;坐立不安|心神較不定，培養一技之長、安定心性最重要。&quot;,
+&quot;殘菊逢霜|寂寞清冷的傾向，多與家人朋友往來添暖。&quot;,
+&quot;石上金花|進退保守、吉凶參半，守成比冒進好。&quot;,
+&quot;先甘後苦|陰晴無常，順境存糧、逆境不慌。&quot;,
+&quot;志高力微|志向高遠但力有未逮，腳踏實地逐步實現。&quot;,
+&quot;殘花經霜|秋葉落寞的傾向，健康與錢財宜提早規劃。&quot;,
+&quot;退守之數|退守則安、知足常樂，平穩就是福。&quot;,
+&quot;傾覆離散|波折較大、家庭要顧，凡事留退路。&quot;,
+&quot;半吉半凶|前半吉、後半要謹慎，晚年守成最重要。&quot;,
+&quot;晚景留意|先吉後凶的傾向，年輕時存錢養身防晚年。&quot;,
+&quot;雲頭望月|精神較不安、理想難達，目標訂實際一點。&quot;,
+&quot;遁世之數|辛苦較多、宜修身養性，平淡中有平安。&quot;,
+&quot;萬物回春|還元之數、否極泰來，是最圓滿的吉數。&quot;];
+function num81Info(n){var m=n;while(m>81)m-=80;var p=NUM81[m].split(&quot;|&quot;);return {m:m,name:p[0],text:p[1]}}
+var GRID_ROLE=[
+ &quot;天格是姓氏決定的先天之數，看祖先長輩與出身背景，改不了，所以本站不判吉凶、不計分。&quot;,
+ &quot;人格是姓名的主運，看個性、才能與中年事業，是五格裡最重要的一格。&quot;,
+ &quot;地格是前運，看青少年時期、家庭基礎與感情根基。&quot;,
+ &quot;外格是副運，看人際關係、外緣與貴人助力。&quot;,
+ &quot;總格是後運，看一生總成與晚年運勢。&quot;];
+function sancaiPattern(els){
+  var a=els[0],b=els[1],c=els[2];
+  if(a===b&amp;&amp;b===c)return &quot;三才同氣（&quot;+ELS[a]+ELS[b]+ELS[c]+&quot;），力量集中、根基穩，但個性容易偏執，宜多聽別人意見。&quot;;
+  if(b===(a+1)%5&amp;&amp;c===(b+1)%5)return &quot;三才連續相生（&quot;+ELS[a]+&quot;生&quot;+ELS[b]+&quot;、&quot;+ELS[b]+&quot;生&quot;+ELS[c]+&quot;），一路生扶，是很好的配置，成功運與基礎運都順。&quot;;
+  if(a===(b+1)%5&amp;&amp;b===(c+1)%5)return &quot;三才逆生（&quot;+ELS[c]+&quot;生&quot;+ELS[b]+&quot;、&quot;+ELS[b]+&quot;生&quot;+ELS[a]+&quot;），長輩與根基反過來生扶自己，貴人緣不錯。&quot;;
+  var bad=0;
+  if(b===(a+2)%5||a===(b+2)%5)bad++;
+  if(c===(b+2)%5||b===(c+2)%5)bad++;
+  if(bad===2)return &quot;三才兩處相剋，成功運與基礎運都要多花力氣經營，凡事穩紮穩打、少與人硬碰硬。&quot;;
+  if(bad===1)return &quot;三才一處相生、一處相剋，整體有順有阻，關鍵在自己怎麼經營，吉凶參半不用太擔心。&quot;;
+  return &quot;三才配置平穩，沒有明顯相剋，運勢靠自己努力累積。&quot;;
+}
+function sancaiRelText(a,b,what){
+  if(a===b)return what+&quot;：&quot;+ELS[a]+&quot;與&quot;+ELS[b]+&quot;比和，同氣相助，根基穩、助力實在。&quot;;
+  if(b===(a+1)%5)return what+&quot;：&quot;+ELS[a]+&quot;生&quot;+ELS[b]+&quot;，順生有扶，運勢往上走。&quot;;
+  if(a===(b+1)%5)return what+&quot;：&quot;+ELS[b]+&quot;生&quot;+ELS[a]+&quot;，逆生回扶，有貴人或長輩相助。&quot;;
+  if(b===(a+2)%5)return what+&quot;：&quot;+ELS[a]+&quot;剋&quot;+ELS[b]+&quot;，阻力較明顯，做事宜穩、忌衝動。&quot;;
+  return what+&quot;：&quot;+ELS[b]+&quot;剋&quot;+ELS[a]+&quot;，容易受環境牽制，宜先求安定。&quot;;
+}
+/* 字五行：先查取名子庫分類，再依部首字根推（流派不一，本站口徑；查不到誠實標未分類） */
+function charElement(ch){
+  for(var i=0;i<BABY_POOL.length;i++)if(BABY_POOL[i].ch===ch)return {el:BABY_POOL[i].el,src:&quot;字庫分類&quot;};
+  var feats=(typeof CHAR_FEATURES!==&quot;undefined&quot;&amp;&amp;CHAR_FEATURES[ch])||[];
+  var map={&quot;木&quot;:0,&quot;艸&quot;:0,&quot;日&quot;:1,&quot;火&quot;:1,&quot;山&quot;:2,&quot;田&quot;:2,&quot;金&quot;:3,&quot;玉&quot;:3,&quot;王&quot;:3,&quot;水&quot;:4,&quot;雨&quot;:4};
+  for(var k=0;k<feats.length;k++)if(map[feats[k]]!==undefined)return {el:map[feats[k]],src:&quot;部首「&quot;+feats[k]+&quot;」推定&quot;};
+  return {el:-1,src:&quot;未分類&quot;};
+}
 
 /* 姓名輸入整理：拿掉空格、簡體自動換繁體；英文/數字/符號給白話提示，不卡住 */
 var SIMP_TO_TRAD={};
@@ -6320,21 +6455,61 @@ function calcNameology(surname,given){
   var sancaiLabel=sancaiPts>=92?&quot;大吉&quot;:sancaiPts>=78?&quot;吉&quot;:sancaiPts>=60?&quot;平&quot;:&quot;凶&quot;;
   var gridPts=lucks[1].pts*0.35+lucks[2].pts*0.25+lucks[3].pts*0.15+lucks[4].pts*0.25; /* 天格先天不判吉凶，不計分 */
   return {
+    surname:surname,given:given,chars:all,strokes:ss.concat(gs),
     grids:grids,lucks:lucks,score:Math.round(gridPts*0.85+sancaiPts*0.15),
     sancai:{els:els,pts:sancaiPts,label:sancaiLabel,
       desc:els.map(function(e){return ELS[e]}).join(&quot;&quot;)+&quot; · &quot;+r1.text+&quot;、&quot;+r2.text+&quot;；成功運（天人）&quot;+sancaiRel(els[0],els[1]).text+&quot;、基礎運（人地）&quot;+sancaiRel(els[1],els[2]).text},
     strokeLine:all.map(function(ch){return escapeHtml(ch)+STROKES[ch]+&quot;畫（&quot;+(STROKES_MANUAL[ch]?&quot;手動&quot;:&quot;字庫&quot;)+&quot;）&quot;}).join(&quot; ＋ &quot;)
   };
 }
-function wugeHtml(nm){
+function wugeHtml(nm,opts){
   if(!nm||nm.unknown)return '<div class=&quot;wuge&quot;><span class=&quot;wuge-cap&quot;>姓名學五格</span><p class=&quot;strokes-line&quot;>這個姓名有字的康熙筆畫字庫未收錄，五格先不算；請在上方手動填入該字筆畫（來源會標示「手動」）再算，或到「說明與支援」回報這個字。</p></div>';
+  opts=opts||{};
   var names=[&quot;天格&quot;,&quot;人格&quot;,&quot;地格&quot;,&quot;外格&quot;,&quot;總格&quot;];
-  return '<div class=&quot;wuge&quot;><span class=&quot;wuge-cap&quot;>姓名學 · 五格三才（'+nm.score+' 分）</span>'+
+  var html='<div class=&quot;wuge&quot;><span class=&quot;wuge-cap&quot;>姓名學 · 五格三才（'+nm.score+' 分）</span>'+
     '<div class=&quot;wuge-grid&quot;>'+nm.grids.map(function(g,i){
-      return &quot;<div><div class=\&quot;gk\&quot;>&quot;+names[i]+'</div><div class=&quot;gv&quot;>'+g+'</div><div class=&quot;gl '+(i===0?'mid':nm.lucks[i].cls)+'&quot;>'+(i===0?'先天':nm.lucks[i].label)+&quot;</div></div>&quot;;
+      var ni=num81Info(g);
+      return &quot;<div><div class=\&quot;gk\&quot;>&quot;+names[i]+'</div><div class=&quot;gv&quot;>'+g+'</div><div class=&quot;gl '+(i===0?'mid':nm.lucks[i].cls)+'&quot;>'+(i===0?'先天':nm.lucks[i].label)+' · '+ELS[sancaiEl(g)]+&quot;</div><div class=\&quot;gn\&quot;>&quot;+ni.name+&quot;</div></div>&quot;;
     }).join(&quot;&quot;)+&quot;</div>&quot;+
     '<p class=&quot;sancai&quot;>三才 <b>'+nm.sancai.desc+&quot; · &quot;+nm.sancai.label+&quot;</b>（天、人、地三格五行）</p>&quot;+
-    '<p class=&quot;strokes-line&quot;>康熙筆畫：'+nm.strokeLine+&quot; · 天格先天不判吉凶，人格主運、地格前運、總格後運最重要；超過81畫減80查81數理</p></div>&quot;;
+    '<p class=&quot;strokes-line&quot;>康熙筆畫：'+nm.strokeLine+&quot; · 天格先天不判吉凶，人格主運、地格前運、總格後運最重要；超過81畫減80查81數理</p>&quot;;
+  if(opts.detail){
+    var els=nm.sancai.els;
+    html+='<div class=&quot;name-detail&quot;><h4>五格逐格判語（81 數理）</h4><ul>'+
+      nm.grids.map(function(g,i){
+        var ni=num81Info(g);
+        return &quot;<li><b>&quot;+names[i]+&quot; &quot;+g+&quot; 畫 · &quot;+ELS[sancaiEl(g)]+&quot; · &quot;+(i===0?&quot;先天不判吉凶&quot;:nm.lucks[i].label)+&quot; · &quot;+ni.name+&quot;</b>：&quot;+ni.text+&quot;<br><span class=\&quot;nd-note\&quot;>&quot;+GRID_ROLE[i]+&quot;</span></li>&quot;;
+      }).join(&quot;&quot;)+&quot;</ul>&quot;+
+      &quot;<h4>三才配置（天 &quot;+ELS[els[0]]+&quot; · 人 &quot;+ELS[els[1]]+&quot; · 地 &quot;+ELS[els[2]]+&quot;）</h4>&quot;+
+      &quot;<p>&quot;+sancaiPattern(els)+&quot;</p>&quot;+
+      &quot;<p>&quot;+sancaiRelText(els[0],els[1],&quot;成功運（天格與人格）&quot;)+&quot;<br>&quot;+sancaiRelText(els[1],els[2],&quot;基礎運（人格與地格）&quot;)+&quot;</p>&quot;;
+    /* 姓名五行 + 喜用神配合 + 生肖喜忌 */
+    var givenChars=Array.from(nm.given||&quot;&quot;);
+    var charInfos=givenChars.map(function(ch){var ce=charElement(ch);return {ch:ch,el:ce.el,src:ce.src}});
+    html+=&quot;<h4>姓名五行</h4><p>名字用字：&quot;+charInfos.map(function(c){
+        return &quot;「&quot;+escapeHtml(c.ch)+&quot;」&quot;+(c.el>=0?&quot;屬&quot;+ELS[c.el]+&quot;（&quot;+c.src+&quot;）&quot;:&quot;五行未分類（字庫與部首表都沒有，不硬猜）&quot;);
+      }).join(&quot;、&quot;)+&quot;。</p>&quot;;
+    if(opts.birth){
+      var b=opts.birth;
+      var favHits=charInfos.filter(function(c){return c.el===b.favor});
+      var fav2Hits=charInfos.filter(function(c){return c.el===b.favor2});
+      html+=&quot;<p>你的八字日主屬&quot;+ELS[b.dayEl]+&quot;，喜用神「&quot;+ELS[b.favor]+&quot;」、第二喜用「&quot;+ELS[b.favor2]+&quot;」：&quot;+
+        (favHits.length?&quot;名字裡有&quot;+favHits.map(function(c){return &quot;「&quot;+escapeHtml(c.ch)+&quot;」&quot;}).join(&quot;&quot;)+&quot;補到喜用神，很合。&quot;:
+         fav2Hits.length?&quot;名字補到第二喜用「&quot;+ELS[b.favor2]+&quot;」，也不錯；若改名可再補「&quot;+ELS[b.favor]+&quot;」的字根。&quot;:
+         &quot;名字目前沒補到喜用神；不用急著改名，日常多接觸「&quot;+ELS[b.favor]+&quot;」的顏色與方位一樣有幫助，改名或幫寶寶取名時再優先補。&quot;)+&quot;</p>&quot;;
+      var zoLines=givenChars.map(function(ch){
+        var t=zodiacNameTag(b.zodiac,ch);
+        var feats=(typeof CHAR_FEATURES!==&quot;undefined&quot;&amp;&amp;CHAR_FEATURES[ch])||[];
+        return &quot;「&quot;+escapeHtml(ch)+&quot;」&quot;+(feats.length?&quot;帶&quot;+feats.join(&quot;、&quot;)+&quot;字根&quot;:&quot;無明顯生肖字根&quot;)+&quot;：&quot;+(t>0?&quot;合屬&quot;+ZODIAC[b.zodiac]+&quot;宜用&quot;:t<0?&quot;犯屬&quot;+ZODIAC[b.zodiac]+&quot;忌用（民俗參考，介意再考慮）&quot;:&quot;中性，無喜忌&quot;);
+      });
+      html+=&quot;<h4>生肖喜忌字根（屬&quot;+ZODIAC[b.zodiac]+&quot;）</h4><p>&quot;+zoLines.join(&quot;<br>&quot;)+&quot;</p>&quot;+
+        '<p class=&quot;nd-note&quot;>生肖字根是民俗參考，各派略有出入；與八字喜用神衝突時，以喜用神為先。</p>';
+    }else{
+      html+='<p class=&quot;nd-note&quot;>填上出生日期，還能看姓名五行配不配你的八字喜用神、字根合不合你的生肖。</p>';
+    }
+    html+='<p class=&quot;nd-note&quot;>本站口徑：熊崎式五格派、康熙筆畫、81 數理採寬鬆派吉凶（半吉數較多），天格先天不判吉凶不計分；筆畫與吉凶各家字庫略有差異，罕用字手動填的筆畫會標示「手動」。姓名學是祝福與參考，不是判決，用了多年的名字不用為分數改名。</p></div>';
+  }
+  return html+&quot;</div>&quot;;
 }
 
 var babyGender=&quot;m&quot;, babyTheme=&quot;h&quot;, babyLen=2, babyBatch=0, babySummary=&quot;&quot;;
@@ -6685,7 +6860,7 @@ function runNameCheck(){
       return '<div class=&quot;manual-row&quot;><span class=&quot;ch&quot;>'+escapeHtml(ch)+'</span>'+
         '<input type=&quot;number&quot; inputmode=&quot;numeric&quot; min=&quot;1&quot; max=&quot;60&quot; placeholder=&quot;「'+escapeHtml(ch)+'」幾畫？例如 16&quot; aria-label=&quot;「'+escapeHtml(ch)+'」的筆畫&quot; data-manual-idx=&quot;'+i+'&quot;></div>';
     }).join(&quot;&quot;);
-    box.classList.remove(&quot;show&quot;);
+    box.classList.remove(&quot;show&quot;);box.innerHTML=&quot;&quot;;
     manual.classList.add(&quot;show&quot;);
     manual.scrollIntoView({behavior:&quot;auto&quot;,block:&quot;center&quot;});
     var first=manual.querySelector(&quot;input[data-manual-idx]&quot;);
@@ -6693,27 +6868,40 @@ function runNameCheck(){
     return;
   }
   manual.classList.remove(&quot;show&quot;);
+  var birthInfo=null,birthNote=&quot;&quot;;
+  var birthV=($(&quot;name-check-birth&quot;)?$(&quot;name-check-birth&quot;).value:&quot;&quot;)||&quot;&quot;;
+  if(birthV){
+    var bp=birthV.split(&quot;-&quot;);
+    if(bp.length===3&amp;&amp;+bp[0]>=1900&amp;&amp;+bp[0]<=2100&amp;&amp;+bp[1]>=1&amp;&amp;+bp[1]<=12&amp;&amp;+bp[2]>=1&amp;&amp;+bp[2]<=31){
+      var P=pillars(+bp[0],+bp[1],+bp[2],12),an=analyzeEl(P);
+      birthInfo={favor:an.favor,favor2:an.favor2,dayEl:an.dayEl,zodiac:P.year.branch};
+    }else birthNote=&quot;出生日期看不懂或超出 1900–2100 年，這次先不看喜用神與生肖，五格三才照常算&quot;;
+  }
   var verdict=nm.score>=88?&quot;五格三才很好，人格、地格、總格多是吉數，這個名字可以放心用。&quot;:
     nm.score>=75?&quot;五格三才不錯，整體順；小地方半吉不用太在意，名字唸得順、自己喜歡更重要。&quot;:
     nm.score>=60?&quot;五格普通，有吉有半吉。名字用了多年就不用為分數改名；如果是幫寶寶挑，可以再換一批挑吉數多一點的。&quot;:
     &quot;五格裡凶數偏多。如果是幫寶寶挑名字，建議換字重挑；大人已用多年的名字不用嚇自己，命運靠自己打拚，名字是祝福不是判決。&quot;;
   nameCheckSummary=&quot;【Musi天命AI · 姓名學】&quot;+full+&quot;，姓名學 &quot;+nm.score+&quot; 分\n&quot;+
     &quot;五格：天格&quot;+nm.grids[0]+&quot;（先天不判吉凶）、人格&quot;+nm.grids[1]+nm.lucks[1].label+&quot;、地格&quot;+nm.grids[2]+nm.lucks[2].label+&quot;、外格&quot;+nm.grids[3]+nm.lucks[3].label+&quot;、總格&quot;+nm.grids[4]+nm.lucks[4].label+&quot;\n&quot;+
-    &quot;三才：&quot;+nm.sancai.desc+&quot; · &quot;+nm.sancai.label+&quot;\n&quot;+verdict;
+    &quot;三才：&quot;+nm.sancai.desc+&quot; · &quot;+nm.sancai.label+&quot;\n&quot;+
+    &quot;81數理：&quot;+nm.grids.map(function(g,i){return [&quot;天格&quot;,&quot;人格&quot;,&quot;地格&quot;,&quot;外格&quot;,&quot;總格&quot;][i]+g+&quot;畫&quot;+num81Info(g).name}).join(&quot;、&quot;)+&quot;\n&quot;+
+    (birthInfo?&quot;喜用神「&quot;+ELS[birthInfo.favor]+&quot;」、生肖屬&quot;+ZODIAC[birthInfo.zodiac]+&quot;（細節看畫面）\n&quot;:&quot;&quot;)+verdict;
   var noteParts=[];
   if(norm.converted.length)noteParts.push(&quot;已把簡體「&quot;+escapeHtml(norm.converted.join(&quot;、&quot;))+&quot;」換成繁體再算&quot;);
   if(fullChars.length===4)noteParts.push(&quot;4 個字先當複姓「&quot;+escapeHtml(surname)+&quot;」＋名字「&quot;+escapeHtml(given)+&quot;」算；如果你的姓只有 1 個字、名字 3 個字，這個結果不適用&quot;);
   if(fullChars.length===2)noteParts.push(&quot;2 個字先當姓「&quot;+escapeHtml(surname)+&quot;」＋單名「&quot;+escapeHtml(given)+&quot;」算&quot;);
+  if(birthNote)noteParts.push(birthNote);
   if(fullChars.length===3&amp;&amp;Array.from(surname).length===2)noteParts.push(&quot;3 個字先當複姓「&quot;+escapeHtml(surname)+&quot;」＋單名「&quot;+escapeHtml(given)+&quot;」算&quot;);
   box.innerHTML='<div class=&quot;check-card&quot;><div class=&quot;name-head&quot;><span class=&quot;name-full&quot;>'+escapeHtml(full)+
     '</span><span class=&quot;name-score&quot;>姓名學 '+nm.score+' 分</span></div>'+
     (noteParts.length?'<p class=&quot;sub&quot; style=&quot;margin:8px 0 0&quot;>'+noteParts.join(&quot;；&quot;)+&quot;。</p>&quot;:&quot;&quot;)+
-    wugeHtml(nm)+'<p style=&quot;margin:12px 0 0&quot;>'+verdict+&quot;</p>&quot;+
+    wugeHtml(nm,{detail:true,birth:birthInfo})+'<p style=&quot;margin:12px 0 0&quot;>'+verdict+&quot;</p>&quot;+
     '<button class=&quot;name-copy&quot; type=&quot;button&quot; id=&quot;name-check-copy&quot;>複製這個名字的結果（傳給家人看）</button></div>';
   box.classList.add(&quot;show&quot;);
   box.scrollIntoView({behavior:&quot;auto&quot;,block:&quot;center&quot;});
 }
 $(&quot;name-check-go&quot;).addEventListener(&quot;click&quot;,runNameCheck);
+if($(&quot;name-check-birth&quot;))$(&quot;name-check-birth&quot;).addEventListener(&quot;change&quot;,function(){if($(&quot;name-check-input&quot;).value.trim())runNameCheck()});
 $(&quot;name-check-input&quot;).addEventListener(&quot;keydown&quot;,function(e){if(e.key===&quot;Enter&quot;){e.preventDefault();runNameCheck()}});
 $(&quot;name-check-result&quot;).addEventListener(&quot;click&quot;,function(e){
   if(e.target&amp;&amp;e.target.id===&quot;name-check-copy&quot;)copyText(nameCheckSummary,e.target,&quot;已複製！傳給家人看吧&quot;);
@@ -7187,15 +7375,15 @@ $(&quot;zw-go&quot;).addEventListener(&quot;click&quot;,function(){
     if(nowDx&amp;&amp;xx.palace===nowDx.palace)stack.push(&quot;小限落在大限命宮，這十年主題今年被點名&quot;);
     var jiPalace=chart.starPalace(lyHua[3]),luPalace=chart.starPalace(lyHua[0]);
     if(jiPalace===luPalace)stack.push(&quot;流年化祿與化忌同在&quot;+ZW_PALACES[jiPalace]+&quot;，機會與牽掛一起來，不是互相抵消，是要邊做邊收尾&quot;);
-    if([0,2,4,8].indexOf(mod12(jiPalace+6))&gt;-1)
+    if([0,2,4,8].indexOf(mod12(jiPalace+6))>-1)
       stack.push(&quot;流年化忌在&quot;+ZW_PALACES[jiPalace]+&quot;，對宮是&quot;+ZW_PALACES[mod12(jiPalace+6)]+&quot;（忌沖），那方面今年多留心契約與界線&quot;);
-    $(&quot;zw-pro&quot;).innerHTML=&quot;&lt;b&gt;專業細盤資料（免費）&lt;/b&gt;&quot;+
-      &quot;&lt;br&gt;&lt;b&gt;來因宮：&lt;/b&gt;在&quot;+BRANCHES[laiYinBranch]+&quot;宮，本命&lt;b&gt;&quot;+ZW_PALACES[laiYinPalace]+&quot;&lt;/b&gt;，坐&quot;+laiInfo.stars.join(&quot;、&quot;)+(laiInfo.borrowed?&quot;（空宮借對宮）&quot;:&quot;&quot;)+
+    $(&quot;zw-pro&quot;).innerHTML=&quot;<b>專業細盤資料（免費）</b>&quot;+
+      &quot;<br><b>來因宮：</b>在&quot;+BRANCHES[laiYinBranch]+&quot;宮，本命<b>&quot;+ZW_PALACES[laiYinPalace]+&quot;</b>，坐&quot;+laiInfo.stars.join(&quot;、&quot;)+(laiInfo.borrowed?&quot;（空宮借對宮）&quot;:&quot;&quot;)+
       &quot;。飛星流派看來因宮是起心動念的源頭：你做很多決定時，心裡先惦記的是這方面的事，再連同生年四化落宮一起看力氣花到哪裡。&quot;+
-      &quot;&lt;br&gt;&lt;b&gt;自化：&lt;/b&gt;&quot;+(ziHua.length?ziHua.join(&quot;；&quot;)+&quot;。自化祿機會靠自己找、自化權自己扛、自化科在意名聲條理、自化忌容易自己糾結，設停損與界線。&quot;:&quot;這張盤沒有同宮自化，宮位牽動照宮干飛化看。&quot;)+
-      &quot;&lt;br&gt;&lt;b&gt;截空／旬空／破碎：&lt;/b&gt;截空在&quot;+palaceAt(jieKong)+&quot;，旬空在&quot;+palaceAt(xunKong)+&quot;（旬空兩支&quot;+BRANCHES[xunKongPair[0]]+&quot;、&quot;+BRANCHES[xunKongPair[1]]+&quot;取同陰陽一支），破碎在&quot;+palaceAt(poSui)+
+      &quot;<br><b>自化：</b>&quot;+(ziHua.length?ziHua.join(&quot;；&quot;)+&quot;。自化祿機會靠自己找、自化權自己扛、自化科在意名聲條理、自化忌容易自己糾結，設停損與界線。&quot;:&quot;這張盤沒有同宮自化，宮位牽動照宮干飛化看。&quot;)+
+      &quot;<br><b>截空／旬空／破碎：</b>截空在&quot;+palaceAt(jieKong)+&quot;，旬空在&quot;+palaceAt(xunKong)+&quot;（旬空兩支&quot;+BRANCHES[xunKongPair[0]]+&quot;、&quot;+BRANCHES[xunKongPair[1]]+&quot;取同陰陽一支），破碎在&quot;+palaceAt(poSui)+
       &quot;。截空主進程易中斷、宜留備案；旬空主力量打折、兌現延後；破碎主零碎耗損、小事要收尾。雜曜分量輕，不單顆斷吉凶。&quot;+
-      &quot;&lt;br&gt;&lt;b&gt;今年疊宮看點：&lt;/b&gt;&quot;+(stack.length?stack.join(&quot;；&quot;)+&quot;。&quot;:&quot;大限、小限、流年今年沒有同宮疊加，主題分散，照各層重點看就好。&quot;)+
+      &quot;<br><b>今年疊宮看點：</b>&quot;+(stack.length?stack.join(&quot;；&quot;)+&quot;。&quot;:&quot;大限、小限、流年今年沒有同宮疊加，主題分散，照各層重點看就好。&quot;)+
       &quot;本命是底、大限是十年背景、流年是當年觸發、小限是補充，不只用一顆化忌下斷語。&quot;;
   })();
   $(&quot;zw-deep&quot;).innerHTML='<div class=&quot;deep-preview&quot;><span class=&quot;paid-badge&quot;>付費完整版</span> <b>完整紫微解盤</b><br>'+
@@ -7494,10 +7682,10 @@ $(&quot;zo-go&quot;).addEventListener(&quot;click&quot;,function(){
       &quot;海王星&quot;:[[11],[],[5],[]],&quot;冥王星&quot;:[[7],[],[1],[]]};
     function digOf(name,sign){
       var t=DIG[name];if(!t)return &quot;&quot;;
-      if(t[0].indexOf(sign)&gt;-1)return &quot;入廟（在自己家，力量最順）&quot;;
-      if(t[1].indexOf(sign)&gt;-1)return &quot;旺（狀態好，容易發揮）&quot;;
-      if(t[2].indexOf(sign)&gt;-1)return &quot;弱（在對宮，表達方式要調整）&quot;;
-      if(t[3].indexOf(sign)&gt;-1)return &quot;陷（狀態較吃力，要靠後天練習）&quot;;
+      if(t[0].indexOf(sign)>-1)return &quot;入廟（在自己家，力量最順）&quot;;
+      if(t[1].indexOf(sign)>-1)return &quot;旺（狀態好，容易發揮）&quot;;
+      if(t[2].indexOf(sign)>-1)return &quot;弱（在對宮，表達方式要調整）&quot;;
+      if(t[3].indexOf(sign)>-1)return &quot;陷（狀態較吃力，要靠後天練習）&quot;;
       return &quot;平（中性，靠相位與宮位發揮）&quot;;
     }
     var allBodies=[[&quot;太陽&quot;,natal.sun,houseOf(natal.sun),natal.sunLon],
@@ -7517,7 +7705,7 @@ $(&quot;zo-go&quot;).addEventListener(&quot;click&quot;,function(){
       &quot;出生在虧凸月：適合分享經驗、教別人、回饋。&quot;,
       &quot;出生在下弦月：適合整理、反省、重新安排人生方向。&quot;,
       &quot;出生在殘月：直覺與靈性強，適合沉澱、療癒與準備新開始。&quot;][phaseIdx];
-    function bodyOf(name){for(var i=0;i&lt;allBodies.length;i++)if(allBodies[i][0]===name)return allBodies[i];return null}
+    function bodyOf(name){for(var i=0;i<allBodies.length;i++)if(allBodies[i][0]===name)return allBodies[i];return null}
     var chartRuler=RULER[natal.asc],crBody=bodyOf(chartRuler);
     var houseRulers=HOUSE_MEAN.map(function(hm,hi){
       var sign=(natal.asc+hi)%12,r=RULER[sign],rb=bodyOf(r);
@@ -7527,20 +7715,20 @@ $(&quot;zo-go&quot;).addEventListener(&quot;click&quot;,function(){
     var minorDefs=[[30,&quot;半六分相&quot;,&quot;小小的調整機會&quot;],[45,&quot;半四分相&quot;,&quot;小摩擦，推著你改&quot;],
       [135,&quot;一分半相&quot;,&quot;壓力中求突破&quot;],[150,&quot;梅花相&quot;,&quot;需要互相適應調整&quot;]];
     var minor=[];
-    for(var mi=0;mi&lt;allBodies.length;mi++)for(var mj=mi+1;mj&lt;allBodies.length;mj++){
+    for(var mi=0;mi<allBodies.length;mi++)for(var mj=mi+1;mj<allBodies.length;mj++){
       var md=Math.abs(((allBodies[mi][3]-allBodies[mj][3]+540)%360)-180);
-      for(var mk=0;mk&lt;minorDefs.length;mk++)
-        if(Math.abs(md-minorDefs[mk][0])&lt;=3)
+      for(var mk=0;mk<minorDefs.length;mk++)
+        if(Math.abs(md-minorDefs[mk][0])<=3)
           minor.push(allBodies[mi][0]+&quot;與&quot;+allBodies[mj][0]+minorDefs[mk][1]+&quot;（&quot;+Math.round(md)+&quot;°，&quot;+minorDefs[mk][2]+&quot;）&quot;);
     }
-    $(&quot;zo-pro&quot;).innerHTML=&quot;&lt;b&gt;專業細盤資料（免費）&lt;/b&gt;&quot;+
-      &quot;&lt;br&gt;&lt;b&gt;行星廟旺弱陷：&lt;/b&gt;&quot;+digLines+&quot;。廟旺是天生順手，弱陷不是不好，是要換方式用、後天練得出來；天王、海王、冥王三顆外行星只列廟弱，旺陷各派說法不同不硬斷。&quot;+
-      &quot;&lt;br&gt;&lt;b&gt;出生月相：&lt;/b&gt;&quot;+phaseNames[phaseIdx]+&quot;（月亮離太陽約&quot;+Math.round(phaseDiff)+&quot;°）。&quot;+phaseMean+
-      &quot;&lt;br&gt;&lt;b&gt;命主星：&lt;/b&gt;上升&quot;+SIGNS[natal.asc][0]+&quot;的守護星是&lt;b&gt;&quot;+chartRuler+&quot;&lt;/b&gt;&quot;+
+    $(&quot;zo-pro&quot;).innerHTML=&quot;<b>專業細盤資料（免費）</b>&quot;+
+      &quot;<br><b>行星廟旺弱陷：</b>&quot;+digLines+&quot;。廟旺是天生順手，弱陷不是不好，是要換方式用、後天練得出來；天王、海王、冥王三顆外行星只列廟弱，旺陷各派說法不同不硬斷。&quot;+
+      &quot;<br><b>出生月相：</b>&quot;+phaseNames[phaseIdx]+&quot;（月亮離太陽約&quot;+Math.round(phaseDiff)+&quot;°）。&quot;+phaseMean+
+      &quot;<br><b>命主星：</b>上升&quot;+SIGNS[natal.asc][0]+&quot;的守護星是<b>&quot;+chartRuler+&quot;</b>&quot;+
       (crBody?&quot;，落在&quot;+SIGNS[crBody[1]][0]+&quot;、第&quot;+crBody[2]+&quot;宮（&quot;+HOUSE_MEAN[crBody[2]-1]+&quot;），這方面是你的主舞台，人生重心常繞著這裡轉。&quot;:&quot;。&quot;)+
-      &quot;&lt;br&gt;&lt;b&gt;十二宮宮主星落點：&lt;/b&gt;&quot;+houseRulers+&quot;。宮主星落到哪一宮，那兩個生活面向就連在一起看。&quot;+
-      &quot;&lt;br&gt;&lt;b&gt;次要相位&lt;/b&gt;（3°容許度）：&quot;+(minor.length?minor.join(&quot;；&quot;)+&quot;。&quot;:&quot;這張盤沒有3°內的次要相位。&quot;)+
-      &quot;&lt;br&gt;整宮制宮位、近似天文計算；貼近星座交界與出生時間不準時，上升與宮位可能不同，知道準確時間重排最準。&quot;;
+      &quot;<br><b>十二宮宮主星落點：</b>&quot;+houseRulers+&quot;。宮主星落到哪一宮，那兩個生活面向就連在一起看。&quot;+
+      &quot;<br><b>次要相位</b>（3°容許度）：&quot;+(minor.length?minor.join(&quot;；&quot;)+&quot;。&quot;:&quot;這張盤沒有3°內的次要相位。&quot;)+
+      &quot;<br>整宮制宮位、近似天文計算；貼近星座交界與出生時間不準時，上升與宮位可能不同，知道準確時間重排最準。&quot;;
   })();
   var seed=v+hour+&quot;zo&quot;;
   var harmony=(sun[3]===moon[3]?10:4)+(sun[3]===asc[3]?8:3);
@@ -7782,7 +7970,7 @@ function aiAnswerTopic(q,ctx,yy){
   if(has(&quot;風水&quot;,&quot;格局&quot;,&quot;擺放&quot;,&quot;財位&quot;,&quot;家具怎麼擺&quot;,&quot;家裡怎麼擺&quot;))
     return &quot;看家裡風水，到下面「<b>居家格局自評</b>」那一區：按「拍照記錄」或「錄影記錄」，把大門往裡拍、每個房間拍四個角，再選大門朝哪邊、最想改善什麼，師傅馬上給你擺放規劃——財位放什麼、床和沙發怎麼擺、先改哪三件。\n照片只在你手機上預覽，不會傳出去，放心拍。&quot;;
   if(has(&quot;寶寶&quot;,&quot;小孩名字&quot;,&quot;孩子名字&quot;,&quot;嬰兒&quot;,&quot;取名&quot;,&quot;取名字&quot;))
-    return &quot;幫寶寶取名字，到下面「<b>寶寶取名</b>」那一區：填姓氏和寶寶出生日期（預產期也可以），選想要的寓意，馬上給你八個好名字挑，還能複製傳給家人一起選。\n取名三樣一起看：寶寶自己的八字喜用神補五行、姓名學五格三才算筆畫吉凶、再看寓意好不好，不是看爸媽的八字，這一點先講清楚。已有名字也可以在那一區查五格三才。&quot;;
+    return &quot;幫寶寶取名字，到下面「<b>寶寶取名</b>」那一區：填姓氏和寶寶出生日期（預產期也可以），選想要的寓意，馬上給你八個好名字挑，還能複製傳給家人一起選。\n取名三樣一起看：寶寶自己的八字喜用神補五行、姓名學五格三才算筆畫吉凶、再看寓意好不好，不是看爸媽的八字，這一點先講清楚。已有名字請到首頁「姓名學」查五格三才。&quot;;
   if(has(&quot;推薦碼&quot;,&quot;邀請碼&quot;))
     return &quot;這一版沒有推薦碼，也沒有完整版功能；全部功能免費在本機使用。想分享給朋友，用各功能下面的複製或做圖按鈕就好。&quot;;
   if(has(&quot;上架&quot;,&quot;完整版&quot;,&quot;別人完整版&quot;,&quot;app怎麼賺&quot;,&quot;App怎麼賺&quot;,&quot;靠這個賺&quot;,&quot;方式&quot;,&quot;怎麼&quot;))
@@ -7844,7 +8032,7 @@ function aiAnswerTopic(q,ctx,yy){
   if(has(&quot;小孩&quot;,&quot;孩子&quot;,&quot;生子&quot;,&quot;懷孕&quot;))
     return &quot;子女緣要看時柱和大運一起判斷，你的時柱是<b>&quot;+gzName(P.hour.idx)+&quot;</b>。命理只看傾向，不保證有沒有、幾個。\n真想規劃，先顧好身體、做健康檢查，再談時機，這比算命實在。&quot;;
   if(has(&quot;名字&quot;,&quot;取名&quot;,&quot;改名&quot;))
-    return &quot;取名、改名三樣一起看：先補你的喜用神「<b>&quot;+ELS[ctx.favor]+&quot;</b>」，名字裡帶&quot;+ELS[ctx.favor]+&quot;的字根比較旺你；再算姓名學五格三才，康熙筆畫的人格、地格、總格要是吉數，三才要相生；最後唸起來順、寫起來簡單。到下面「<b>寶寶取名</b>」那一區的「已有名字？查姓名學」，打你的完整姓名就能查五格三才。&quot;;
+    return &quot;取名、改名三樣一起看：先補你的喜用神「<b>&quot;+ELS[ctx.favor]+&quot;</b>」，名字裡帶&quot;+ELS[ctx.favor]+&quot;的字根比較旺你；再算姓名學五格三才，康熙筆畫的人格、地格、總格要是吉數，三才要相生；最後唸起來順、寫起來簡單。到首頁「<b>姓名學</b>」，打你的完整姓名就能查五格三才，填出生日期還能看喜用神配合。&quot;;
   if(has(&quot;貴人&quot;))
     return &quot;你的貴人在&quot;+fi.dir+&quot;、穿&quot;+fi.color+&quot;的人身上比較多。&quot;+REL_TEXT[1]+&quot;\n先開口、先幫人，貴人就愛靠近這種人。&quot;;
   var tips=[
@@ -9475,7 +9663,7 @@ function doDivDraw(){ /* 文王卦專用；塔羅走洗牌＋扇形選牌 */
     }
     if(castMode===&quot;word&quot;){
       var nums2=inp.match(/\d+/g);
-      if(nums2&&nums2.length>=2)return build(+nums2[0],+nums2[1],(+nums2[0])+(+nums2[1]));
+      if(nums2&amp;&amp;nums2.length>=2)return build(+nums2[0],+nums2[1],(+nums2[0])+(+nums2[1]));
       var chars=Array.from(inp.replace(/\s/g,&quot;&quot;));
       if(chars.length<2)return null;
       var strokes=chars.map(function(c){return STROKES[c]});
@@ -9489,7 +9677,7 @@ function doDivDraw(){ /* 文王卦專用；塔羅走洗牌＋扇形選牌 */
   }
   var manualMode=$(&quot;gua-cast-mode&quot;)&amp;&amp;$(&quot;gua-cast-mode&quot;).value===&quot;manual&quot;;
   var altT=(castMode===&quot;time&quot;||castMode===&quot;number&quot;||castMode===&quot;word&quot;)?altTosses():null;
-  if((castMode===&quot;number&quot;||castMode===&quot;word&quot;)&&!altT){
+  if((castMode===&quot;number&quot;||castMode===&quot;word&quot;)&amp;&amp;!altT){
     divBusy=false;btn.disabled=false;divNote();
     alert(castMode===&quot;number&quot;?&quot;請打兩個數字，例如 25 37，再按起卦。&quot;:&quot;請打兩個字（例如 平安），字庫查不到就改打筆畫數字，例如 5 6。&quot;);
     return;
@@ -9625,7 +9813,7 @@ function doDivDraw(){ /* 文王卦專用；塔羅走洗牌＋扇形選牌 */
           var have=present.filter(function(x){return x.length}).length;
           var movingHave=present.filter(function(x){return x.some(function(r){return r.moving})}).length;
           if(have===3)
-            sanheText.push(g[0]+g[1]+g[2]+&quot;三合&quot;+g[3]+&quot;局三支齊全&quot;+(movingHave&gt;=2?&quot;，動爻引動，成局看整體力量往&quot;+g[3]+&quot;走&quot;:movingHave===1?&quot;，只有一爻動，先算待引動&quot;:&quot;，全靜未引動，只作材料齊全看&quot;));
+            sanheText.push(g[0]+g[1]+g[2]+&quot;三合&quot;+g[3]+&quot;局三支齊全&quot;+(movingHave>=2?&quot;，動爻引動，成局看整體力量往&quot;+g[3]+&quot;走&quot;:movingHave===1?&quot;，只有一爻動，先算待引動&quot;:&quot;，全靜未引動，只作材料齊全看&quot;));
           else if(have===2&amp;&amp;movingHave===2){
             var missing=g.slice(0,3).filter(function(br,i){return !present[i].length})[0];
             sanheText.push(g[0]+g[1]+g[2]+&quot;合&quot;+g[3]+&quot;局虛一待用，缺&quot;+missing+&quot;，等逢&quot;+missing+&quot;日、月或變爻補上才成局&quot;);
@@ -9643,7 +9831,7 @@ function doDivDraw(){ /* 文王卦專用；塔羅走洗牌＋扇形選牌 */
           var tags=[];
           if(r.branch===maMap[dayBranchName])tags.push(&quot;驛馬（走動變遷）&quot;);
           if(r.branch===taoMap[dayBranchName])tags.push(&quot;桃花（感情人緣）&quot;);
-          if(guiRen.indexOf(r.branch)&gt;-1)tags.push(&quot;天乙貴人（有人幫）&quot;);
+          if(guiRen.indexOf(r.branch)>-1)tags.push(&quot;天乙貴人（有人幫）&quot;);
           if(r.branch===luShen)tags.push(&quot;祿神（俸祿生計）&quot;);
           if(r.branch===yangRen)tags.push(&quot;羊刃（剛烈衝突，說話放軟）&quot;);
           if(r.branch===wenChang)tags.push(&quot;文昌（文書考試）&quot;);
@@ -9653,27 +9841,27 @@ function doDivDraw(){ /* 文王卦專用；塔羅走洗牌＋扇形選牌 */
         var jueMap={&quot;木&quot;:&quot;申&quot;,&quot;火&quot;:&quot;亥&quot;,&quot;金&quot;:&quot;寅&quot;,&quot;水&quot;:&quot;巳&quot;,&quot;土&quot;:&quot;巳&quot;};
         var huaTags=rows.filter(function(r){return r.moving}).map(function(r){
           var t=[];
-          if(kw.indexOf(r.changed.branch)&gt;-1)t.push(&quot;化空（動作先落空，等出空填實）&quot;);
+          if(kw.indexOf(r.changed.branch)>-1)t.push(&quot;化空（動作先落空，等出空填實）&quot;);
           if(r.changed.branch===muMap[r.el])t.push(&quot;化墓（遲滯困頓，待沖開墓支）&quot;);
           if(r.changed.branch===jueMap[r.el])t.push(&quot;化絕（力量到頭，待生扶之日月）&quot;);
           if(chong(r.branch,r.changed.branch))t.push(&quot;爻反吟（反覆來回）&quot;);
           return t.length?GUA_LINE_NAMES[r.i]+r.qin+r.branch+&quot;變&quot;+r.changed.branch+&quot;：&quot;+t.join(&quot;、&quot;):null;
         }).filter(Boolean);
-        return &quot;&lt;br&gt;&lt;b&gt;專業細盤資料（免費）：&lt;/b&gt;&quot;+
+        return &quot;<br><b>專業細盤資料（免費）：</b>&quot;+
           &quot;綜卦「&quot;+zong.name+&quot;」（上下顛倒，換對方角度看）、錯卦「&quot;+cuo.name+&quot;」（陰陽全反，看相反的隱藏面），只作參考不單斷吉凶。&quot;+
-          &quot;&lt;br&gt;世身在&quot;+GUA_LINE_NAMES[shiShenPos]+&quot;（世爻納&quot;+shiRow.branch+&quot;），月卦身&quot;+(yueShenRows.length?&quot;在&quot;+yueShenRows.map(function(r){return GUA_LINE_NAMES[r.i]+r.qin+r.branch}).join(&quot;、&quot;):&quot;不入卦（目標支&quot;+targetBranch+&quot;卦中沒有）&quot;)+
+          &quot;<br>世身在&quot;+GUA_LINE_NAMES[shiShenPos]+&quot;（世爻納&quot;+shiRow.branch+&quot;），月卦身&quot;+(yueShenRows.length?&quot;在&quot;+yueShenRows.map(function(r){return GUA_LINE_NAMES[r.i]+r.qin+r.branch}).join(&quot;、&quot;):&quot;不入卦（目標支&quot;+targetBranch+&quot;卦中沒有）&quot;)+
           &quot;；世爻空破時才借身爻參考，不凌駕用神。&quot;+
-          &quot;&lt;br&gt;反吟伏吟：&quot;+(jingFan.length?&quot;經卦反吟（&quot;+jingFan.join(&quot;、&quot;)+&quot;，反覆沖突傾向）；&quot;:&quot;&quot;)+
+          &quot;<br>反吟伏吟：&quot;+(jingFan.length?&quot;經卦反吟（&quot;+jingFan.join(&quot;、&quot;)+&quot;，反覆沖突傾向）；&quot;:&quot;&quot;)+
           (fanYinRows.length?&quot;爻反吟在&quot;+fanYinRows.map(function(r){return GUA_LINE_NAMES[r.i]}).join(&quot;、&quot;)+&quot;；&quot;:&quot;&quot;)+
           (triFan([0,1,2])?&quot;內卦爻反吟（自己這邊反覆）；&quot;:&quot;&quot;)+(triFan([3,4,5])?&quot;外卦爻反吟（對方環境反覆）；&quot;:&quot;&quot;)+
           (triFu([0,1,2])?&quot;內卦伏吟（自己這邊卡住悶著）；&quot;:&quot;&quot;)+(triFu([3,4,5])?&quot;外卦伏吟（對方環境卡住）；&quot;:&quot;&quot;)+
           ((!jingFan.length&amp;&amp;!fanYinRows.length&amp;&amp;!triFu([0,1,2])&amp;&amp;!triFu([3,4,5]))?&quot;無反吟伏吟，局面不算反覆卡死。&quot;:&quot;仍要看用神旺衰，不因反伏就全盤判凶。&quot;)+
-          &quot;&lt;br&gt;三合局：&quot;+(sanheText.length?sanheText.join(&quot;；&quot;)+&quot;。&quot;:&quot;卦中沒有三支齊全或虛一待用的三合局。&quot;)+
-          &quot;&lt;br&gt;神煞（日干日支起）：&quot;+(shenSha.length?shenSha.join(&quot;；&quot;)+&quot;。落在用神、世爻、動爻才有份量。&quot;:&quot;本卦爻支沒有臨到驛馬桃花貴人祿神羊刃文昌。&quot;)+
-          &quot;&lt;br&gt;動爻變化標籤：&quot;+(huaTags.length?huaTags.join(&quot;；&quot;)+&quot;。&quot;:&quot;無化空、化墓、化絕、爻反吟。&quot;)+
-          &quot;&lt;br&gt;&lt;b&gt;八卦類象：&lt;/b&gt;上卦&quot;+ben.upper[0]+&quot;（&quot;+({&quot;乾&quot;:&quot;父親長輩、頭、西北、馬、天空金玉&quot;,&quot;兌&quot;:&quot;少女、口舌、正西、羊、湖澤金屬器皿&quot;,&quot;離&quot;:&quot;中女、眼睛、正南、雉鳥、火燈光文書&quot;,&quot;震&quot;:&quot;長男、足、正東、龍、雷鼓木器&quot;,&quot;巽&quot;:&quot;長女、大腿、東南、雞、風繩扇細長木&quot;,&quot;坎&quot;:&quot;中男、耳朵、正北、豬、水河舟輪&quot;,&quot;艮&quot;:&quot;少男、手、東北、狗、山石門&quot;,&quot;坤&quot;:&quot;母親、腹、西南、牛、土地布帛方形容器&quot;}[ben.upper[0]])+
+          &quot;<br>三合局：&quot;+(sanheText.length?sanheText.join(&quot;；&quot;)+&quot;。&quot;:&quot;卦中沒有三支齊全或虛一待用的三合局。&quot;)+
+          &quot;<br>神煞（日干日支起）：&quot;+(shenSha.length?shenSha.join(&quot;；&quot;)+&quot;。落在用神、世爻、動爻才有份量。&quot;:&quot;本卦爻支沒有臨到驛馬桃花貴人祿神羊刃文昌。&quot;)+
+          &quot;<br>動爻變化標籤：&quot;+(huaTags.length?huaTags.join(&quot;；&quot;)+&quot;。&quot;:&quot;無化空、化墓、化絕、爻反吟。&quot;)+
+          &quot;<br><b>八卦類象：</b>上卦&quot;+ben.upper[0]+&quot;（&quot;+({&quot;乾&quot;:&quot;父親長輩、頭、西北、馬、天空金玉&quot;,&quot;兌&quot;:&quot;少女、口舌、正西、羊、湖澤金屬器皿&quot;,&quot;離&quot;:&quot;中女、眼睛、正南、雉鳥、火燈光文書&quot;,&quot;震&quot;:&quot;長男、足、正東、龍、雷鼓木器&quot;,&quot;巽&quot;:&quot;長女、大腿、東南、雞、風繩扇細長木&quot;,&quot;坎&quot;:&quot;中男、耳朵、正北、豬、水河舟輪&quot;,&quot;艮&quot;:&quot;少男、手、東北、狗、山石門&quot;,&quot;坤&quot;:&quot;母親、腹、西南、牛、土地布帛方形容器&quot;}[ben.upper[0]])+
           &quot;）；下卦&quot;+ben.lower[0]+&quot;（&quot;+({&quot;乾&quot;:&quot;父親長輩、頭、西北、馬、天空金玉&quot;,&quot;兌&quot;:&quot;少女、口舌、正西、羊、湖澤金屬器皿&quot;,&quot;離&quot;:&quot;中女、眼睛、正南、雉鳥、火燈光文書&quot;,&quot;震&quot;:&quot;長男、足、正東、龍、雷鼓木器&quot;,&quot;巽&quot;:&quot;長女、大腿、東南、雞、風繩扇細長木&quot;,&quot;坎&quot;:&quot;中男、耳朵、正北、豬、水河舟輪&quot;,&quot;艮&quot;:&quot;少男、手、東北、狗、山石門&quot;,&quot;坤&quot;:&quot;母親、腹、西南、牛、土地布帛方形容器&quot;}[ben.lower[0]])+&quot;）。類象是聯想參考，不單獨斷事。&quot;+
-          &quot;&lt;br&gt;&lt;b&gt;基礎知識：&lt;/b&gt;世爻是你、應爻是對方或事情；用神是這件事的主角爻；動爻是正在變的地方，變爻看之後；空亡先落空等填實；月建日辰生扶用神就旺、剋就弱。起卦方式有銅錢、手動、時間（梅花法）、數字、漢字，起法不同卦就不同，同一件事不要反覆起卦挑答案。&quot;;
+          &quot;<br><b>基礎知識：</b>世爻是你、應爻是對方或事情；用神是這件事的主角爻；動爻是正在變的地方，變爻看之後；空亡先落空等填實；月建日辰生扶用神就旺、剋就弱。起卦方式有銅錢、手動、時間（梅花法）、數字、漢字，起法不同卦就不同，同一件事不要反覆起卦挑答案。&quot;;
       })();
       $(&quot;div-verdict&quot;).innerHTML=&quot;<b>基本解卦：</b>你起的卦是<b>&quot;+ben.name+&quot;</b>&quot;+(bian?&quot;，變<b>&quot;+bian.name+&quot;</b>&quot;:&quot;&quot;)+
         &quot;（&quot;+pal.palace+&quot;宮&quot;+pal.type+&quot;），卦象傾向 <b>&quot;+score+&quot; 分</b>（&quot;+band+&quot;）。&quot;+
@@ -10865,7 +11053,7 @@ function profileRender(){
       var open=profileExpandedId===p.id||armed;
       var html='<div class=&quot;profile-item'+(isActive?&quot; active&quot;:&quot;&quot;)+'&quot;>'+
         '<button type=&quot;button&quot; class=&quot;profile-row&quot; data-act=&quot;toggle&quot; data-id=&quot;'+escapeHtml(p.id)+'&quot; aria-expanded=&quot;'+(open?&quot;true&quot;:&quot;false&quot;)+'&quot;>'+
-        (typeof profileBatchMode!==&quot;undefined&quot;&amp;&amp;profileBatchMode?'&lt;input type=&quot;checkbox&quot; class=&quot;profile-batch-check&quot; data-id=&quot;'+escapeHtml(p.id)+'&quot; aria-label=&quot;勾選刪除&quot; onclick=&quot;event.stopPropagation()&quot;&gt;':&quot;&quot;)+
+        (typeof profileBatchMode!==&quot;undefined&quot;&amp;&amp;profileBatchMode?'<input type=&quot;checkbox&quot; class=&quot;profile-batch-check&quot; data-id=&quot;'+escapeHtml(p.id)+'&quot; aria-label=&quot;勾選刪除&quot; onclick=&quot;event.stopPropagation()&quot;>':&quot;&quot;)+
         '<span class=&quot;profile-ava&quot; aria-hidden=&quot;true&quot;>'+escapeHtml(p.name.charAt(0))+'</span>'+
         '<span class=&quot;profile-main&quot;><span class=&quot;profile-name&quot;>('+ (idx+1) +') '+escapeHtml(p.name)+
         (isDefault?'<span class=&quot;profile-badge me&quot;>我自己</span>':&quot;&quot;)+
@@ -11601,7 +11789,7 @@ function v11Pdf(title,resultId,btn,statusId){
  var doc=&quot;<!doctype html><html lang=\&quot;zh-Hant\&quot;><head><meta charset=\&quot;utf-8\&quot;><title>&quot;+escapeHtml(title)+&quot;</title>&quot;+
   &quot;<style>body{font-family:'PingFang TC','Microsoft JhengHei',sans-serif;color:#221a4a;line-height:1.8;padding:32px}h1{font-size:24px}pre{white-space:pre-wrap;font:inherit}.note{color:#554a78;border:1px dashed #c9971c;padding:10px 14px;border-radius:12px}@media print{.note{display:none}}</style></head><body>&quot;+
   &quot;<h1>&quot;+escapeHtml(title)+&quot;</h1><p class=\&quot;note\&quot;>這是本機產生的報告，沒有上傳。在列印視窗選「另存為PDF」即可下載；手機選分享／列印再存成PDF。</p>&quot;+
-  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.17 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
+  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.18 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
  w.document.open();w.document.write(doc);w.document.close();w.focus();
  if(status)status.textContent=&quot;已開列印視窗，請選「另存為PDF」下載。&quot;;
  setTimeout(function(){try{w.print()}catch(e){}},350);
@@ -11682,7 +11870,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
    介面主要文字翻譯；命盤術語保留中文＋翻譯；長篇解讀維持中文。 */
 (function(){
   var LANGS=[&quot;zh-Hant&quot;,&quot;en&quot;,&quot;ja&quot;,&quot;ko&quot;,&quot;vi&quot;,&quot;id&quot;,&quot;th&quot;];
-  var DICT={&quot;語言&quot;: [&quot;Language&quot;, &quot;言語&quot;, &quot;언어&quot;, &quot;Ngôn ngữ&quot;, &quot;Bahasa&quot;, &quot;ภาษา&quot;], &quot;首頁&quot;: [&quot;Home&quot;, &quot;ホーム&quot;, &quot;홈&quot;, &quot;Trang chủ&quot;, &quot;Beranda&quot;, &quot;หน้าแรก&quot;], &quot;塔羅&quot;: [&quot;Tarot&quot;, &quot;タロット&quot;, &quot;타로&quot;, &quot;Tarot&quot;, &quot;Tarot&quot;, &quot;ไพ่ทาโรต์&quot;], &quot;八字&quot;: [&quot;八字 BaZi&quot;, &quot;八字（四柱推命）&quot;, &quot;八字 사주&quot;, &quot;八字 Bát Tự&quot;, &quot;八字 BaZi&quot;, &quot;八字 ปาจื่อ&quot;], &quot;紫微&quot;: [&quot;紫微 Zi Wei&quot;, &quot;紫微斗数&quot;, &quot;紫微 자미두수&quot;, &quot;紫微 Tử Vi&quot;, &quot;紫微 Zi Wei&quot;, &quot;紫微 จื่อเวย&quot;], &quot;星座&quot;: [&quot;星座 Zodiac&quot;, &quot;星座&quot;, &quot;별자리&quot;, &quot;Cung hoàng đạo&quot;, &quot;Zodiak&quot;, &quot;ราศี&quot;], &quot;合八字&quot;: [&quot;合八字 BaZi Match&quot;, &quot;合八字 相性&quot;, &quot;合八字 궁합&quot;, &quot;合八字 Hợp Bát Tự&quot;, &quot;合八字 Kecocokan BaZi&quot;, &quot;合八字 ดวงคู่&quot;], &quot;水晶&quot;: [&quot;水晶 Crystal&quot;, &quot;水晶&quot;, &quot;수정&quot;, &quot;Thạch anh&quot;, &quot;Kristal&quot;, &quot;คริสตัล&quot;], &quot;取名&quot;: [&quot;取名 Naming&quot;, &quot;名付け&quot;, &quot;이름 짓기&quot;, &quot;Đặt tên&quot;, &quot;Pemberian Nama&quot;, &quot;ตั้งชื่อ&quot;], &quot;解夢&quot;: [&quot;解夢 Dream Reading&quot;, &quot;夢占い&quot;, &quot;꿈 해몽&quot;, &quot;Giải mộng&quot;, &quot;Tafsir Mimpi&quot;, &quot;ทำนายฝัน&quot;], &quot;文王卦&quot;: [&quot;文王卦 King Wen Oracle&quot;, &quot;文王卦&quot;, &quot;文王卦 문왕괘&quot;, &quot;文王卦 Quẻ Văn Vương&quot;, &quot;文王卦 Ramalan Wen Wang&quot;, &quot;文王卦 เสี่ยงทายเหวินหวัง&quot;], &quot;命盤庫&quot;: [&quot;命盤庫 Charts&quot;, &quot;命盤庫 チャート保存&quot;, &quot;命盤庫 명반 보관&quot;, &quot;命盤庫 Hồ sơ lá số&quot;, &quot;命盤庫 Profil Bagan&quot;, &quot;命盤庫 คลังดวง&quot;], &quot;更多&quot;: [&quot;More&quot;, &quot;もっと&quot;, &quot;더보기&quot;, &quot;Thêm&quot;, &quot;Lainnya&quot;, &quot;เพิ่มเติม&quot;], &quot;每日一句&quot;: [&quot;Daily Quote&quot;, &quot;今日の一言&quot;, &quot;오늘의 한마디&quot;, &quot;Câu nói mỗi ngày&quot;, &quot;Kata Hari Ini&quot;, &quot;คำคมประจำวัน&quot;], &quot;今日運勢&quot;: [&quot;Today's Fortune&quot;, &quot;今日の運勢&quot;, &quot;오늘의 운세&quot;, &quot;Vận hôm nay&quot;, &quot;Ramalan Hari Ini&quot;, &quot;ดวงวันนี้&quot;], &quot;結婚喜慶&quot;: [&quot;結婚 Wedding&quot;, &quot;結婚&quot;, &quot;결혼&quot;, &quot;Kết hôn&quot;, &quot;Pernikahan&quot;, &quot;แต่งงาน&quot;], &quot;生肖擇日&quot;: [&quot;生肖擇日 Zodiac Dates&quot;, &quot;生肖擇日 吉日選び&quot;, &quot;生肖擇日 길일 택일&quot;, &quot;生肖擇日 Chọn ngày tốt&quot;, &quot;生肖擇日 Pilih Hari Baik&quot;, &quot;生肖擇日 เลือกวันมงคล&quot;], &quot;求籤&quot;: [&quot;求籤 Fortune Stick&quot;, &quot;おみくじ&quot;, &quot;제비뽑기&quot;, &quot;Xin xăm&quot;, &quot;Ramalan Stik&quot;, &quot;เซียมซี&quot;], &quot;格局自評&quot;: [&quot;格局自評 Home Layout&quot;, &quot;風水チェック&quot;, &quot;풍수 자가진단&quot;, &quot;Tự đánh giá phong thủy&quot;, &quot;Cek Tata Ruang&quot;, &quot;ตรวจฮวงจุ้ยบ้าน&quot;], &quot;好玩專區&quot;: [&quot;Fun Zone&quot;, &quot;お楽しみ&quot;, &quot;재미 코너&quot;, &quot;Góc vui&quot;, &quot;Zona Seru&quot;, &quot;โซนสนุก&quot;], &quot;說明支援&quot;: [&quot;Help &amp; Support&quot;, &quot;ヘルプ&quot;, &quot;도움말&quot;, &quot;Trợ giúp&quot;, &quot;Bantuan&quot;, &quot;ช่วยเหลือ&quot;], &quot;說明與支援&quot;: [&quot;Help &amp; Support&quot;, &quot;ヘルプとサポート&quot;, &quot;도움말 및 지원&quot;, &quot;Trợ giúp &amp; Hỗ trợ&quot;, &quot;Bantuan &amp; Dukungan&quot;, &quot;ช่วยเหลือและสนับสนุน&quot;], &quot;命理問答&quot;: [&quot;命理問答 Fortune Q&amp;A&quot;, &quot;占いQ&amp;A&quot;, &quot;운세 Q&amp;A&quot;, &quot;Hỏi đáp mệnh lý&quot;, &quot;Tanya Jawab Ramalan&quot;, &quot;ถามตอบดวง&quot;], &quot;本機命理問答&quot;: [&quot;On-device Fortune Q&amp;A&quot;, &quot;端末内 占いQ&amp;A&quot;, &quot;기기 내 운세 Q&amp;A&quot;, &quot;Hỏi đáp trên máy&quot;, &quot;Tanya Jawab di Perangkat&quot;, &quot;ถามตอบดวงในเครื่อง&quot;], &quot;更多功能&quot;: [&quot;More Features&quot;, &quot;その他の機能&quot;, &quot;더 많은 기능&quot;, &quot;Thêm tính năng&quot;, &quot;Fitur Lainnya&quot;, &quot;ฟีเจอร์เพิ่มเติม&quot;], &quot;←回首頁&quot;: [&quot;← Home&quot;, &quot;← ホーム&quot;, &quot;← 홈&quot;, &quot;← Trang chủ&quot;, &quot;← Beranda&quot;, &quot;← หน้าแรก&quot;], &quot;長輩大字：關&quot;: [&quot;Large Text: Off&quot;, &quot;大きな文字：オフ&quot;, &quot;큰 글자: 끄기&quot;, &quot;Chữ lớn: Tắt&quot;, &quot;Teks Besar: Mati&quot;, &quot;ตัวอักษรใหญ่: ปิด&quot;], &quot;長輩大字：開&quot;: [&quot;Large Text: On&quot;, &quot;大きな文字：オン&quot;, &quot;큰 글자: 켜기&quot;, &quot;Chữ lớn: Bật&quot;, &quot;Teks Besar: Hidup&quot;, &quot;ตัวอักษรใหญ่: เปิด&quot;], &quot;🔮 塔羅翻牌 · 免費抽三張&quot;: [&quot;🔮 Tarot · Draw 3 Free&quot;, &quot;🔮 タロット · 無料3枚&quot;, &quot;🔮 타로 · 무료 3장&quot;, &quot;🔮 Tarot · Rút 3 lá miễn phí&quot;, &quot;🔮 Tarot · Ambil 3 Gratis&quot;, &quot;🔮 ทาโรต์ · เปิด 3 ใบฟรี&quot;], &quot;八字排盤 · 看命盤五行&quot;: [&quot;八字 BaZi Chart · Five Elements&quot;, &quot;八字 四柱推命 · 五行&quot;, &quot;八字 사주 · 오행&quot;, &quot;八字 Lá số Bát Tự · Ngũ hành&quot;, &quot;八字 Bagan BaZi · Lima Elemen&quot;, &quot;八字 ผังปาจื่อ · เบญจธาตุ&quot;], &quot;載入今日干支…&quot;: [&quot;Loading today's stem-branch…&quot;, &quot;今日の干支を読み込み中…&quot;, &quot;오늘 간지 불러오는 중…&quot;, &quot;Đang tải can chi hôm nay…&quot;, &quot;Memuat stem-cabang hari ini…&quot;, &quot;กำลังโหลดก้านกิ่งวันนี้…&quot;], &quot;你好～我是占卜師&quot;: [&quot;Hi~ I'm your fortune teller&quot;, &quot;こんにちは～占い師です&quot;, &quot;안녕하세요~ 점술가입니다&quot;, &quot;Xin chào~ Tôi là thầy bói&quot;, &quot;Halo~ Saya peramal Anda&quot;, &quot;สวัสดี~ ฉันคือหมอดู&quot;], &quot;今天想問感情、財運，還是先抽一張塔羅牌看看？&quot;: [&quot;Ask about love or wealth, or draw a tarot card first?&quot;, &quot;恋愛・金運を聞きますか？まずタロットを1枚引きますか？&quot;, &quot;연애·재물운을 물어볼까요, 타로 한 장 먼저 뽑을까요?&quot;, &quot;Hỏi tình duyên, tài lộc, hay rút một lá tarot trước?&quot;, &quot;Tanya cinta atau rezeki, atau ambil satu kartu tarot dulu?&quot;, &quot;ถามเรื่องความรัก การเงิน หรือเปิดไพ่ทาโรต์ก่อนดี?&quot;], &quot;免費&quot;: [&quot;Free&quot;, &quot;無料&quot;, &quot;무료&quot;, &quot;Miễn phí&quot;, &quot;Gratis&quot;, &quot;ฟรี&quot;], &quot;第一次免費&quot;: [&quot;First time free&quot;, &quot;初回無料&quot;, &quot;첫회 무료&quot;, &quot;Lần đầu miễn phí&quot;, &quot;Pertama gratis&quot;, &quot;ครั้งแรกฟรี&quot;], &quot;不會扣款&quot;: [&quot;No charge&quot;, &quot;課金されません&quot;, &quot;결제되지 않음&quot;, &quot;Không trừ tiền&quot;, &quot;Tidak ditagih&quot;, &quot;ไม่หักเงิน&quot;], &quot;男&quot;: [&quot;Male&quot;, &quot;男性&quot;, &quot;남성&quot;, &quot;Nam&quot;, &quot;Pria&quot;, &quot;ชาย&quot;], &quot;女&quot;: [&quot;Female&quot;, &quot;女性&quot;, &quot;여성&quot;, &quot;Nữ&quot;, &quot;Wanita&quot;, &quot;หญิง&quot;], &quot;性別&quot;: [&quot;Gender&quot;, &quot;性別&quot;, &quot;성별&quot;, &quot;Giới tính&quot;, &quot;Jenis Kelamin&quot;, &quot;เพศ&quot;], &quot;出生日期（國曆）&quot;: [&quot;Birth date (solar)&quot;, &quot;生年月日（太陽暦）&quot;, &quot;생년월일 (양력)&quot;, &quot;Ngày sinh (dương lịch)&quot;, &quot;Tanggal lahir (Masehi)&quot;, &quot;วันเกิด (สุริยคติ)&quot;], &quot;出生時間&quot;: [&quot;Birth time&quot;, &quot;出生時間&quot;, &quot;출생 시간&quot;, &quot;Giờ sinh&quot;, &quot;Waktu lahir&quot;, &quot;เวลาเกิด&quot;], &quot;出生時間（時辰）&quot;: [&quot;Birth time (時辰 hour)&quot;, &quot;出生時間（時辰）&quot;, &quot;출생 시간 (時辰)&quot;, &quot;Giờ sinh (時辰)&quot;, &quot;Waktu lahir (時辰)&quot;, &quot;เวลาเกิด (時辰)&quot;], &quot;名字（可以不填）&quot;: [&quot;Name (optional)&quot;, &quot;名前（任意）&quot;, &quot;이름 (선택)&quot;, &quot;Tên (không bắt buộc)&quot;, &quot;Nama (opsional)&quot;, &quot;ชื่อ (ไม่บังคับ)&quot;], &quot;你的名字（可以不填）&quot;: [&quot;Your name (optional)&quot;, &quot;あなたの名前（任意）&quot;, &quot;이름 (선택)&quot;, &quot;Tên của bạn (không bắt buộc)&quot;, &quot;Nama Anda (opsional)&quot;, &quot;ชื่อของคุณ (ไม่บังคับ)&quot;], &quot;記住我，下次自動帶入&quot;: [&quot;Remember me, auto-fill next time&quot;, &quot;覚えて次回自動入力&quot;, &quot;기억하고 다음에 자동 입력&quot;, &quot;Ghi nhớ, lần sau tự điền&quot;, &quot;Ingat saya, isi otomatis nanti&quot;, &quot;จำฉันไว้ ครั้งหน้าเติมให้อัตโนมัติ&quot;], &quot;記住兩個人，下次自動帶入&quot;: [&quot;Remember both, auto-fill next time&quot;, &quot;2人を覚えて次回自動入力&quot;, &quot;두 사람 기억하고 자동 입력&quot;, &quot;Ghi nhớ cả hai, lần sau tự điền&quot;, &quot;Ingat keduanya, isi otomatis nanti&quot;, &quot;จำทั้งสองคน ครั้งหน้าเติมให้&quot;], &quot;記住寶寶資料，下次自動帶入&quot;: [&quot;Remember baby info, auto-fill next time&quot;, &quot;赤ちゃん情報を覚える&quot;, &quot;아기 정보 기억하기&quot;, &quot;Ghi nhớ thông tin bé&quot;, &quot;Ingat info bayi&quot;, &quot;จำข้อมูลลูกน้อย&quot;], &quot;管理命盤庫&quot;: [&quot;Manage 命盤庫 Charts&quot;, &quot;命盤庫を管理&quot;, &quot;命盤庫 관리&quot;, &quot;Quản lý 命盤庫&quot;, &quot;Kelola 命盤庫&quot;, &quot;จัดการ命盤庫&quot;], &quot;從命盤庫選人（自動帶入名字、生日、時辰、性別）&quot;: [&quot;Pick from 命盤庫 (auto-fill name, birth, hour, gender)&quot;, &quot;命盤庫から選ぶ（自動入力）&quot;, &quot;命盤庫에서 선택 (자동 입력)&quot;, &quot;Chọn từ 命盤庫 (tự điền)&quot;, &quot;Pilih dari 命盤庫 (isi otomatis)&quot;, &quot;เลือกจาก命盤庫 (เติมอัตโนมัติ)&quot;], &quot;從命盤庫選人（自動帶入生日和時辰）&quot;: [&quot;Pick from 命盤庫 (auto-fill birth &amp; hour)&quot;, &quot;命盤庫から選ぶ（自動入力）&quot;, &quot;命盤庫에서 선택 (자동 입력)&quot;, &quot;Chọn từ 命盤庫 (tự điền)&quot;, &quot;Pilih dari 命盤庫 (isi otomatis)&quot;, &quot;เลือกจาก命盤庫 (เติมอัตโนมัติ)&quot;], &quot;開始算命&quot;: [&quot;Start Reading&quot;, &quot;占い開始&quot;, &quot;운세 보기&quot;, &quot;Bắt đầu xem&quot;, &quot;Mulai Ramalan&quot;, &quot;เริ่มดูดวง&quot;], &quot;儲存到命盤庫&quot;: [&quot;Save to 命盤庫 Charts&quot;, &quot;命盤庫に保存&quot;, &quot;命盤庫에 저장&quot;, &quot;Lưu vào 命盤庫&quot;, &quot;Simpan ke 命盤庫&quot;, &quot;บันทึกลง命盤庫&quot;], &quot;八字排盤&quot;: [&quot;八字排盤 BaZi Chart&quot;, &quot;八字 四柱推命&quot;, &quot;八字 사주 명반&quot;, &quot;八字 Lá số Bát Tự&quot;, &quot;八字 Bagan BaZi&quot;, &quot;八字 ผังปาจื่อ&quot;], &quot;紫微斗數&quot;: [&quot;紫微斗數 Zi Wei Dou Shu&quot;, &quot;紫微斗数&quot;, &quot;紫微斗數 자미두수&quot;, &quot;紫微斗數 Tử Vi Đẩu Số&quot;, &quot;紫微斗數 Zi Wei Dou Shu&quot;, &quot;紫微斗數 จื่อเวยโต้วซู่&quot;], &quot;西洋星座占星&quot;: [&quot;Western Astrology&quot;, &quot;西洋占星術&quot;, &quot;서양 점성술&quot;, &quot;Chiêm tinh phương Tây&quot;, &quot;Astrologi Barat&quot;, &quot;โหราศาสตร์ตะวันตก&quot;], &quot;合八字 · 看姻緣&quot;: [&quot;合八字 BaZi Match · Love&quot;, &quot;合八字 相性・恋愛&quot;, &quot;合八字 궁합·연애&quot;, &quot;合八字 Hợp Bát Tự · Tình duyên&quot;, &quot;合八字 Kecocokan BaZi · Cinta&quot;, &quot;合八字 ดวงคู่ · ความรัก&quot;], &quot;結婚喜慶排盤&quot;: [&quot;結婚 Wedding Chart &amp; Dates&quot;, &quot;結婚 吉日選び&quot;, &quot;결혼 길일 택일&quot;, &quot;Kết hôn &amp; chọn ngày&quot;, &quot;Bagan Pernikahan &amp; Hari Baik&quot;, &quot;ผังแต่งงานและวันมงคล&quot;], &quot;水晶配對&quot;: [&quot;水晶 Crystal Match&quot;, &quot;水晶マッチング&quot;, &quot;수정 매칭&quot;, &quot;Ghép thạch anh&quot;, &quot;Kecocokan Kristal&quot;, &quot;จับคู่คริสตัล&quot;], &quot;寶寶取名&quot;: [&quot;寶寶取名 Baby Naming&quot;, &quot;赤ちゃん名付け&quot;, &quot;아기 이름 짓기&quot;, &quot;Đặt tên cho bé&quot;, &quot;Nama Bayi&quot;, &quot;ตั้งชื่อลูก&quot;], &quot;居家格局自評&quot;: [&quot;居家格局 Home Layout Check&quot;, &quot;住まいの風水チェック&quot;, &quot;집 풍수 자가진단&quot;, &quot;Tự đánh giá phong thủy nhà&quot;, &quot;Cek Tata Ruang Rumah&quot;, &quot;ตรวจฮวงจุ้ยบ้าน&quot;], &quot;生肖運勢&quot;: [&quot;生肖運勢 Zodiac Fortune&quot;, &quot;生肖 運勢&quot;, &quot;生肖 띠 운세&quot;, &quot;生肖 Vận theo tuổi&quot;, &quot;生肖 Ramalan Shio&quot;, &quot;生肖 ดวงนักษัตร&quot;], &quot;天命求籤&quot;: [&quot;天命求籤 Fortune Stick&quot;, &quot;おみくじ&quot;, &quot;제비뽑기 운세&quot;, &quot;Xin xăm&quot;, &quot;Ramalan Stik&quot;, &quot;เซียมซี&quot;], &quot;天命占卜&quot;: [&quot;天命占卜 Divination&quot;, &quot;占い&quot;, &quot;점술&quot;, &quot;Bói toán&quot;, &quot;Ramalan&quot;, &quot;การเสี่ยงทาย&quot;], &quot;命盤庫 · 一個人一筆&quot;: [&quot;命盤庫 Charts · Save birthdays&quot;, &quot;命盤庫 · 誕生日を保存&quot;, &quot;命盤庫 · 생일 저장&quot;, &quot;命盤庫 · Lưu ngày sinh&quot;, &quot;命盤庫 · Simpan tanggal lahir&quot;, &quot;命盤庫 · เก็บวันเกิด&quot;], &quot;排紫微命盤&quot;: [&quot;Cast 紫微 Zi Wei Chart&quot;, &quot;紫微命盤を作る&quot;, &quot;紫微 명반 뽑기&quot;, &quot;Lập lá số 紫微 Tử Vi&quot;, &quot;Buat Bagan 紫微 Zi Wei&quot;, &quot;ผูกดวง紫微&quot;], &quot;排我的星盤&quot;: [&quot;Cast My Birth Chart&quot;, &quot;星盤を作る&quot;, &quot;내 별자리 차트 뽑기&quot;, &quot;Lập bản đồ sao của tôi&quot;, &quot;Buat Bagan Kelahiran Saya&quot;, &quot;ผูกดวงชะตาของฉัน&quot;], &quot;合八字看姻緣&quot;: [&quot;Check 合八字 Match&quot;, &quot;合八字 相性を見る&quot;, &quot;合八字 궁합 보기&quot;, &quot;Xem 合八字 Hợp Bát Tự&quot;, &quot;Lihat Kecocokan 合八字&quot;, &quot;ดู合八字ดวงคู่&quot;], &quot;排結婚喜慶盤&quot;: [&quot;Cast Wedding Chart&quot;, &quot;結婚盤を作る&quot;, &quot;결혼 명반 뽑기&quot;, &quot;Lập lá số kết hôn&quot;, &quot;Buat Bagan Pernikahan&quot;, &quot;ผูกดวงแต่งงาน&quot;], &quot;幫寶寶取好名字&quot;: [&quot;Name My Baby&quot;, &quot;赤ちゃんの名前を決める&quot;, &quot;아기 이름 짓기&quot;, &quot;Đặt tên cho bé&quot;, &quot;Beri Nama Bayi&quot;, &quot;ตั้งชื่อลูกน้อย&quot;], &quot;幫我解這個夢&quot;: [&quot;Interpret My Dream&quot;, &quot;夢を占う&quot;, &quot;꿈 해몽하기&quot;, &quot;Giải mộng cho tôi&quot;, &quot;Tafsirkan Mimpi Saya&quot;, &quot;ทำนายฝันให้ฉัน&quot;], &quot;你夢到了什麼？&quot;: [&quot;What did you dream about?&quot;, &quot;どんな夢を見ましたか？&quot;, &quot;무슨 꿈을 꾸셨나요?&quot;, &quot;Bạn mơ thấy gì?&quot;, &quot;Anda bermimpi apa?&quot;, &quot;คุณฝันเห็นอะไร?&quot;], &quot;送出&quot;: [&quot;Send&quot;, &quot;送信&quot;, &quot;보내기&quot;, &quot;Gửi&quot;, &quot;Kirim&quot;, &quot;ส่ง&quot;], &quot;感情&quot;: [&quot;Love&quot;, &quot;恋愛&quot;, &quot;연애&quot;, &quot;Tình cảm&quot;, &quot;Cinta&quot;, &quot;ความรัก&quot;], &quot;財運&quot;: [&quot;Wealth&quot;, &quot;金運&quot;, &quot;재물운&quot;, &quot;Tài lộc&quot;, &quot;Rezeki&quot;, &quot;การเงิน&quot;], &quot;工作&quot;: [&quot;Work&quot;, &quot;仕事&quot;, &quot;직업&quot;, &quot;Công việc&quot;, &quot;Pekerjaan&quot;, &quot;งาน&quot;], &quot;尋物&quot;: [&quot;Lost Item&quot;, &quot;失くし物&quot;, &quot;잃어버린 물건&quot;, &quot;Tìm đồ thất lạc&quot;, &quot;Barang Hilang&quot;, &quot;ของหาย&quot;], &quot;塔羅抽牌&quot;: [&quot;Tarot Draw&quot;, &quot;タロットを引く&quot;, &quot;타로 뽑기&quot;, &quot;Rút Tarot&quot;, &quot;Ambil Tarot&quot;, &quot;เปิดไพ่ทาโรต์&quot;], &quot;文王卦起卦&quot;: [&quot;文王卦 Cast Oracle&quot;, &quot;文王卦を立てる&quot;, &quot;文王卦 괘 뽑기&quot;, &quot;文王卦 Lập quẻ&quot;, &quot;文王卦 Buat Ramalan&quot;, &quot;文王卦 ตั้งฉักลักษณ์&quot;], &quot;用哪一種占卜？&quot;: [&quot;Which divination?&quot;, &quot;どの占いにしますか？&quot;, &quot;어떤 점술로 할까요?&quot;, &quot;Dùng cách bói nào?&quot;, &quot;Ramalan mana?&quot;, &quot;ใช้การเสี่ยงทายแบบไหน?&quot;], &quot;你想問哪一方面？&quot;: [&quot;What do you want to ask about?&quot;, &quot;何について聞きますか？&quot;, &quot;무엇을 묻고 싶으세요?&quot;, &quot;Bạn muốn hỏi về điều gì?&quot;, &quot;Anda ingin bertanya tentang apa?&quot;, &quot;คุณอยากถามเรื่องอะไร?&quot;], &quot;洗牌，親手選三張塔羅牌&quot;: [&quot;Shuffle &amp; pick 3 tarot cards&quot;, &quot;シャッフルして3枚選ぶ&quot;, &quot;섞고 타로 3장 직접 고르기&quot;, &quot;Xáo bài, tự chọn 3 lá tarot&quot;, &quot;Kocok &amp; pilih 3 kartu tarot&quot;, &quot;สับไพ่ เลือกทาโรต์ 3 ใบเอง&quot;], &quot;換一個問題再抽&quot;: [&quot;Ask another question&quot;, &quot;別の質問でもう一度&quot;, &quot;다른 질문으로 다시 뽑기&quot;, &quot;Hỏi câu khác&quot;, &quot;Tanya pertanyaan lain&quot;, &quot;ถามคำถามอื่น&quot;], &quot;付費完整版 NT$60 · 按此開啟（測試免費，不扣款）&quot;: [&quot;Full version free during testing, no charge&quot;, &quot;完全版テスト期間無料・課金なし&quot;, &quot;완전판 테스트 기간 무료, 결제 없음&quot;, &quot;Bản đầy đủ miễn phí khi thử nghiệm, không trừ tiền&quot;, &quot;Versi lengkap gratis selama pengujian, tanpa biaya&quot;, &quot;แบบเต็มฟรีช่วงทดสอบ ไม่หักเงิน&quot;], &quot;複製占卜結果，傳給朋友&quot;: [&quot;Copy result to share&quot;, &quot;結果をコピーして共有&quot;, &quot;결과 복사해 공유&quot;, &quot;Sao chép kết quả để chia sẻ&quot;, &quot;Salin hasil untuk dibagikan&quot;, &quot;คัดลอกผลเพื่อแชร์&quot;], &quot;做成占卜圖，傳給朋友&quot;: [&quot;Make a share image&quot;, &quot;共有画像を作る&quot;, &quot;공유 이미지 만들기&quot;, &quot;Tạo ảnh chia sẻ&quot;, &quot;Buat gambar bagikan&quot;, &quot;ทำภาพแชร์&quot;], &quot;單張&quot;: [&quot;1 Card&quot;, &quot;1枚&quot;, &quot;1장&quot;, &quot;1 lá&quot;, &quot;1 Kartu&quot;, &quot;1 ใบ&quot;], &quot;三張&quot;: [&quot;3 Cards&quot;, &quot;3枚&quot;, &quot;3장&quot;, &quot;3 lá&quot;, &quot;3 Kartu&quot;, &quot;3 ใบ&quot;], &quot;你最想求什麼？&quot;: [&quot;What do you wish for most?&quot;, &quot;一番の願いは？&quot;, &quot;가장 바라는 것은?&quot;, &quot;Bạn mong cầu điều gì nhất?&quot;, &quot;Apa harapan terbesar Anda?&quot;, &quot;คุณปรารถนาอะไรมากที่สุด?&quot;], &quot;招財&quot;: [&quot;Wealth&quot;, &quot;金運&quot;, &quot;재물&quot;, &quot;Tài lộc&quot;, &quot;Rezeki&quot;, &quot;โชคลาภ&quot;], &quot;桃花姻緣&quot;: [&quot;Love &amp; Romance&quot;, &quot;恋愛・縁&quot;, &quot;연애·인연&quot;, &quot;Tình duyên&quot;, &quot;Cinta &amp; Jodoh&quot;, &quot;ความรัก&quot;], &quot;健康平安&quot;: [&quot;Health &amp; Peace&quot;, &quot;健康・平安&quot;, &quot;건강·평안&quot;, &quot;Sức khỏe &amp; bình an&quot;, &quot;Sehat &amp; Damai&quot;, &quot;สุขภาพและความสงบ&quot;], &quot;今日宜&quot;: [&quot;Good today 宜&quot;, &quot;今日の宜&quot;, &quot;오늘의 宜&quot;, &quot;Hôm nay nên 宜&quot;, &quot;Baik hari ini 宜&quot;, &quot;วันนี้ควร 宜&quot;], &quot;今日忌&quot;: [&quot;Avoid today 忌&quot;, &quot;今日の忌&quot;, &quot;오늘의 忌&quot;, &quot;Hôm nay tránh 忌&quot;, &quot;Hindari hari ini 忌&quot;, &quot;วันนี้เลี่ยง 忌&quot;], &quot;要挑哪一種日子？&quot;: [&quot;What kind of day?&quot;, &quot;どんな日を選びますか？&quot;, &quot;어떤 날을 고를까요?&quot;, &quot;Chọn ngày cho việc gì?&quot;, &quot;Hari untuk apa?&quot;, &quot;เลือกวันสำหรับอะไร?&quot;], &quot;結婚訂婚&quot;: [&quot;Wedding / Engagement&quot;, &quot;結婚・婚約&quot;, &quot;결혼·약혼&quot;, &quot;Kết hôn / Đính hôn&quot;, &quot;Pernikahan / Tunangan&quot;, &quot;แต่งงาน / หมั้น&quot;], &quot;搬家入厝&quot;: [&quot;Moving House&quot;, &quot;引っ越し&quot;, &quot;이사&quot;, &quot;Chuyển nhà&quot;, &quot;Pindah Rumah&quot;, &quot;ย้ายบ้าน&quot;], &quot;開幕開店&quot;: [&quot;Opening a Shop&quot;, &quot;開店&quot;, &quot;개업&quot;, &quot;Khai trương&quot;, &quot;Buka Toko&quot;, &quot;เปิดร้าน&quot;], &quot;簽約談生意&quot;: [&quot;Signing / Business&quot;, &quot;契約・商談&quot;, &quot;계약·사업&quot;, &quot;Ký kết / Kinh doanh&quot;, &quot;Kontrak / Bisnis&quot;, &quot;เซ็นสัญญา / ธุรกิจ&quot;], &quot;表白約會&quot;: [&quot;Confession / Date&quot;, &quot;告白・デート&quot;, &quot;고백·데이트&quot;, &quot;Tỏ tình / Hẹn hò&quot;, &quot;Pengakuan / Kencan&quot;, &quot;สารภาพรัก / เดท&quot;], &quot;你的生肖&quot;: [&quot;Your 生肖 zodiac sign&quot;, &quot;あなたの生肖&quot;, &quot;내 生肖 띠&quot;, &quot;生肖 Tuổi của bạn&quot;, &quot;生肖 Shio Anda&quot;, &quot;生肖 นักษัตรของคุณ&quot;], &quot;挑最近的吉日&quot;: [&quot;Find upcoming lucky days&quot;, &quot;近い吉日を探す&quot;, &quot;가까운 길일 찾기&quot;, &quot;Tìm ngày tốt sắp tới&quot;, &quot;Cari hari baik terdekat&quot;, &quot;หาวันมงคลใกล้ๆ&quot;], &quot;搖籤求天命&quot;: [&quot;Shake the fortune stick&quot;, &quot;おみくじを振る&quot;, &quot;제비 흔들기&quot;, &quot;Lắc ống xăm&quot;, &quot;Goyang stik ramalan&quot;, &quot;เขย่าเซียมซี&quot;], &quot;常見疑問，先看這裡&quot;: [&quot;FAQ — start here&quot;, &quot;よくある質問&quot;, &quot;자주 묻는 질문&quot;, &quot;Câu hỏi thường gặp&quot;, &quot;Pertanyaan Umum&quot;, &quot;คำถามที่พบบ่อย&quot;], &quot;隱私與你的資料&quot;: [&quot;Privacy &amp; Your Data&quot;, &quot;プライバシーとデータ&quot;, &quot;개인정보와 데이터&quot;, &quot;Quyền riêng tư &amp; dữ liệu&quot;, &quot;Privasi &amp; Data Anda&quot;, &quot;ความเป็นส่วนตัวและข้อมูล&quot;], &quot;刪除這支手機裡的命盤庫資料&quot;: [&quot;Delete 命盤庫 data on this phone&quot;, &quot;この端末の命盤庫データを削除&quot;, &quot;이 기기의 命盤庫 데이터 삭제&quot;, &quot;Xóa dữ liệu 命盤庫 trên máy này&quot;, &quot;Hapus data 命盤庫 di ponsel ini&quot;, &quot;ลบข้อมูล命盤庫ในเครื่องนี้&quot;], &quot;傳給朋友&quot;: [&quot;Share with friends&quot;, &quot;友達に送る&quot;, &quot;친구에게 보내기&quot;, &quot;Gửi cho bạn bè&quot;, &quot;Kirim ke teman&quot;, &quot;ส่งให้เพื่อน&quot;], &quot;存到手機&quot;: [&quot;Save to phone&quot;, &quot;端末に保存&quot;, &quot;기기에 저장&quot;, &quot;Lưu vào máy&quot;, &quot;Simpan ke ponsel&quot;, &quot;บันทึกลงเครื่อง&quot;], &quot;關閉，回去看運勢&quot;: [&quot;Close, back to fortune&quot;, &quot;閉じて運勢に戻る&quot;, &quot;닫고 운세로 돌아가기&quot;, &quot;Đóng, quay lại xem vận&quot;, &quot;Tutup, kembali ke ramalan&quot;, &quot;ปิด กลับไปดูดวง&quot;], &quot;你的好運圖做好了&quot;: [&quot;Your lucky image is ready&quot;, &quot;幸運画像ができました&quot;, &quot;행운 이미지가 완성됐어요&quot;, &quot;Ảnh may mắn đã xong&quot;, &quot;Gambar keberuntungan siap&quot;, &quot;ภาพโชคดีเสร็จแล้ว&quot;], &quot;點一個進去用，用完按「←回首頁」回來。&quot;: [&quot;Tap one to open; tap ← Home to return.&quot;, &quot;タップして開き、←ホームで戻ります。&quot;, &quot;눌러서 열고 ← 홈으로 돌아오세요.&quot;, &quot;Chạm để mở; chạm ← Trang chủ để quay lại.&quot;, &quot;Ketuk untuk membuka; ketuk ← Beranda untuk kembali.&quot;, &quot;แตะเพื่อเปิด แตะ ← หน้าแรกเพื่อกลับ&quot;], &quot;更多 ▾&quot;: [&quot;More ▾&quot;, &quot;もっと ▾&quot;, &quot;더보기 ▾&quot;, &quot;Thêm ▾&quot;, &quot;Lainnya ▾&quot;, &quot;เพิ่มเติม ▾&quot;], &quot;🔮 塔羅占卜&quot;: [&quot;🔮 Tarot Reading&quot;, &quot;🔮 タロット占い&quot;, &quot;🔮 타로 점술&quot;, &quot;🔮 Bói Tarot&quot;, &quot;🔮 Ramalan Tarot&quot;, &quot;🔮 ดูดวงทาโรต์&quot;], &quot;擇日吉日&quot;: [&quot;擇日吉日 Lucky Days&quot;, &quot;擇日吉日 吉日&quot;, &quot;擇日吉日 길일&quot;, &quot;擇日吉日 Ngày tốt&quot;, &quot;擇日吉日 Hari Baik&quot;, &quot;擇日吉日 วันมงคล&quot;], &quot;本機預覽&quot;: [&quot;On-device preview&quot;, &quot;端末内プレビュー&quot;, &quot;기기 내 미리보기&quot;, &quot;Xem trước trên máy&quot;, &quot;Pratinjau di perangkat&quot;, &quot;ตัวอย่างในเครื่อง&quot;], &quot;本App籤詩、娛樂參考&quot;: [&quot;Original poems, for entertainment&quot;, &quot;オリジナル籤詩・娯楽参考&quot;, &quot;자체 제작籤詩·오락 참고&quot;, &quot;Thơ xăm gốc, giải trí tham khảo&quot;, &quot;Puisi asli, hiburan&quot;, &quot;บทเซียมซีต้นฉบับ เพื่อความบันเทิง&quot;], &quot;娛樂參考、不保證&quot;: [&quot;For entertainment, no guarantee&quot;, &quot;娯楽参考・保証なし&quot;, &quot;오락 참고·보장 없음&quot;, &quot;Giải trí tham khảo, không bảo đảm&quot;, &quot;Hiburan, tanpa jaminan&quot;, &quot;เพื่อความบันเทิง ไม่รับประกัน&quot;], &quot;新人一&quot;: [&quot;Partner 1&quot;, &quot;新郎新婦1&quot;, &quot;신랑신부 1&quot;, &quot;Người thứ nhất&quot;, &quot;Pasangan 1&quot;, &quot;คู่ที่ 1&quot;], &quot;新人二&quot;: [&quot;Partner 2&quot;, &quot;新郎新婦2&quot;, &quot;신랑신부 2&quot;, &quot;Người thứ hai&quot;, &quot;Pasangan 2&quot;, &quot;คู่ที่ 2&quot;], &quot;你&quot;: [&quot;You&quot;, &quot;あなた&quot;, &quot;나&quot;, &quot;Bạn&quot;, &quot;Anda&quot;, &quot;คุณ&quot;], &quot;對方&quot;: [&quot;Partner&quot;, &quot;相手&quot;, &quot;상대&quot;, &quot;Đối phương&quot;, &quot;Pasangan&quot;, &quot;อีกฝ่าย&quot;], &quot;寶寶是&quot;: [&quot;Baby is&quot;, &quot;赤ちゃんは&quot;, &quot;아기는&quot;, &quot;Bé là&quot;, &quot;Bayi&quot;, &quot;ลูกน้อยเป็น&quot;], &quot;男寶&quot;: [&quot;Boy&quot;, &quot;男の子&quot;, &quot;남자아기&quot;, &quot;Bé trai&quot;, &quot;Bayi laki-laki&quot;, &quot;เด็กชาย&quot;], &quot;女寶&quot;: [&quot;Girl&quot;, &quot;女の子&quot;, &quot;여자아기&quot;, &quot;Bé gái&quot;, &quot;Bayi perempuan&quot;, &quot;เด็กหญิง&quot;], &quot;還不知道&quot;: [&quot;Not sure yet&quot;, &quot;まだ分からない&quot;, &quot;아직 몰라요&quot;, &quot;Chưa biết&quot;, &quot;Belum tahu&quot;, &quot;ยังไม่รู้&quot;], &quot;寶寶姓氏&quot;: [&quot;Baby's surname&quot;, &quot;赤ちゃんの姓&quot;, &quot;아기 성씨&quot;, &quot;Họ của bé&quot;, &quot;Marga bayi&quot;, &quot;นามสกุลลูก&quot;], &quot;完整姓名&quot;: [&quot;Full name&quot;, &quot;フルネーム&quot;, &quot;전체 이름&quot;, &quot;Họ tên đầy đủ&quot;, &quot;Nama lengkap&quot;, &quot;ชื่อเต็ม&quot;], &quot;查五格三才&quot;: [&quot;Check 五格三才 Name Grids&quot;, &quot;五格三才を調べる&quot;, &quot;五格三才 확인&quot;, &quot;Xem 五格三才&quot;, &quot;Cek 五格三才&quot;, &quot;ตรวจ五格三才&quot;], &quot;已有名字？查姓名學&quot;: [&quot;Have a name? Check it&quot;, &quot;名前がある？姓名判断&quot;, &quot;이름이 있나요? 성명학 확인&quot;, &quot;Đã có tên? Kiểm tra&quot;, &quot;Sudah ada nama? Periksa&quot;, &quot;มีชื่อแล้ว? ตรวจชื่อ&quot;], &quot;選一個方向&quot;: [&quot;Pick a direction&quot;, &quot;方向を選ぶ&quot;, &quot;방향 선택&quot;, &quot;Chọn một hướng&quot;, &quot;Pilih arah&quot;, &quot;เลือกทิศ&quot;], &quot;東&quot;: [&quot;East 東&quot;, &quot;東&quot;, &quot;동 東&quot;, &quot;Đông 東&quot;, &quot;Timur 東&quot;, &quot;ตะวันออก 東&quot;], &quot;西&quot;: [&quot;West 西&quot;, &quot;西&quot;, &quot;서 西&quot;, &quot;Tây 西&quot;, &quot;Barat 西&quot;, &quot;ตะวันตก 西&quot;], &quot;南&quot;: [&quot;South 南&quot;, &quot;南&quot;, &quot;남 南&quot;, &quot;Nam 南&quot;, &quot;Selatan 南&quot;, &quot;ใต้ 南&quot;], &quot;北&quot;: [&quot;North 北&quot;, &quot;北&quot;, &quot;북 北&quot;, &quot;Bắc 北&quot;, &quot;Utara 北&quot;, &quot;เหนือ 北&quot;], &quot;東北&quot;: [&quot;Northeast 東北&quot;, &quot;北東&quot;, &quot;북동 東北&quot;, &quot;Đông Bắc 東北&quot;, &quot;Timur Laut 東北&quot;, &quot;ตะวันออกเฉียงเหนือ 東北&quot;], &quot;東南&quot;: [&quot;Southeast 東南&quot;, &quot;南東&quot;, &quot;남동 東南&quot;, &quot;Đông Nam 東南&quot;, &quot;Tenggara 東南&quot;, &quot;ตะวันออกเฉียงใต้ 東南&quot;], &quot;西南&quot;: [&quot;Southwest 西南&quot;, &quot;南西&quot;, &quot;남서 西南&quot;, &quot;Tây Nam 西南&quot;, &quot;Barat Daya 西南&quot;, &quot;ตะวันตกเฉียงใต้ 西南&quot;], &quot;西北&quot;: [&quot;Northwest 西北&quot;, &quot;北西&quot;, &quot;북서 西北&quot;, &quot;Tây Bắc 西北&quot;, &quot;Barat Laut 西北&quot;, &quot;ตะวันตกเฉียงเหนือ 西北&quot;], &quot;大門&quot;: [&quot;Front door&quot;, &quot;玄関ドア&quot;, &quot;현관문&quot;, &quot;Cửa chính&quot;, &quot;Pintu depan&quot;, &quot;ประตูหน้า&quot;], &quot;朝向&quot;: [&quot;Facing&quot;, &quot;向き&quot;, &quot;방향&quot;, &quot;Hướng&quot;, &quot;Menghadap&quot;, &quot;หันไปทาง&quot;], &quot;用這個人算&quot;: [&quot;Use this person&quot;, &quot;この人で占う&quot;, &quot;이 사람으로 보기&quot;, &quot;Dùng người này&quot;, &quot;Pakai orang ini&quot;, &quot;ใช้คนนี้ดูดวง&quot;], &quot;刪除&quot;: [&quot;Delete&quot;, &quot;削除&quot;, &quot;삭제&quot;, &quot;Xóa&quot;, &quot;Hapus&quot;, &quot;ลบ&quot;], &quot;取消&quot;: [&quot;Cancel&quot;, &quot;キャンセル&quot;, &quot;취소&quot;, &quot;Hủy&quot;, &quot;Batal&quot;, &quot;ยกเลิก&quot;], &quot;確定&quot;: [&quot;OK&quot;, &quot;確定&quot;, &quot;확인&quot;, &quot;Xác nhận&quot;, &quot;OK&quot;, &quot;ตกลง&quot;], &quot;關閉&quot;: [&quot;Close&quot;, &quot;閉じる&quot;, &quot;닫기&quot;, &quot;Đóng&quot;, &quot;Tutup&quot;, &quot;ปิด&quot;], &quot;複製&quot;: [&quot;Copy&quot;, &quot;コピー&quot;, &quot;복사&quot;, &quot;Sao chép&quot;, &quot;Salin&quot;, &quot;คัดลอก&quot;], &quot;儲存&quot;: [&quot;Save&quot;, &quot;保存&quot;, &quot;저장&quot;, &quot;Lưu&quot;, &quot;Simpan&quot;, &quot;บันทึก&quot;], &quot;新增&quot;: [&quot;Add&quot;, &quot;追加&quot;, &quot;추가&quot;, &quot;Thêm&quot;, &quot;Tambah&quot;, &quot;เพิ่ม&quot;], &quot;＋ 新增一個人&quot;: [&quot;＋ Add a person&quot;, &quot;＋ 人を追加&quot;, &quot;＋ 사람 추가&quot;, &quot;＋ Thêm người&quot;, &quot;＋ Tambah orang&quot;, &quot;＋ เพิ่มคน&quot;], &quot;新增一個人&quot;: [&quot;Add a person&quot;, &quot;人を追加&quot;, &quot;사람 추가&quot;, &quot;Thêm người&quot;, &quot;Tambah orang&quot;, &quot;เพิ่มคน&quot;], &quot;存進命盤庫&quot;: [&quot;Save to 命盤庫&quot;, &quot;命盤庫に保存&quot;, &quot;命盤庫에 저장&quot;, &quot;Lưu vào 命盤庫&quot;, &quot;Simpan ke 命盤庫&quot;, &quot;บันทึกลง命盤庫&quot;], &quot;先不新增了&quot;: [&quot;Not now&quot;, &quot;今は追加しない&quot;, &quot;지금은 추가 안 함&quot;, &quot;Để sau&quot;, &quot;Nanti saja&quot;, &quot;ไว้ก่อน&quot;], &quot;匯出備份（下載檔案）&quot;: [&quot;Export backup (download)&quot;, &quot;バックアップ書き出し&quot;, &quot;백업 내보내기&quot;, &quot;Xuất bản sao lưu&quot;, &quot;Ekspor cadangan&quot;, &quot;ส่งออกข้อมูลสำรอง&quot;], &quot;匯入備份（換手機用）&quot;: [&quot;Import backup (new phone)&quot;, &quot;バックアップ読み込み&quot;, &quot;백업 가져오기&quot;, &quot;Nhập bản sao lưu&quot;, &quot;Impor cadangan&quot;, &quot;นำเข้าข้อมูลสำรอง&quot;], &quot;例如：媽媽&quot;: [&quot;e.g. Mom&quot;, &quot;例：お母さん&quot;, &quot;예: 엄마&quot;, &quot;Ví dụ: Mẹ&quot;, &quot;cth: Ibu&quot;, &quot;เช่น: แม่&quot;], &quot;例如：我自己&quot;: [&quot;e.g. Myself&quot;, &quot;例：自分&quot;, &quot;예: 나 자신&quot;, &quot;Ví dụ: Tôi&quot;, &quot;cth: Saya sendiri&quot;, &quot;เช่น: ตัวฉันเอง&quot;], &quot;例如：阿明&quot;: [&quot;e.g. Alex&quot;, &quot;例：太郎&quot;, &quot;예: 민준&quot;, &quot;Ví dụ: Minh&quot;, &quot;cth: Budi&quot;, &quot;เช่น: สมชาย&quot;], &quot;例如：小美&quot;: [&quot;e.g. Amy&quot;, &quot;例：花子&quot;, &quot;예: 서연&quot;, &quot;Ví dụ: Mai&quot;, &quot;cth: Sari&quot;, &quot;เช่น: สมหญิง&quot;], &quot;打字問師傅…例如：我今年會賺錢嗎&quot;: [&quot;Ask the master… e.g. Will I earn money this year?&quot;, &quot;質問を入力…例：今年お金は入りますか&quot;, &quot;질문 입력…예: 올해 돈을 벌까요?&quot;, &quot;Hỏi thầy… Ví dụ: Năm nay tôi có kiếm được tiền không?&quot;, &quot;Tanya master… cth: Apakah saya dapat rezeki tahun ini?&quot;, &quot;ถามอาจารย์… เช่น ปีนี้ฉันจะได้เงินไหม&quot;], &quot;例如：我跟他還有機會嗎？／我的鑰匙不見了，找得到嗎？&quot;: [&quot;e.g. Do we still have a chance? / I lost my keys, will I find them?&quot;, &quot;例：彼とまだチャンスある？／鍵をなくした、見つかる？&quot;, &quot;예: 그와 아직 기회가 있을까요? / 열쇠를 잃어버렸는데 찾을 수 있을까요?&quot;, &quot;Ví dụ: Tôi và anh ấy còn cơ hội không? / Tôi mất chìa khóa, tìm được không?&quot;, &quot;cth: Apakah kami masih ada kesempatan? / Kunci saya hilang, ketemu tidak?&quot;, &quot;เช่น ฉันกับเขายังมีโอกาสไหม / กุญแจหาย จะหาเจอไหม&quot;], &quot;例如：夢到下雨／夢到牙齒掉了&quot;: [&quot;e.g. Dreamed of rain / teeth falling out&quot;, &quot;例：雨の夢／歯が抜ける夢&quot;, &quot;예: 비 오는 꿈 / 이가 빠지는 꿈&quot;, &quot;Ví dụ: Mơ thấy mưa / rụng răng&quot;, &quot;cth: Mimpi hujan / gigi copot&quot;, &quot;เช่น ฝันเห็นฝน / ฟันหลุด&quot;], &quot;例如：陳小明（簡體、空格也可以）&quot;: [&quot;e.g. Chen Xiaoming&quot;, &quot;例：陳小明&quot;, &quot;예: 김민준&quot;, &quot;Ví dụ: Trần Văn Minh&quot;, &quot;cth: Budi Santoso&quot;, &quot;เช่น: สมชาย ใจดี&quot;], &quot;命盤術語保留中文，旁邊附翻譯；長篇解讀目前以中文為主。&quot;: [&quot;Chart terms keep Chinese with translations; long readings are mainly in Chinese for now.&quot;, &quot;命盤用語は中国語＋翻訳、長い解釈は現在中国語中心です。&quot;, &quot;명반 용어는 중국어+번역, 긴 해석은 현재 중국어 위주입니다.&quot;, &quot;Thuật ngữ lá số giữ tiếng Trung kèm dịch; bài luận dài hiện chủ yếu tiếng Trung.&quot;, &quot;Istilah bagan tetap Mandarin + terjemahan; bacaan panjang saat ini terutama Mandarin.&quot;, &quot;ศัพท์ดวงคงภาษาจีนพร้อมคำแปล บทอ่านยาวยังเป็นภาษาจีนเป็นหลัก&quot;], &quot;符文桌布&quot;: [&quot;符文桌布 Talisman Wallpaper&quot;, &quot;符文桌布 お守り壁紙&quot;, &quot;符文桌布 부적 배경화면&quot;, &quot;符文桌布 Hình nền bùa bình an&quot;, &quot;符文桌布 Wallpaper Jimat&quot;, &quot;符文桌布 วอลเปเปอร์ยันต์&quot;], &quot;保平安符文桌布&quot;: [&quot;保平安符文桌布 Peace Talisman Wallpaper&quot;, &quot;保平安符文桌布 お守り壁紙&quot;, &quot;保平安符文桌布 부적 배경화면&quot;, &quot;保平安符文桌布 Hình nền bùa bình an&quot;, &quot;保平安符文桌布 Wallpaper Jimat Damai&quot;, &quot;保平安符文桌布 วอลเปเปอร์ยันต์คุ้มครอง&quot;], &quot;下載桌布（免費）&quot;: [&quot;Download Wallpaper (Free)&quot;, &quot;壁紙をダウンロード（無料）&quot;, &quot;배경화면 다운로드 (무료)&quot;, &quot;Tải hình nền (miễn phí)&quot;, &quot;Unduh Wallpaper (Gratis)&quot;, &quot;ดาวน์โหลดวอลเปเปอร์ (ฟรี)&quot;]};
+  var DICT={&quot;語言&quot;: [&quot;Language&quot;, &quot;言語&quot;, &quot;언어&quot;, &quot;Ngôn ngữ&quot;, &quot;Bahasa&quot;, &quot;ภาษา&quot;], &quot;首頁&quot;: [&quot;Home&quot;, &quot;ホーム&quot;, &quot;홈&quot;, &quot;Trang chủ&quot;, &quot;Beranda&quot;, &quot;หน้าแรก&quot;], &quot;塔羅&quot;: [&quot;Tarot&quot;, &quot;タロット&quot;, &quot;타로&quot;, &quot;Tarot&quot;, &quot;Tarot&quot;, &quot;ไพ่ทาโรต์&quot;], &quot;八字&quot;: [&quot;八字 BaZi&quot;, &quot;八字（四柱推命）&quot;, &quot;八字 사주&quot;, &quot;八字 Bát Tự&quot;, &quot;八字 BaZi&quot;, &quot;八字 ปาจื่อ&quot;], &quot;紫微&quot;: [&quot;紫微 Zi Wei&quot;, &quot;紫微斗数&quot;, &quot;紫微 자미두수&quot;, &quot;紫微 Tử Vi&quot;, &quot;紫微 Zi Wei&quot;, &quot;紫微 จื่อเวย&quot;], &quot;星座&quot;: [&quot;星座 Zodiac&quot;, &quot;星座&quot;, &quot;별자리&quot;, &quot;Cung hoàng đạo&quot;, &quot;Zodiak&quot;, &quot;ราศี&quot;], &quot;合八字&quot;: [&quot;合八字 BaZi Match&quot;, &quot;合八字 相性&quot;, &quot;合八字 궁합&quot;, &quot;合八字 Hợp Bát Tự&quot;, &quot;合八字 Kecocokan BaZi&quot;, &quot;合八字 ดวงคู่&quot;], &quot;水晶&quot;: [&quot;水晶 Crystal&quot;, &quot;水晶&quot;, &quot;수정&quot;, &quot;Thạch anh&quot;, &quot;Kristal&quot;, &quot;คริสตัล&quot;], &quot;姓名學&quot;: [&quot;Nameology 五格三才&quot;, &quot;姓名判断&quot;, &quot;성명학&quot;, &quot;Tính danh học&quot;, &quot;Numerologi Nama&quot;, &quot;ศาสตร์ชื่อ&quot;], &quot;取名&quot;: [&quot;取名 Naming&quot;, &quot;名付け&quot;, &quot;이름 짓기&quot;, &quot;Đặt tên&quot;, &quot;Pemberian Nama&quot;, &quot;ตั้งชื่อ&quot;], &quot;解夢&quot;: [&quot;解夢 Dream Reading&quot;, &quot;夢占い&quot;, &quot;꿈 해몽&quot;, &quot;Giải mộng&quot;, &quot;Tafsir Mimpi&quot;, &quot;ทำนายฝัน&quot;], &quot;文王卦&quot;: [&quot;文王卦 King Wen Oracle&quot;, &quot;文王卦&quot;, &quot;文王卦 문왕괘&quot;, &quot;文王卦 Quẻ Văn Vương&quot;, &quot;文王卦 Ramalan Wen Wang&quot;, &quot;文王卦 เสี่ยงทายเหวินหวัง&quot;], &quot;命盤庫&quot;: [&quot;命盤庫 Charts&quot;, &quot;命盤庫 チャート保存&quot;, &quot;命盤庫 명반 보관&quot;, &quot;命盤庫 Hồ sơ lá số&quot;, &quot;命盤庫 Profil Bagan&quot;, &quot;命盤庫 คลังดวง&quot;], &quot;更多&quot;: [&quot;More&quot;, &quot;もっと&quot;, &quot;더보기&quot;, &quot;Thêm&quot;, &quot;Lainnya&quot;, &quot;เพิ่มเติม&quot;], &quot;每日一句&quot;: [&quot;Daily Quote&quot;, &quot;今日の一言&quot;, &quot;오늘의 한마디&quot;, &quot;Câu nói mỗi ngày&quot;, &quot;Kata Hari Ini&quot;, &quot;คำคมประจำวัน&quot;], &quot;今日運勢&quot;: [&quot;Today's Fortune&quot;, &quot;今日の運勢&quot;, &quot;오늘의 운세&quot;, &quot;Vận hôm nay&quot;, &quot;Ramalan Hari Ini&quot;, &quot;ดวงวันนี้&quot;], &quot;結婚喜慶&quot;: [&quot;結婚 Wedding&quot;, &quot;結婚&quot;, &quot;결혼&quot;, &quot;Kết hôn&quot;, &quot;Pernikahan&quot;, &quot;แต่งงาน&quot;], &quot;生肖擇日&quot;: [&quot;生肖擇日 Zodiac Dates&quot;, &quot;生肖擇日 吉日選び&quot;, &quot;生肖擇日 길일 택일&quot;, &quot;生肖擇日 Chọn ngày tốt&quot;, &quot;生肖擇日 Pilih Hari Baik&quot;, &quot;生肖擇日 เลือกวันมงคล&quot;], &quot;求籤&quot;: [&quot;求籤 Fortune Stick&quot;, &quot;おみくじ&quot;, &quot;제비뽑기&quot;, &quot;Xin xăm&quot;, &quot;Ramalan Stik&quot;, &quot;เซียมซี&quot;], &quot;格局自評&quot;: [&quot;格局自評 Home Layout&quot;, &quot;風水チェック&quot;, &quot;풍수 자가진단&quot;, &quot;Tự đánh giá phong thủy&quot;, &quot;Cek Tata Ruang&quot;, &quot;ตรวจฮวงจุ้ยบ้าน&quot;], &quot;好玩專區&quot;: [&quot;Fun Zone&quot;, &quot;お楽しみ&quot;, &quot;재미 코너&quot;, &quot;Góc vui&quot;, &quot;Zona Seru&quot;, &quot;โซนสนุก&quot;], &quot;說明支援&quot;: [&quot;Help &amp; Support&quot;, &quot;ヘルプ&quot;, &quot;도움말&quot;, &quot;Trợ giúp&quot;, &quot;Bantuan&quot;, &quot;ช่วยเหลือ&quot;], &quot;說明與支援&quot;: [&quot;Help &amp; Support&quot;, &quot;ヘルプとサポート&quot;, &quot;도움말 및 지원&quot;, &quot;Trợ giúp &amp; Hỗ trợ&quot;, &quot;Bantuan &amp; Dukungan&quot;, &quot;ช่วยเหลือและสนับสนุน&quot;], &quot;命理問答&quot;: [&quot;命理問答 Fortune Q&amp;A&quot;, &quot;占いQ&amp;A&quot;, &quot;운세 Q&amp;A&quot;, &quot;Hỏi đáp mệnh lý&quot;, &quot;Tanya Jawab Ramalan&quot;, &quot;ถามตอบดวง&quot;], &quot;本機命理問答&quot;: [&quot;On-device Fortune Q&amp;A&quot;, &quot;端末内 占いQ&amp;A&quot;, &quot;기기 내 운세 Q&amp;A&quot;, &quot;Hỏi đáp trên máy&quot;, &quot;Tanya Jawab di Perangkat&quot;, &quot;ถามตอบดวงในเครื่อง&quot;], &quot;更多功能&quot;: [&quot;More Features&quot;, &quot;その他の機能&quot;, &quot;더 많은 기능&quot;, &quot;Thêm tính năng&quot;, &quot;Fitur Lainnya&quot;, &quot;ฟีเจอร์เพิ่มเติม&quot;], &quot;←回首頁&quot;: [&quot;← Home&quot;, &quot;← ホーム&quot;, &quot;← 홈&quot;, &quot;← Trang chủ&quot;, &quot;← Beranda&quot;, &quot;← หน้าแรก&quot;], &quot;長輩大字：關&quot;: [&quot;Large Text: Off&quot;, &quot;大きな文字：オフ&quot;, &quot;큰 글자: 끄기&quot;, &quot;Chữ lớn: Tắt&quot;, &quot;Teks Besar: Mati&quot;, &quot;ตัวอักษรใหญ่: ปิด&quot;], &quot;長輩大字：開&quot;: [&quot;Large Text: On&quot;, &quot;大きな文字：オン&quot;, &quot;큰 글자: 켜기&quot;, &quot;Chữ lớn: Bật&quot;, &quot;Teks Besar: Hidup&quot;, &quot;ตัวอักษรใหญ่: เปิด&quot;], &quot;🔮 塔羅翻牌 · 免費抽三張&quot;: [&quot;🔮 Tarot · Draw 3 Free&quot;, &quot;🔮 タロット · 無料3枚&quot;, &quot;🔮 타로 · 무료 3장&quot;, &quot;🔮 Tarot · Rút 3 lá miễn phí&quot;, &quot;🔮 Tarot · Ambil 3 Gratis&quot;, &quot;🔮 ทาโรต์ · เปิด 3 ใบฟรี&quot;], &quot;八字排盤 · 看命盤五行&quot;: [&quot;八字 BaZi Chart · Five Elements&quot;, &quot;八字 四柱推命 · 五行&quot;, &quot;八字 사주 · 오행&quot;, &quot;八字 Lá số Bát Tự · Ngũ hành&quot;, &quot;八字 Bagan BaZi · Lima Elemen&quot;, &quot;八字 ผังปาจื่อ · เบญจธาตุ&quot;], &quot;載入今日干支…&quot;: [&quot;Loading today's stem-branch…&quot;, &quot;今日の干支を読み込み中…&quot;, &quot;오늘 간지 불러오는 중…&quot;, &quot;Đang tải can chi hôm nay…&quot;, &quot;Memuat stem-cabang hari ini…&quot;, &quot;กำลังโหลดก้านกิ่งวันนี้…&quot;], &quot;你好～我是占卜師&quot;: [&quot;Hi~ I'm your fortune teller&quot;, &quot;こんにちは～占い師です&quot;, &quot;안녕하세요~ 점술가입니다&quot;, &quot;Xin chào~ Tôi là thầy bói&quot;, &quot;Halo~ Saya peramal Anda&quot;, &quot;สวัสดี~ ฉันคือหมอดู&quot;], &quot;今天想問感情、財運，還是先抽一張塔羅牌看看？&quot;: [&quot;Ask about love or wealth, or draw a tarot card first?&quot;, &quot;恋愛・金運を聞きますか？まずタロットを1枚引きますか？&quot;, &quot;연애·재물운을 물어볼까요, 타로 한 장 먼저 뽑을까요?&quot;, &quot;Hỏi tình duyên, tài lộc, hay rút một lá tarot trước?&quot;, &quot;Tanya cinta atau rezeki, atau ambil satu kartu tarot dulu?&quot;, &quot;ถามเรื่องความรัก การเงิน หรือเปิดไพ่ทาโรต์ก่อนดี?&quot;], &quot;免費&quot;: [&quot;Free&quot;, &quot;無料&quot;, &quot;무료&quot;, &quot;Miễn phí&quot;, &quot;Gratis&quot;, &quot;ฟรี&quot;], &quot;第一次免費&quot;: [&quot;First time free&quot;, &quot;初回無料&quot;, &quot;첫회 무료&quot;, &quot;Lần đầu miễn phí&quot;, &quot;Pertama gratis&quot;, &quot;ครั้งแรกฟรี&quot;], &quot;不會扣款&quot;: [&quot;No charge&quot;, &quot;課金されません&quot;, &quot;결제되지 않음&quot;, &quot;Không trừ tiền&quot;, &quot;Tidak ditagih&quot;, &quot;ไม่หักเงิน&quot;], &quot;男&quot;: [&quot;Male&quot;, &quot;男性&quot;, &quot;남성&quot;, &quot;Nam&quot;, &quot;Pria&quot;, &quot;ชาย&quot;], &quot;女&quot;: [&quot;Female&quot;, &quot;女性&quot;, &quot;여성&quot;, &quot;Nữ&quot;, &quot;Wanita&quot;, &quot;หญิง&quot;], &quot;性別&quot;: [&quot;Gender&quot;, &quot;性別&quot;, &quot;성별&quot;, &quot;Giới tính&quot;, &quot;Jenis Kelamin&quot;, &quot;เพศ&quot;], &quot;出生日期（國曆）&quot;: [&quot;Birth date (solar)&quot;, &quot;生年月日（太陽暦）&quot;, &quot;생년월일 (양력)&quot;, &quot;Ngày sinh (dương lịch)&quot;, &quot;Tanggal lahir (Masehi)&quot;, &quot;วันเกิด (สุริยคติ)&quot;], &quot;出生時間&quot;: [&quot;Birth time&quot;, &quot;出生時間&quot;, &quot;출생 시간&quot;, &quot;Giờ sinh&quot;, &quot;Waktu lahir&quot;, &quot;เวลาเกิด&quot;], &quot;出生時間（時辰）&quot;: [&quot;Birth time (時辰 hour)&quot;, &quot;出生時間（時辰）&quot;, &quot;출생 시간 (時辰)&quot;, &quot;Giờ sinh (時辰)&quot;, &quot;Waktu lahir (時辰)&quot;, &quot;เวลาเกิด (時辰)&quot;], &quot;名字（可以不填）&quot;: [&quot;Name (optional)&quot;, &quot;名前（任意）&quot;, &quot;이름 (선택)&quot;, &quot;Tên (không bắt buộc)&quot;, &quot;Nama (opsional)&quot;, &quot;ชื่อ (ไม่บังคับ)&quot;], &quot;你的名字（可以不填）&quot;: [&quot;Your name (optional)&quot;, &quot;あなたの名前（任意）&quot;, &quot;이름 (선택)&quot;, &quot;Tên của bạn (không bắt buộc)&quot;, &quot;Nama Anda (opsional)&quot;, &quot;ชื่อของคุณ (ไม่บังคับ)&quot;], &quot;記住我，下次自動帶入&quot;: [&quot;Remember me, auto-fill next time&quot;, &quot;覚えて次回自動入力&quot;, &quot;기억하고 다음에 자동 입력&quot;, &quot;Ghi nhớ, lần sau tự điền&quot;, &quot;Ingat saya, isi otomatis nanti&quot;, &quot;จำฉันไว้ ครั้งหน้าเติมให้อัตโนมัติ&quot;], &quot;記住兩個人，下次自動帶入&quot;: [&quot;Remember both, auto-fill next time&quot;, &quot;2人を覚えて次回自動入力&quot;, &quot;두 사람 기억하고 자동 입력&quot;, &quot;Ghi nhớ cả hai, lần sau tự điền&quot;, &quot;Ingat keduanya, isi otomatis nanti&quot;, &quot;จำทั้งสองคน ครั้งหน้าเติมให้&quot;], &quot;記住寶寶資料，下次自動帶入&quot;: [&quot;Remember baby info, auto-fill next time&quot;, &quot;赤ちゃん情報を覚える&quot;, &quot;아기 정보 기억하기&quot;, &quot;Ghi nhớ thông tin bé&quot;, &quot;Ingat info bayi&quot;, &quot;จำข้อมูลลูกน้อย&quot;], &quot;管理命盤庫&quot;: [&quot;Manage 命盤庫 Charts&quot;, &quot;命盤庫を管理&quot;, &quot;命盤庫 관리&quot;, &quot;Quản lý 命盤庫&quot;, &quot;Kelola 命盤庫&quot;, &quot;จัดการ命盤庫&quot;], &quot;從命盤庫選人（自動帶入名字、生日、時辰、性別）&quot;: [&quot;Pick from 命盤庫 (auto-fill name, birth, hour, gender)&quot;, &quot;命盤庫から選ぶ（自動入力）&quot;, &quot;命盤庫에서 선택 (자동 입력)&quot;, &quot;Chọn từ 命盤庫 (tự điền)&quot;, &quot;Pilih dari 命盤庫 (isi otomatis)&quot;, &quot;เลือกจาก命盤庫 (เติมอัตโนมัติ)&quot;], &quot;從命盤庫選人（自動帶入生日和時辰）&quot;: [&quot;Pick from 命盤庫 (auto-fill birth &amp; hour)&quot;, &quot;命盤庫から選ぶ（自動入力）&quot;, &quot;命盤庫에서 선택 (자동 입력)&quot;, &quot;Chọn từ 命盤庫 (tự điền)&quot;, &quot;Pilih dari 命盤庫 (isi otomatis)&quot;, &quot;เลือกจาก命盤庫 (เติมอัตโนมัติ)&quot;], &quot;開始算命&quot;: [&quot;Start Reading&quot;, &quot;占い開始&quot;, &quot;운세 보기&quot;, &quot;Bắt đầu xem&quot;, &quot;Mulai Ramalan&quot;, &quot;เริ่มดูดวง&quot;], &quot;儲存到命盤庫&quot;: [&quot;Save to 命盤庫 Charts&quot;, &quot;命盤庫に保存&quot;, &quot;命盤庫에 저장&quot;, &quot;Lưu vào 命盤庫&quot;, &quot;Simpan ke 命盤庫&quot;, &quot;บันทึกลง命盤庫&quot;], &quot;八字排盤&quot;: [&quot;八字排盤 BaZi Chart&quot;, &quot;八字 四柱推命&quot;, &quot;八字 사주 명반&quot;, &quot;八字 Lá số Bát Tự&quot;, &quot;八字 Bagan BaZi&quot;, &quot;八字 ผังปาจื่อ&quot;], &quot;紫微斗數&quot;: [&quot;紫微斗數 Zi Wei Dou Shu&quot;, &quot;紫微斗数&quot;, &quot;紫微斗數 자미두수&quot;, &quot;紫微斗數 Tử Vi Đẩu Số&quot;, &quot;紫微斗數 Zi Wei Dou Shu&quot;, &quot;紫微斗數 จื่อเวยโต้วซู่&quot;], &quot;西洋星座占星&quot;: [&quot;Western Astrology&quot;, &quot;西洋占星術&quot;, &quot;서양 점성술&quot;, &quot;Chiêm tinh phương Tây&quot;, &quot;Astrologi Barat&quot;, &quot;โหราศาสตร์ตะวันตก&quot;], &quot;合八字 · 看姻緣&quot;: [&quot;合八字 BaZi Match · Love&quot;, &quot;合八字 相性・恋愛&quot;, &quot;合八字 궁합·연애&quot;, &quot;合八字 Hợp Bát Tự · Tình duyên&quot;, &quot;合八字 Kecocokan BaZi · Cinta&quot;, &quot;合八字 ดวงคู่ · ความรัก&quot;], &quot;結婚喜慶排盤&quot;: [&quot;結婚 Wedding Chart &amp; Dates&quot;, &quot;結婚 吉日選び&quot;, &quot;결혼 길일 택일&quot;, &quot;Kết hôn &amp; chọn ngày&quot;, &quot;Bagan Pernikahan &amp; Hari Baik&quot;, &quot;ผังแต่งงานและวันมงคล&quot;], &quot;水晶配對&quot;: [&quot;水晶 Crystal Match&quot;, &quot;水晶マッチング&quot;, &quot;수정 매칭&quot;, &quot;Ghép thạch anh&quot;, &quot;Kecocokan Kristal&quot;, &quot;จับคู่คริสตัล&quot;], &quot;寶寶取名&quot;: [&quot;寶寶取名 Baby Naming&quot;, &quot;赤ちゃん名付け&quot;, &quot;아기 이름 짓기&quot;, &quot;Đặt tên cho bé&quot;, &quot;Nama Bayi&quot;, &quot;ตั้งชื่อลูก&quot;], &quot;居家格局自評&quot;: [&quot;居家格局 Home Layout Check&quot;, &quot;住まいの風水チェック&quot;, &quot;집 풍수 자가진단&quot;, &quot;Tự đánh giá phong thủy nhà&quot;, &quot;Cek Tata Ruang Rumah&quot;, &quot;ตรวจฮวงจุ้ยบ้าน&quot;], &quot;生肖運勢&quot;: [&quot;生肖運勢 Zodiac Fortune&quot;, &quot;生肖 運勢&quot;, &quot;生肖 띠 운세&quot;, &quot;生肖 Vận theo tuổi&quot;, &quot;生肖 Ramalan Shio&quot;, &quot;生肖 ดวงนักษัตร&quot;], &quot;天命求籤&quot;: [&quot;天命求籤 Fortune Stick&quot;, &quot;おみくじ&quot;, &quot;제비뽑기 운세&quot;, &quot;Xin xăm&quot;, &quot;Ramalan Stik&quot;, &quot;เซียมซี&quot;], &quot;天命占卜&quot;: [&quot;天命占卜 Divination&quot;, &quot;占い&quot;, &quot;점술&quot;, &quot;Bói toán&quot;, &quot;Ramalan&quot;, &quot;การเสี่ยงทาย&quot;], &quot;命盤庫 · 一個人一筆&quot;: [&quot;命盤庫 Charts · Save birthdays&quot;, &quot;命盤庫 · 誕生日を保存&quot;, &quot;命盤庫 · 생일 저장&quot;, &quot;命盤庫 · Lưu ngày sinh&quot;, &quot;命盤庫 · Simpan tanggal lahir&quot;, &quot;命盤庫 · เก็บวันเกิด&quot;], &quot;排紫微命盤&quot;: [&quot;Cast 紫微 Zi Wei Chart&quot;, &quot;紫微命盤を作る&quot;, &quot;紫微 명반 뽑기&quot;, &quot;Lập lá số 紫微 Tử Vi&quot;, &quot;Buat Bagan 紫微 Zi Wei&quot;, &quot;ผูกดวง紫微&quot;], &quot;排我的星盤&quot;: [&quot;Cast My Birth Chart&quot;, &quot;星盤を作る&quot;, &quot;내 별자리 차트 뽑기&quot;, &quot;Lập bản đồ sao của tôi&quot;, &quot;Buat Bagan Kelahiran Saya&quot;, &quot;ผูกดวงชะตาของฉัน&quot;], &quot;合八字看姻緣&quot;: [&quot;Check 合八字 Match&quot;, &quot;合八字 相性を見る&quot;, &quot;合八字 궁합 보기&quot;, &quot;Xem 合八字 Hợp Bát Tự&quot;, &quot;Lihat Kecocokan 合八字&quot;, &quot;ดู合八字ดวงคู่&quot;], &quot;排結婚喜慶盤&quot;: [&quot;Cast Wedding Chart&quot;, &quot;結婚盤を作る&quot;, &quot;결혼 명반 뽑기&quot;, &quot;Lập lá số kết hôn&quot;, &quot;Buat Bagan Pernikahan&quot;, &quot;ผูกดวงแต่งงาน&quot;], &quot;幫寶寶取好名字&quot;: [&quot;Name My Baby&quot;, &quot;赤ちゃんの名前を決める&quot;, &quot;아기 이름 짓기&quot;, &quot;Đặt tên cho bé&quot;, &quot;Beri Nama Bayi&quot;, &quot;ตั้งชื่อลูกน้อย&quot;], &quot;幫我解這個夢&quot;: [&quot;Interpret My Dream&quot;, &quot;夢を占う&quot;, &quot;꿈 해몽하기&quot;, &quot;Giải mộng cho tôi&quot;, &quot;Tafsirkan Mimpi Saya&quot;, &quot;ทำนายฝันให้ฉัน&quot;], &quot;你夢到了什麼？&quot;: [&quot;What did you dream about?&quot;, &quot;どんな夢を見ましたか？&quot;, &quot;무슨 꿈을 꾸셨나요?&quot;, &quot;Bạn mơ thấy gì?&quot;, &quot;Anda bermimpi apa?&quot;, &quot;คุณฝันเห็นอะไร?&quot;], &quot;送出&quot;: [&quot;Send&quot;, &quot;送信&quot;, &quot;보내기&quot;, &quot;Gửi&quot;, &quot;Kirim&quot;, &quot;ส่ง&quot;], &quot;感情&quot;: [&quot;Love&quot;, &quot;恋愛&quot;, &quot;연애&quot;, &quot;Tình cảm&quot;, &quot;Cinta&quot;, &quot;ความรัก&quot;], &quot;財運&quot;: [&quot;Wealth&quot;, &quot;金運&quot;, &quot;재물운&quot;, &quot;Tài lộc&quot;, &quot;Rezeki&quot;, &quot;การเงิน&quot;], &quot;工作&quot;: [&quot;Work&quot;, &quot;仕事&quot;, &quot;직업&quot;, &quot;Công việc&quot;, &quot;Pekerjaan&quot;, &quot;งาน&quot;], &quot;尋物&quot;: [&quot;Lost Item&quot;, &quot;失くし物&quot;, &quot;잃어버린 물건&quot;, &quot;Tìm đồ thất lạc&quot;, &quot;Barang Hilang&quot;, &quot;ของหาย&quot;], &quot;塔羅抽牌&quot;: [&quot;Tarot Draw&quot;, &quot;タロットを引く&quot;, &quot;타로 뽑기&quot;, &quot;Rút Tarot&quot;, &quot;Ambil Tarot&quot;, &quot;เปิดไพ่ทาโรต์&quot;], &quot;文王卦起卦&quot;: [&quot;文王卦 Cast Oracle&quot;, &quot;文王卦を立てる&quot;, &quot;文王卦 괘 뽑기&quot;, &quot;文王卦 Lập quẻ&quot;, &quot;文王卦 Buat Ramalan&quot;, &quot;文王卦 ตั้งฉักลักษณ์&quot;], &quot;用哪一種占卜？&quot;: [&quot;Which divination?&quot;, &quot;どの占いにしますか？&quot;, &quot;어떤 점술로 할까요?&quot;, &quot;Dùng cách bói nào?&quot;, &quot;Ramalan mana?&quot;, &quot;ใช้การเสี่ยงทายแบบไหน?&quot;], &quot;你想問哪一方面？&quot;: [&quot;What do you want to ask about?&quot;, &quot;何について聞きますか？&quot;, &quot;무엇을 묻고 싶으세요?&quot;, &quot;Bạn muốn hỏi về điều gì?&quot;, &quot;Anda ingin bertanya tentang apa?&quot;, &quot;คุณอยากถามเรื่องอะไร?&quot;], &quot;洗牌，親手選三張塔羅牌&quot;: [&quot;Shuffle &amp; pick 3 tarot cards&quot;, &quot;シャッフルして3枚選ぶ&quot;, &quot;섞고 타로 3장 직접 고르기&quot;, &quot;Xáo bài, tự chọn 3 lá tarot&quot;, &quot;Kocok &amp; pilih 3 kartu tarot&quot;, &quot;สับไพ่ เลือกทาโรต์ 3 ใบเอง&quot;], &quot;換一個問題再抽&quot;: [&quot;Ask another question&quot;, &quot;別の質問でもう一度&quot;, &quot;다른 질문으로 다시 뽑기&quot;, &quot;Hỏi câu khác&quot;, &quot;Tanya pertanyaan lain&quot;, &quot;ถามคำถามอื่น&quot;], &quot;付費完整版 NT$60 · 按此開啟（測試免費，不扣款）&quot;: [&quot;Full version free during testing, no charge&quot;, &quot;完全版テスト期間無料・課金なし&quot;, &quot;완전판 테스트 기간 무료, 결제 없음&quot;, &quot;Bản đầy đủ miễn phí khi thử nghiệm, không trừ tiền&quot;, &quot;Versi lengkap gratis selama pengujian, tanpa biaya&quot;, &quot;แบบเต็มฟรีช่วงทดสอบ ไม่หักเงิน&quot;], &quot;複製占卜結果，傳給朋友&quot;: [&quot;Copy result to share&quot;, &quot;結果をコピーして共有&quot;, &quot;결과 복사해 공유&quot;, &quot;Sao chép kết quả để chia sẻ&quot;, &quot;Salin hasil untuk dibagikan&quot;, &quot;คัดลอกผลเพื่อแชร์&quot;], &quot;做成占卜圖，傳給朋友&quot;: [&quot;Make a share image&quot;, &quot;共有画像を作る&quot;, &quot;공유 이미지 만들기&quot;, &quot;Tạo ảnh chia sẻ&quot;, &quot;Buat gambar bagikan&quot;, &quot;ทำภาพแชร์&quot;], &quot;單張&quot;: [&quot;1 Card&quot;, &quot;1枚&quot;, &quot;1장&quot;, &quot;1 lá&quot;, &quot;1 Kartu&quot;, &quot;1 ใบ&quot;], &quot;三張&quot;: [&quot;3 Cards&quot;, &quot;3枚&quot;, &quot;3장&quot;, &quot;3 lá&quot;, &quot;3 Kartu&quot;, &quot;3 ใบ&quot;], &quot;你最想求什麼？&quot;: [&quot;What do you wish for most?&quot;, &quot;一番の願いは？&quot;, &quot;가장 바라는 것은?&quot;, &quot;Bạn mong cầu điều gì nhất?&quot;, &quot;Apa harapan terbesar Anda?&quot;, &quot;คุณปรารถนาอะไรมากที่สุด?&quot;], &quot;招財&quot;: [&quot;Wealth&quot;, &quot;金運&quot;, &quot;재물&quot;, &quot;Tài lộc&quot;, &quot;Rezeki&quot;, &quot;โชคลาภ&quot;], &quot;桃花姻緣&quot;: [&quot;Love &amp; Romance&quot;, &quot;恋愛・縁&quot;, &quot;연애·인연&quot;, &quot;Tình duyên&quot;, &quot;Cinta &amp; Jodoh&quot;, &quot;ความรัก&quot;], &quot;健康平安&quot;: [&quot;Health &amp; Peace&quot;, &quot;健康・平安&quot;, &quot;건강·평안&quot;, &quot;Sức khỏe &amp; bình an&quot;, &quot;Sehat &amp; Damai&quot;, &quot;สุขภาพและความสงบ&quot;], &quot;今日宜&quot;: [&quot;Good today 宜&quot;, &quot;今日の宜&quot;, &quot;오늘의 宜&quot;, &quot;Hôm nay nên 宜&quot;, &quot;Baik hari ini 宜&quot;, &quot;วันนี้ควร 宜&quot;], &quot;今日忌&quot;: [&quot;Avoid today 忌&quot;, &quot;今日の忌&quot;, &quot;오늘의 忌&quot;, &quot;Hôm nay tránh 忌&quot;, &quot;Hindari hari ini 忌&quot;, &quot;วันนี้เลี่ยง 忌&quot;], &quot;要挑哪一種日子？&quot;: [&quot;What kind of day?&quot;, &quot;どんな日を選びますか？&quot;, &quot;어떤 날을 고를까요?&quot;, &quot;Chọn ngày cho việc gì?&quot;, &quot;Hari untuk apa?&quot;, &quot;เลือกวันสำหรับอะไร?&quot;], &quot;結婚訂婚&quot;: [&quot;Wedding / Engagement&quot;, &quot;結婚・婚約&quot;, &quot;결혼·약혼&quot;, &quot;Kết hôn / Đính hôn&quot;, &quot;Pernikahan / Tunangan&quot;, &quot;แต่งงาน / หมั้น&quot;], &quot;搬家入厝&quot;: [&quot;Moving House&quot;, &quot;引っ越し&quot;, &quot;이사&quot;, &quot;Chuyển nhà&quot;, &quot;Pindah Rumah&quot;, &quot;ย้ายบ้าน&quot;], &quot;開幕開店&quot;: [&quot;Opening a Shop&quot;, &quot;開店&quot;, &quot;개업&quot;, &quot;Khai trương&quot;, &quot;Buka Toko&quot;, &quot;เปิดร้าน&quot;], &quot;簽約談生意&quot;: [&quot;Signing / Business&quot;, &quot;契約・商談&quot;, &quot;계약·사업&quot;, &quot;Ký kết / Kinh doanh&quot;, &quot;Kontrak / Bisnis&quot;, &quot;เซ็นสัญญา / ธุรกิจ&quot;], &quot;表白約會&quot;: [&quot;Confession / Date&quot;, &quot;告白・デート&quot;, &quot;고백·데이트&quot;, &quot;Tỏ tình / Hẹn hò&quot;, &quot;Pengakuan / Kencan&quot;, &quot;สารภาพรัก / เดท&quot;], &quot;你的生肖&quot;: [&quot;Your 生肖 zodiac sign&quot;, &quot;あなたの生肖&quot;, &quot;내 生肖 띠&quot;, &quot;生肖 Tuổi của bạn&quot;, &quot;生肖 Shio Anda&quot;, &quot;生肖 นักษัตรของคุณ&quot;], &quot;挑最近的吉日&quot;: [&quot;Find upcoming lucky days&quot;, &quot;近い吉日を探す&quot;, &quot;가까운 길일 찾기&quot;, &quot;Tìm ngày tốt sắp tới&quot;, &quot;Cari hari baik terdekat&quot;, &quot;หาวันมงคลใกล้ๆ&quot;], &quot;搖籤求天命&quot;: [&quot;Shake the fortune stick&quot;, &quot;おみくじを振る&quot;, &quot;제비 흔들기&quot;, &quot;Lắc ống xăm&quot;, &quot;Goyang stik ramalan&quot;, &quot;เขย่าเซียมซี&quot;], &quot;常見疑問，先看這裡&quot;: [&quot;FAQ — start here&quot;, &quot;よくある質問&quot;, &quot;자주 묻는 질문&quot;, &quot;Câu hỏi thường gặp&quot;, &quot;Pertanyaan Umum&quot;, &quot;คำถามที่พบบ่อย&quot;], &quot;隱私與你的資料&quot;: [&quot;Privacy &amp; Your Data&quot;, &quot;プライバシーとデータ&quot;, &quot;개인정보와 데이터&quot;, &quot;Quyền riêng tư &amp; dữ liệu&quot;, &quot;Privasi &amp; Data Anda&quot;, &quot;ความเป็นส่วนตัวและข้อมูล&quot;], &quot;刪除這支手機裡的命盤庫資料&quot;: [&quot;Delete 命盤庫 data on this phone&quot;, &quot;この端末の命盤庫データを削除&quot;, &quot;이 기기의 命盤庫 데이터 삭제&quot;, &quot;Xóa dữ liệu 命盤庫 trên máy này&quot;, &quot;Hapus data 命盤庫 di ponsel ini&quot;, &quot;ลบข้อมูล命盤庫ในเครื่องนี้&quot;], &quot;傳給朋友&quot;: [&quot;Share with friends&quot;, &quot;友達に送る&quot;, &quot;친구에게 보내기&quot;, &quot;Gửi cho bạn bè&quot;, &quot;Kirim ke teman&quot;, &quot;ส่งให้เพื่อน&quot;], &quot;存到手機&quot;: [&quot;Save to phone&quot;, &quot;端末に保存&quot;, &quot;기기에 저장&quot;, &quot;Lưu vào máy&quot;, &quot;Simpan ke ponsel&quot;, &quot;บันทึกลงเครื่อง&quot;], &quot;關閉，回去看運勢&quot;: [&quot;Close, back to fortune&quot;, &quot;閉じて運勢に戻る&quot;, &quot;닫고 운세로 돌아가기&quot;, &quot;Đóng, quay lại xem vận&quot;, &quot;Tutup, kembali ke ramalan&quot;, &quot;ปิด กลับไปดูดวง&quot;], &quot;你的好運圖做好了&quot;: [&quot;Your lucky image is ready&quot;, &quot;幸運画像ができました&quot;, &quot;행운 이미지가 완성됐어요&quot;, &quot;Ảnh may mắn đã xong&quot;, &quot;Gambar keberuntungan siap&quot;, &quot;ภาพโชคดีเสร็จแล้ว&quot;], &quot;點一個進去用，用完按「←回首頁」回來。&quot;: [&quot;Tap one to open; tap ← Home to return.&quot;, &quot;タップして開き、←ホームで戻ります。&quot;, &quot;눌러서 열고 ← 홈으로 돌아오세요.&quot;, &quot;Chạm để mở; chạm ← Trang chủ để quay lại.&quot;, &quot;Ketuk untuk membuka; ketuk ← Beranda untuk kembali.&quot;, &quot;แตะเพื่อเปิด แตะ ← หน้าแรกเพื่อกลับ&quot;], &quot;更多 ▾&quot;: [&quot;More ▾&quot;, &quot;もっと ▾&quot;, &quot;더보기 ▾&quot;, &quot;Thêm ▾&quot;, &quot;Lainnya ▾&quot;, &quot;เพิ่มเติม ▾&quot;], &quot;🔮 塔羅占卜&quot;: [&quot;🔮 Tarot Reading&quot;, &quot;🔮 タロット占い&quot;, &quot;🔮 타로 점술&quot;, &quot;🔮 Bói Tarot&quot;, &quot;🔮 Ramalan Tarot&quot;, &quot;🔮 ดูดวงทาโรต์&quot;], &quot;擇日吉日&quot;: [&quot;擇日吉日 Lucky Days&quot;, &quot;擇日吉日 吉日&quot;, &quot;擇日吉日 길일&quot;, &quot;擇日吉日 Ngày tốt&quot;, &quot;擇日吉日 Hari Baik&quot;, &quot;擇日吉日 วันมงคล&quot;], &quot;本機預覽&quot;: [&quot;On-device preview&quot;, &quot;端末内プレビュー&quot;, &quot;기기 내 미리보기&quot;, &quot;Xem trước trên máy&quot;, &quot;Pratinjau di perangkat&quot;, &quot;ตัวอย่างในเครื่อง&quot;], &quot;本App籤詩、娛樂參考&quot;: [&quot;Original poems, for entertainment&quot;, &quot;オリジナル籤詩・娯楽参考&quot;, &quot;자체 제작籤詩·오락 참고&quot;, &quot;Thơ xăm gốc, giải trí tham khảo&quot;, &quot;Puisi asli, hiburan&quot;, &quot;บทเซียมซีต้นฉบับ เพื่อความบันเทิง&quot;], &quot;娛樂參考、不保證&quot;: [&quot;For entertainment, no guarantee&quot;, &quot;娯楽参考・保証なし&quot;, &quot;오락 참고·보장 없음&quot;, &quot;Giải trí tham khảo, không bảo đảm&quot;, &quot;Hiburan, tanpa jaminan&quot;, &quot;เพื่อความบันเทิง ไม่รับประกัน&quot;], &quot;新人一&quot;: [&quot;Partner 1&quot;, &quot;新郎新婦1&quot;, &quot;신랑신부 1&quot;, &quot;Người thứ nhất&quot;, &quot;Pasangan 1&quot;, &quot;คู่ที่ 1&quot;], &quot;新人二&quot;: [&quot;Partner 2&quot;, &quot;新郎新婦2&quot;, &quot;신랑신부 2&quot;, &quot;Người thứ hai&quot;, &quot;Pasangan 2&quot;, &quot;คู่ที่ 2&quot;], &quot;你&quot;: [&quot;You&quot;, &quot;あなた&quot;, &quot;나&quot;, &quot;Bạn&quot;, &quot;Anda&quot;, &quot;คุณ&quot;], &quot;對方&quot;: [&quot;Partner&quot;, &quot;相手&quot;, &quot;상대&quot;, &quot;Đối phương&quot;, &quot;Pasangan&quot;, &quot;อีกฝ่าย&quot;], &quot;寶寶是&quot;: [&quot;Baby is&quot;, &quot;赤ちゃんは&quot;, &quot;아기는&quot;, &quot;Bé là&quot;, &quot;Bayi&quot;, &quot;ลูกน้อยเป็น&quot;], &quot;男寶&quot;: [&quot;Boy&quot;, &quot;男の子&quot;, &quot;남자아기&quot;, &quot;Bé trai&quot;, &quot;Bayi laki-laki&quot;, &quot;เด็กชาย&quot;], &quot;女寶&quot;: [&quot;Girl&quot;, &quot;女の子&quot;, &quot;여자아기&quot;, &quot;Bé gái&quot;, &quot;Bayi perempuan&quot;, &quot;เด็กหญิง&quot;], &quot;還不知道&quot;: [&quot;Not sure yet&quot;, &quot;まだ分からない&quot;, &quot;아직 몰라요&quot;, &quot;Chưa biết&quot;, &quot;Belum tahu&quot;, &quot;ยังไม่รู้&quot;], &quot;寶寶姓氏&quot;: [&quot;Baby's surname&quot;, &quot;赤ちゃんの姓&quot;, &quot;아기 성씨&quot;, &quot;Họ của bé&quot;, &quot;Marga bayi&quot;, &quot;นามสกุลลูก&quot;], &quot;完整姓名&quot;: [&quot;Full name&quot;, &quot;フルネーム&quot;, &quot;전체 이름&quot;, &quot;Họ tên đầy đủ&quot;, &quot;Nama lengkap&quot;, &quot;ชื่อเต็ม&quot;], &quot;查五格三才&quot;: [&quot;Check 五格三才 Name Grids&quot;, &quot;五格三才を調べる&quot;, &quot;五格三才 확인&quot;, &quot;Xem 五格三才&quot;, &quot;Cek 五格三才&quot;, &quot;ตรวจ五格三才&quot;], &quot;已有名字？查姓名學&quot;: [&quot;Have a name? Check it&quot;, &quot;名前がある？姓名判断&quot;, &quot;이름이 있나요? 성명학 확인&quot;, &quot;Đã có tên? Kiểm tra&quot;, &quot;Sudah ada nama? Periksa&quot;, &quot;มีชื่อแล้ว? ตรวจชื่อ&quot;], &quot;選一個方向&quot;: [&quot;Pick a direction&quot;, &quot;方向を選ぶ&quot;, &quot;방향 선택&quot;, &quot;Chọn một hướng&quot;, &quot;Pilih arah&quot;, &quot;เลือกทิศ&quot;], &quot;東&quot;: [&quot;East 東&quot;, &quot;東&quot;, &quot;동 東&quot;, &quot;Đông 東&quot;, &quot;Timur 東&quot;, &quot;ตะวันออก 東&quot;], &quot;西&quot;: [&quot;West 西&quot;, &quot;西&quot;, &quot;서 西&quot;, &quot;Tây 西&quot;, &quot;Barat 西&quot;, &quot;ตะวันตก 西&quot;], &quot;南&quot;: [&quot;South 南&quot;, &quot;南&quot;, &quot;남 南&quot;, &quot;Nam 南&quot;, &quot;Selatan 南&quot;, &quot;ใต้ 南&quot;], &quot;北&quot;: [&quot;North 北&quot;, &quot;北&quot;, &quot;북 北&quot;, &quot;Bắc 北&quot;, &quot;Utara 北&quot;, &quot;เหนือ 北&quot;], &quot;東北&quot;: [&quot;Northeast 東北&quot;, &quot;北東&quot;, &quot;북동 東北&quot;, &quot;Đông Bắc 東北&quot;, &quot;Timur Laut 東北&quot;, &quot;ตะวันออกเฉียงเหนือ 東北&quot;], &quot;東南&quot;: [&quot;Southeast 東南&quot;, &quot;南東&quot;, &quot;남동 東南&quot;, &quot;Đông Nam 東南&quot;, &quot;Tenggara 東南&quot;, &quot;ตะวันออกเฉียงใต้ 東南&quot;], &quot;西南&quot;: [&quot;Southwest 西南&quot;, &quot;南西&quot;, &quot;남서 西南&quot;, &quot;Tây Nam 西南&quot;, &quot;Barat Daya 西南&quot;, &quot;ตะวันตกเฉียงใต้ 西南&quot;], &quot;西北&quot;: [&quot;Northwest 西北&quot;, &quot;北西&quot;, &quot;북서 西北&quot;, &quot;Tây Bắc 西北&quot;, &quot;Barat Laut 西北&quot;, &quot;ตะวันตกเฉียงเหนือ 西北&quot;], &quot;大門&quot;: [&quot;Front door&quot;, &quot;玄関ドア&quot;, &quot;현관문&quot;, &quot;Cửa chính&quot;, &quot;Pintu depan&quot;, &quot;ประตูหน้า&quot;], &quot;朝向&quot;: [&quot;Facing&quot;, &quot;向き&quot;, &quot;방향&quot;, &quot;Hướng&quot;, &quot;Menghadap&quot;, &quot;หันไปทาง&quot;], &quot;用這個人算&quot;: [&quot;Use this person&quot;, &quot;この人で占う&quot;, &quot;이 사람으로 보기&quot;, &quot;Dùng người này&quot;, &quot;Pakai orang ini&quot;, &quot;ใช้คนนี้ดูดวง&quot;], &quot;刪除&quot;: [&quot;Delete&quot;, &quot;削除&quot;, &quot;삭제&quot;, &quot;Xóa&quot;, &quot;Hapus&quot;, &quot;ลบ&quot;], &quot;取消&quot;: [&quot;Cancel&quot;, &quot;キャンセル&quot;, &quot;취소&quot;, &quot;Hủy&quot;, &quot;Batal&quot;, &quot;ยกเลิก&quot;], &quot;確定&quot;: [&quot;OK&quot;, &quot;確定&quot;, &quot;확인&quot;, &quot;Xác nhận&quot;, &quot;OK&quot;, &quot;ตกลง&quot;], &quot;關閉&quot;: [&quot;Close&quot;, &quot;閉じる&quot;, &quot;닫기&quot;, &quot;Đóng&quot;, &quot;Tutup&quot;, &quot;ปิด&quot;], &quot;複製&quot;: [&quot;Copy&quot;, &quot;コピー&quot;, &quot;복사&quot;, &quot;Sao chép&quot;, &quot;Salin&quot;, &quot;คัดลอก&quot;], &quot;儲存&quot;: [&quot;Save&quot;, &quot;保存&quot;, &quot;저장&quot;, &quot;Lưu&quot;, &quot;Simpan&quot;, &quot;บันทึก&quot;], &quot;新增&quot;: [&quot;Add&quot;, &quot;追加&quot;, &quot;추가&quot;, &quot;Thêm&quot;, &quot;Tambah&quot;, &quot;เพิ่ม&quot;], &quot;＋ 新增一個人&quot;: [&quot;＋ Add a person&quot;, &quot;＋ 人を追加&quot;, &quot;＋ 사람 추가&quot;, &quot;＋ Thêm người&quot;, &quot;＋ Tambah orang&quot;, &quot;＋ เพิ่มคน&quot;], &quot;新增一個人&quot;: [&quot;Add a person&quot;, &quot;人を追加&quot;, &quot;사람 추가&quot;, &quot;Thêm người&quot;, &quot;Tambah orang&quot;, &quot;เพิ่มคน&quot;], &quot;存進命盤庫&quot;: [&quot;Save to 命盤庫&quot;, &quot;命盤庫に保存&quot;, &quot;命盤庫에 저장&quot;, &quot;Lưu vào 命盤庫&quot;, &quot;Simpan ke 命盤庫&quot;, &quot;บันทึกลง命盤庫&quot;], &quot;先不新增了&quot;: [&quot;Not now&quot;, &quot;今は追加しない&quot;, &quot;지금은 추가 안 함&quot;, &quot;Để sau&quot;, &quot;Nanti saja&quot;, &quot;ไว้ก่อน&quot;], &quot;匯出備份（下載檔案）&quot;: [&quot;Export backup (download)&quot;, &quot;バックアップ書き出し&quot;, &quot;백업 내보내기&quot;, &quot;Xuất bản sao lưu&quot;, &quot;Ekspor cadangan&quot;, &quot;ส่งออกข้อมูลสำรอง&quot;], &quot;匯入備份（換手機用）&quot;: [&quot;Import backup (new phone)&quot;, &quot;バックアップ読み込み&quot;, &quot;백업 가져오기&quot;, &quot;Nhập bản sao lưu&quot;, &quot;Impor cadangan&quot;, &quot;นำเข้าข้อมูลสำรอง&quot;], &quot;例如：媽媽&quot;: [&quot;e.g. Mom&quot;, &quot;例：お母さん&quot;, &quot;예: 엄마&quot;, &quot;Ví dụ: Mẹ&quot;, &quot;cth: Ibu&quot;, &quot;เช่น: แม่&quot;], &quot;例如：我自己&quot;: [&quot;e.g. Myself&quot;, &quot;例：自分&quot;, &quot;예: 나 자신&quot;, &quot;Ví dụ: Tôi&quot;, &quot;cth: Saya sendiri&quot;, &quot;เช่น: ตัวฉันเอง&quot;], &quot;例如：阿明&quot;: [&quot;e.g. Alex&quot;, &quot;例：太郎&quot;, &quot;예: 민준&quot;, &quot;Ví dụ: Minh&quot;, &quot;cth: Budi&quot;, &quot;เช่น: สมชาย&quot;], &quot;例如：小美&quot;: [&quot;e.g. Amy&quot;, &quot;例：花子&quot;, &quot;예: 서연&quot;, &quot;Ví dụ: Mai&quot;, &quot;cth: Sari&quot;, &quot;เช่น: สมหญิง&quot;], &quot;打字問師傅…例如：我今年會賺錢嗎&quot;: [&quot;Ask the master… e.g. Will I earn money this year?&quot;, &quot;質問を入力…例：今年お金は入りますか&quot;, &quot;질문 입력…예: 올해 돈을 벌까요?&quot;, &quot;Hỏi thầy… Ví dụ: Năm nay tôi có kiếm được tiền không?&quot;, &quot;Tanya master… cth: Apakah saya dapat rezeki tahun ini?&quot;, &quot;ถามอาจารย์… เช่น ปีนี้ฉันจะได้เงินไหม&quot;], &quot;例如：我跟他還有機會嗎？／我的鑰匙不見了，找得到嗎？&quot;: [&quot;e.g. Do we still have a chance? / I lost my keys, will I find them?&quot;, &quot;例：彼とまだチャンスある？／鍵をなくした、見つかる？&quot;, &quot;예: 그와 아직 기회가 있을까요? / 열쇠를 잃어버렸는데 찾을 수 있을까요?&quot;, &quot;Ví dụ: Tôi và anh ấy còn cơ hội không? / Tôi mất chìa khóa, tìm được không?&quot;, &quot;cth: Apakah kami masih ada kesempatan? / Kunci saya hilang, ketemu tidak?&quot;, &quot;เช่น ฉันกับเขายังมีโอกาสไหม / กุญแจหาย จะหาเจอไหม&quot;], &quot;例如：夢到下雨／夢到牙齒掉了&quot;: [&quot;e.g. Dreamed of rain / teeth falling out&quot;, &quot;例：雨の夢／歯が抜ける夢&quot;, &quot;예: 비 오는 꿈 / 이가 빠지는 꿈&quot;, &quot;Ví dụ: Mơ thấy mưa / rụng răng&quot;, &quot;cth: Mimpi hujan / gigi copot&quot;, &quot;เช่น ฝันเห็นฝน / ฟันหลุด&quot;], &quot;例如：陳小明（簡體、空格也可以）&quot;: [&quot;e.g. Chen Xiaoming&quot;, &quot;例：陳小明&quot;, &quot;예: 김민준&quot;, &quot;Ví dụ: Trần Văn Minh&quot;, &quot;cth: Budi Santoso&quot;, &quot;เช่น: สมชาย ใจดี&quot;], &quot;命盤術語保留中文，旁邊附翻譯；長篇解讀目前以中文為主。&quot;: [&quot;Chart terms keep Chinese with translations; long readings are mainly in Chinese for now.&quot;, &quot;命盤用語は中国語＋翻訳、長い解釈は現在中国語中心です。&quot;, &quot;명반 용어는 중국어+번역, 긴 해석은 현재 중국어 위주입니다.&quot;, &quot;Thuật ngữ lá số giữ tiếng Trung kèm dịch; bài luận dài hiện chủ yếu tiếng Trung.&quot;, &quot;Istilah bagan tetap Mandarin + terjemahan; bacaan panjang saat ini terutama Mandarin.&quot;, &quot;ศัพท์ดวงคงภาษาจีนพร้อมคำแปล บทอ่านยาวยังเป็นภาษาจีนเป็นหลัก&quot;], &quot;符文桌布&quot;: [&quot;符文桌布 Talisman Wallpaper&quot;, &quot;符文桌布 お守り壁紙&quot;, &quot;符文桌布 부적 배경화면&quot;, &quot;符文桌布 Hình nền bùa bình an&quot;, &quot;符文桌布 Wallpaper Jimat&quot;, &quot;符文桌布 วอลเปเปอร์ยันต์&quot;], &quot;保平安符文桌布&quot;: [&quot;保平安符文桌布 Peace Talisman Wallpaper&quot;, &quot;保平安符文桌布 お守り壁紙&quot;, &quot;保平安符文桌布 부적 배경화면&quot;, &quot;保平安符文桌布 Hình nền bùa bình an&quot;, &quot;保平安符文桌布 Wallpaper Jimat Damai&quot;, &quot;保平安符文桌布 วอลเปเปอร์ยันต์คุ้มครอง&quot;], &quot;下載桌布（免費）&quot;: [&quot;Download Wallpaper (Free)&quot;, &quot;壁紙をダウンロード（無料）&quot;, &quot;배경화면 다운로드 (무료)&quot;, &quot;Tải hình nền (miễn phí)&quot;, &quot;Unduh Wallpaper (Gratis)&quot;, &quot;ดาวน์โหลดวอลเปเปอร์ (ฟรี)&quot;]};
   var PHRASES={&quot;完整版測試期間免費看&quot;: [&quot;Full version free during testing&quot;, &quot;完全版テスト期間無料&quot;, &quot;완전판 테스트 기간 무료&quot;, &quot;Bản đầy đủ miễn phí khi thử nghiệm&quot;, &quot;Versi lengkap gratis selama pengujian&quot;, &quot;แบบเต็มฟรีช่วงทดสอบ&quot;], &quot;不會扣款&quot;: [&quot;no charge&quot;, &quot;課金されません&quot;, &quot;결제되지 않음&quot;, &quot;không trừ tiền&quot;, &quot;tidak ditagih&quot;, &quot;ไม่หักเงิน&quot;], &quot;娛樂參考&quot;: [&quot;for entertainment&quot;, &quot;娯楽参考&quot;, &quot;오락 참고&quot;, &quot;giải trí tham khảo&quot;, &quot;hiburan&quot;, &quot;เพื่อความบันเทิง&quot;], &quot;不保證結果&quot;: [&quot;no guaranteed result&quot;, &quot;結果は保証しません&quot;, &quot;결과를 보장하지 않음&quot;, &quot;không bảo đảm kết quả&quot;, &quot;tanpa jaminan hasil&quot;, &quot;ไม่รับประกันผล&quot;], &quot;免費&quot;: [&quot;Free&quot;, &quot;無料&quot;, &quot;무료&quot;, &quot;Miễn phí&quot;, &quot;Gratis&quot;, &quot;ฟรี&quot;], &quot;今日&quot;: [&quot;Today&quot;, &quot;今日&quot;, &quot;오늘&quot;, &quot;Hôm nay&quot;, &quot;Hari ini&quot;, &quot;วันนี้&quot;], &quot;週一&quot;: [&quot;Mon&quot;, &quot;月曜&quot;, &quot;월요일&quot;, &quot;Thứ Hai&quot;, &quot;Senin&quot;, &quot;วันจันทร์&quot;], &quot;週二&quot;: [&quot;Tue&quot;, &quot;火曜&quot;, &quot;화요일&quot;, &quot;Thứ Ba&quot;, &quot;Selasa&quot;, &quot;วันอังคาร&quot;], &quot;週三&quot;: [&quot;Wed&quot;, &quot;水曜&quot;, &quot;수요일&quot;, &quot;Thứ Tư&quot;, &quot;Rabu&quot;, &quot;วันพุธ&quot;], &quot;週四&quot;: [&quot;Thu&quot;, &quot;木曜&quot;, &quot;목요일&quot;, &quot;Thứ Năm&quot;, &quot;Kamis&quot;, &quot;วันพฤหัสบดี&quot;], &quot;週五&quot;: [&quot;Fri&quot;, &quot;金曜&quot;, &quot;금요일&quot;, &quot;Thứ Sáu&quot;, &quot;Jumat&quot;, &quot;วันศุกร์&quot;], &quot;週六&quot;: [&quot;Sat&quot;, &quot;土曜&quot;, &quot;토요일&quot;, &quot;Thứ Bảy&quot;, &quot;Sabtu&quot;, &quot;วันเสาร์&quot;], &quot;週日&quot;: [&quot;Sun&quot;, &quot;日曜&quot;, &quot;일요일&quot;, &quot;Chủ Nhật&quot;, &quot;Minggu&quot;, &quot;วันอาทิตย์&quot;]};
   var phraseKeys=Object.keys(PHRASES).sort(function(a,b){return b.length-a.length;});
   var cur=&quot;zh-Hant&quot;;
@@ -12042,11 +12230,11 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>紫微斗數：</b>照通行安星訣定命宮身宮、五行局、十四主星與生年四化；星曜亮度、雜曜與四化取法各流派略有出入，這裡用通行表並在盤上標示。</li>
         <li><b>文王卦：</b>照京房八宮、納甲、六親、六神、世應排盤，解卦方向參考《增刪卜易》重用神旺衰與動爻的思路簡化呈現，不取代逐爻原典斷法。</li>
         <li><b>塔羅：</b>78 張正逆位與牌陣位置照通行牌義方向；小牌解讀依花色與數字方向簡化，完整牌義請再對照正式牌書。</li>
-        <li><b>姓名學：</b>康熙筆畫五格三才，81 數理超過 81 減 80 查（如 82 查 2）；筆畫與吉凶各家字庫略有差異。</li>
+        <li><b>姓名學：</b>首頁「姓名學」算現有姓名，康熙筆畫五格逐格判語、81 數理名稱與判語（超過 81 減 80 查，如 82 查 2）、三才配置、姓名五行；填出生日期再看喜用神配合與生肖喜忌字根（民俗參考）。「取名」是幫寶寶或改名挑新名字。筆畫與吉凶各家字庫略有差異，罕用字可手動填筆畫。</li>
         <li><b>星座：</b>太陽月亮上升與行星位置用天文近似公式，靠近星座交界時請以專業星曆為準。</li>
         <li>全部解讀都是民俗文化與娛樂參考、傾向與時間窗參考，<b>不保證</b>結果，不取代醫療、法律與投資專業意見。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.17</b> · 2026-12-31（建置 v1.1.17）</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.18</b> · 2026-12-31（建置 v1.1.18）</p>
     </div>
   </section>
 
@@ -12062,7 +12250,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>下載與分享：</b>八字、紫微、合婚可下載PDF（列印視窗選「另存為PDF」，本機產生）；LINE分享只帶結論與官網連結，不自動帶出生年月日。</li>
         <li><b>先講清楚：</b>真 AI 聊天、會員帳號、雲端備份、管理後台、付費驗證都是規劃中、未推出；目前是本機規則式問答。未來完整版規劃一次性參考 NT$60、不用訂閱。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.17</b> · 2026-12-31（建置 v1.1.17）</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.18</b> · 2026-12-31（建置 v1.1.18）</p>
     </div>
   </section>
 
@@ -12171,10 +12359,10 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
       <li><b>離線：</b>網站第一次打開需網路，載入後主要排盤在本機計算；關閉後離線重開看瀏覽器快取、不保證。App 本機功能可離線使用，分享與寄信仍需網路。</li>
       <li><b>解讀：</b>照傳統命理規則排盤、白話講傾向與時間窗；民俗文化與娛樂參考，不保證準確或改運，不取代醫療、法律與投資專業意見。</li>
       <li><b>支援：</b><a href="#feedback">建議事項／修改事項／問題回報</a> · <a href="mailto:n0928191276@gmail.com">寄 Email 給作者</a> · <a href="https://www.facebook.com/profile.php?id=61597921484209" target="_blank" rel="noopener">FB 粉專</a>。請不要傳身分證字號、銀行帳號、密碼或驗證碼。</li>
-      <li><b>版本：</b>網站版本 v1.1.17 · 2026-12-31（建置 v1.1.17）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
+      <li><b>版本：</b>網站版本 v1.1.18 · 2026-12-31（建置 v1.1.18）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
     </ul>
   </div>
-  <p>© 2026 Musi天命AI · 網站版本 v1.1.17 · 2026-12-31</p>
+  <p>© 2026 Musi天命AI · 網站版本 v1.1.18 · 2026-12-31</p>
 </footer>
 
 <script>
