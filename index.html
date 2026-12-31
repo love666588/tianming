@@ -202,7 +202,7 @@
   .shared-birth p{color:var(--muted);font-size:.94rem;margin:0 0 12px}
   .shared-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .shared-grid label{font-weight:800;font-size:.92rem;display:block}
-  .shared-grid input,.shared-grid select{width:100%;box-sizing:border-box;margin-top:4px;min-height:50px;border:1.5px solid rgba(124,63,160,.35);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px}
+  .shared-grid input,.shared-grid select{width:100%;box-sizing:border-box;margin-top:4px;min-height:44px;border:1.5px solid rgba(124,63,160,.35);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px}
   .shared-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
   .shared-actions .btn{flex:1 1 200px;border:0;cursor:pointer;font-family:inherit;text-align:center}
   .shared-clear{background:#fff;color:#8c211a;border:1.5px solid rgba(198,40,40,.45)!important}
@@ -837,7 +837,7 @@
   .media-item .del{position:absolute;top:6px;right:6px;width:40px;height:40px;min-height:40px;border:none;border-radius:50%;background:rgba(10,8,35,.72);color:#fff;font-size:19px;font-weight:900;line-height:1}
   .media-empty{margin-top:14px;border:1.5px dashed var(--line);border-radius:16px;padding:20px 16px;text-align:center;color:var(--muted);font-size:15.5px}
   .pick{display:flex;flex-wrap:wrap;gap:8px}
-  .pick button{min-height:50px;border:1.5px solid var(--line);background:var(--card2);color:var(--muted);border-radius:999px;padding:9px 18px;font-size:16.5px;font-weight:700}
+  .pick button{min-height:44px;border:1.5px solid var(--line);background:var(--card2);color:var(--muted);border-radius:999px;padding:9px 18px;font-size:16.5px;font-weight:700}
   .pick button.on{background:var(--accent);border-color:var(--accent);color:#fff}
   @media (prefers-color-scheme: dark){.pick button.on{color:#171238}}
   .pick button:active{transform:scale(.97)}
@@ -1325,7 +1325,7 @@
   @media (prefers-color-scheme: dark){.profile-badge.me{color:#2a0d0a}}
   .profile-meta{color:var(--muted);font-size:15px}
   .profile-btns{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin-top:14px}
-  .profile-btns button{min-height:50px;border-radius:12px;padding:9px 4px;font-size:15.5px;font-weight:900;
+  .profile-btns button{min-height:44px;border-radius:12px;padding:9px 4px;font-size:15.5px;font-weight:900;
     border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
   .profile-btns button.use{border:none;color:#2a1e05;background:linear-gradient(180deg,#f3d67e,#d9a92e)}
   .profile-btns button.del{color:var(--red)}
@@ -1378,7 +1378,7 @@
     background:linear-gradient(180deg,#f3d67e,#d9a92e);color:#2a1e05;font-size:34px;font-weight:900;line-height:1;
     box-shadow:0 6px 16px rgba(201,151,28,.4)}
   .profile-add-round:active{transform:scale(.95)}
-  .profile-sort{min-height:50px;border-radius:999px;border:1.5px solid var(--gold2);background:transparent;
+  .profile-sort{min-height:44px;border-radius:999px;border:1.5px solid var(--gold2);background:transparent;
     color:var(--gold);padding:9px 16px;font-size:15.5px;font-weight:900;white-space:nowrap;cursor:pointer}
   .person .profile-pick{margin-top:12px;padding:10px}
   .person .profile-pick-row{grid-template-columns:1fr}
@@ -1526,8 +1526,19 @@
   @media (max-width:560px){.flip-row.count-5,.flip-row.count-10{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .tarot-slots.many{grid-template-columns:repeat(5,minmax(0,1fr));max-width:640px}
   @media (max-width:560px){.tarot-slots.many{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  .manual-gua{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-  @media (max-width:560px){.manual-gua{grid-template-columns:repeat(2,1fr)}}
+  .manual-gua{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .mg-row{display:grid;grid-template-columns:88px 1fr;gap:8px;align-items:center;background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:8px}
+  .mg-row.next{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+  .mg-lab b{display:block;font-size:17px;line-height:1.25}
+  .mg-lab small{display:block;color:var(--muted);font-size:12px;font-weight:700;line-height:1.35}
+  .mg-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .mg-opts button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-size:15px;font-weight:800;padding:8px 2px;line-height:1.25;min-height:44px;cursor:pointer}
+  .mg-opts button small{display:block;white-space:nowrap;font-size:11px;color:var(--muted);font-weight:700}
+  .mg-opts button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .mg-opts button.on small{color:#fff}
+  .mg-hidden{display:none}
+  .mg-preview{margin:10px 0 0;font-weight:800}
+  @media (max-width:560px){.mg-row{grid-template-columns:74px 1fr;padding:7px}.mg-opts{gap:5px}.mg-opts button{font-size:14px;padding:7px 1px}}
   .dream-log{margin-top:14px}
   .dream-log li{margin:6px 0;color:var(--muted)}
 
@@ -1571,7 +1582,7 @@
   .match-records{margin-top:18px;border:1.5px solid var(--line);border-radius:18px;padding:14px;background:var(--card2)}
   .match-records h3{margin:0 0 4px}
   .match-records .sub{margin:0 0 10px}
-  .match-records input[type=&quot;text&quot;],.match-records input[type=&quot;search&quot;]{width:100%;box-sizing:border-box;min-height:50px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;margin:4px 0}
+  .match-records input[type=&quot;text&quot;],.match-records input[type=&quot;search&quot;]{width:100%;box-sizing:border-box;min-height:44px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;margin:4px 0}
   .match-record-list{margin-top:10px;display:grid;gap:8px}
   .match-record{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);overflow-wrap:anywhere}
   .match-record b{color:var(--gold)}
@@ -2726,12 +2737,13 @@
     <div id=&quot;gua-manual-wrap&quot; style=&quot;display:none&quot;>
       <label class=&quot;f&quot; for=&quot;gua-cast-mode&quot;>文王卦起卦方式</label>
       <select id=&quot;gua-cast-mode&quot;>
-        <option value=&quot;coin&quot; selected>三枚銅錢搖卦（App 擲）</option>
-        <option value=&quot;manual&quot;>手動起卦（自己擲銅錢，逐爻填）</option>
+        <option value=&quot;coin&quot; selected>手機幫我擲銅錢（不用自己擲）</option>
+        <option value=&quot;manual&quot;>手動輸入（自己擲銅錢）</option>
       </select>
       <div id=&quot;gua-manual&quot; style=&quot;display:none&quot;>
-        <p class=&quot;sub&quot; style=&quot;margin:8px 0 0&quot;>自己擲三枚銅錢六次，由下往上填：三字老陰、兩字一背少陽、兩背一字少陰、三背老陽。</p>
+        <p class=&quot;sub&quot; style=&quot;margin:8px 0 0&quot;><b>自己擲銅錢，這樣填最簡單：</b><br>1. 擲 3 枚銅錢，看是幾個「字」、幾個「背」。<br>2. <b>先填最下面「第 1 次（初爻）」</b>，再一層一層往上填，一共 6 次。<br>不用懂少陽、少陰，照你看到的按就好。</p>
         <div class=&quot;manual-gua&quot; id=&quot;gua-manual-rows&quot;></div>
+        <p class=&quot;sub mg-preview&quot; id=&quot;gua-manual-preview&quot; aria-live=&quot;polite&quot;></p>
       </div>
     </div>
 
@@ -7949,7 +7961,7 @@ function divNote(){
     $(&quot;div-free-note&quot;).textContent=guaFreeUsed()?
       &quot;文王卦六爻排盤：本卦、互卦、變卦、世應、六親、六神、納甲，可問尋物；第一次免費、之後一直免費測試；尋物方向位置與應期在完整版，測試期間免費看，不會扣款。&quot;:
       &quot;文王卦六爻排盤：本卦、互卦、變卦、世應、六親、六神、納甲，可問尋物；第一次免費、之後一直免費測試；尋物方向位置與應期在完整版，測試期間免費看，不會扣款。&quot;;
-    $(&quot;div-draw&quot;).textContent=&quot;搖三枚銅錢起卦（六爻）&quot;;
+    $(&quot;div-draw&quot;).textContent=($(&quot;gua-cast-mode&quot;)&amp;&amp;$(&quot;gua-cast-mode&quot;).value===&quot;manual&quot;)?&quot;填好了，看我的卦&quot;:&quot;手機幫我擲銅錢，看卦&quot;;
   }
   $(&quot;div-deep-btn&quot;).textContent=divMode===&quot;tarot&quot;?&quot;完整解盤 NT$60 預覽（測試免費，不扣款）&quot;:&quot;完整解盤 NT$60 預覽（測試免費，不扣款）&quot;;
 }
@@ -7984,15 +7996,48 @@ if($(&quot;tarot-spread&quot;))$(&quot;tarot-spread&quot;).addEventListener(&quo
 });
 (function(){
   var rows=$(&quot;gua-manual-rows&quot;);
-  if(rows)rows.innerHTML=[&quot;初爻&quot;,&quot;二爻&quot;,&quot;三爻&quot;,&quot;四爻&quot;,&quot;五爻&quot;,&quot;上爻&quot;].map(function(nm,i){
-    return '<div><label class=&quot;f&quot; for=&quot;gua-manual-'+i+'&quot;>'+nm+'（由下往上第'+(i+1)+'次）</label>'+
-      '<select id=&quot;gua-manual-'+i+'&quot;><option value=&quot;7&quot; selected>少陽（兩字一背）</option>'+
-      '<option value=&quot;8&quot;>少陰（兩背一字）</option><option value=&quot;9&quot;>老陽 ○動（三背）</option>'+
-      '<option value=&quot;6&quot;>老陰 ×動（三字）</option></select></div>';
-  }).join(&quot;&quot;);
+  var names=[&quot;初爻&quot;,&quot;二爻&quot;,&quot;三爻&quot;,&quot;四爻&quot;,&quot;五爻&quot;,&quot;上爻&quot;];
+  var opts=[[7,&quot;字字背&quot;,&quot;2字1背&quot;],[8,&quot;字背背&quot;,&quot;1字2背&quot;],[9,&quot;背背背&quot;,&quot;3背會變&quot;],[6,&quot;字字字&quot;,&quot;3字會變&quot;]];
+  if(rows){
+    var html=&quot;&quot;;
+    for(var i=5;i>=0;i--){ /* 畫面由上爻排到初爻；填的時候從最下面初爻開始，往上填 */
+      var hint=i===0?&quot;初爻・最下面，先填這裡&quot;:(i===5?&quot;上爻・最上面，最後填&quot;:names[i]);
+      html+='<div class=&quot;mg-row&quot; data-mg-row=&quot;'+i+'&quot;><div class=&quot;mg-lab&quot;><b>第 '+(i+1)+' 次</b><small>'+hint+'</small></div>'+
+        '<div class=&quot;mg-opts&quot; role=&quot;group&quot; aria-label=&quot;第 '+(i+1)+' 次擲到的銅錢&quot;>'+
+        opts.map(function(o){return '<button type=&quot;button&quot; data-mg-i=&quot;'+i+'&quot; data-mg-val=&quot;'+o[0]+'&quot; aria-pressed=&quot;false&quot;>'+o[1]+'<small>'+o[2]+'</small></button>'}).join(&quot;&quot;)+
+        '</div><select id=&quot;gua-manual-'+i+'&quot; class=&quot;mg-hidden&quot; tabindex=&quot;-1&quot; aria-hidden=&quot;true&quot;><option value=&quot;&quot; selected>還沒選</option>'+
+        '<option value=&quot;7&quot;>少陽</option><option value=&quot;8&quot;>少陰</option><option value=&quot;9&quot;>老陽</option><option value=&quot;6&quot;>老陰</option></select></div>';
+    }
+    rows.innerHTML=html;
+  }
+  function mgRefresh(){
+    var done=0,next=-1;
+    for(var i=0;i<6;i++){
+      var v=$(&quot;gua-manual-&quot;+i)?$(&quot;gua-manual-&quot;+i).value:&quot;&quot;;
+      if(v)done++;else if(next<0)next=i;
+      var row=rows?rows.querySelector('[data-mg-row=&quot;'+i+'&quot;]'):null;
+      if(row)row.classList.toggle(&quot;next&quot;,i===next);
+    }
+    var pv=$(&quot;gua-manual-preview&quot;);
+    if(pv)pv.textContent=done===6?&quot;✓ 6 次都填好了，可以按下面按鈕看卦。&quot;:(&quot;已填 &quot;+done+&quot; / 6 次&quot;+(next>=0?&quot;，下一個填「第 &quot;+(next+1)+&quot; 次（&quot;+names[next]+&quot;）」。&quot;:&quot;&quot;));
+    return done;
+  }
+  window.__mgRefresh=mgRefresh;
+  if(rows)rows.addEventListener(&quot;click&quot;,function(e){
+    var b=e.target.closest(&quot;button[data-mg-val]&quot;);if(!b)return;
+    var i=b.dataset.mgI;
+    $(&quot;gua-manual-&quot;+i).value=b.dataset.mgVal;
+    Array.prototype.forEach.call(rows.querySelectorAll('button[data-mg-i=&quot;'+i+'&quot;]'),function(x){
+      var on=x===b;x.classList.toggle(&quot;on&quot;,on);x.setAttribute(&quot;aria-pressed&quot;,on?&quot;true&quot;:&quot;false&quot;);
+    });
+    mgRefresh();
+  });
   if($(&quot;gua-cast-mode&quot;))$(&quot;gua-cast-mode&quot;).addEventListener(&quot;change&quot;,function(){
     $(&quot;gua-manual&quot;).style.display=this.value===&quot;manual&quot;?&quot;&quot;:&quot;none&quot;;
+    if(this.value===&quot;manual&quot;){mgRefresh();var mw=$(&quot;gua-manual&quot;);if(mw)mw.scrollIntoView({behavior:&quot;smooth&quot;,block:&quot;start&quot;});}
+    divNote();
   });
+  mgRefresh();
 })();
 function divQuestionText(){
   var q=$(&quot;div-question&quot;).value.trim();
@@ -8925,6 +8970,17 @@ function fillGuaRow(i,sum){
 }
 function doDivDraw(){ /* 文王卦專用；塔羅走洗牌＋扇形選牌 */
   if(divBusy||divMode!==&quot;gua&quot;)return;
+  if($(&quot;gua-cast-mode&quot;)&amp;&amp;$(&quot;gua-cast-mode&quot;).value===&quot;manual&quot;){
+    for(var mi=0;mi<6;mi++){
+      if(!$(&quot;gua-manual-&quot;+mi)||!$(&quot;gua-manual-&quot;+mi).value){
+        if(window.__mgRefresh)window.__mgRefresh();
+        var mrow=document.querySelector('[data-mg-row=&quot;'+mi+'&quot;]');
+        if(mrow)mrow.scrollIntoView({behavior:&quot;smooth&quot;,block:&quot;center&quot;});
+        alert(&quot;還沒填完：請先填「第 &quot;+(mi+1)+&quot; 次」。從最下面初爻開始，往上填滿 6 次。&quot;);
+        return;
+      }
+    }
+  }
   divBusy=true;
   var btn=$(&quot;div-draw&quot;);
   btn.disabled=true;btn.textContent=&quot;擲銅錢起卦中…心裡想著你的問題&quot;;
@@ -10866,7 +10922,7 @@ function v11Pdf(title,resultId,btn,statusId){
  var doc=&quot;<!doctype html><html lang=\&quot;zh-Hant\&quot;><head><meta charset=\&quot;utf-8\&quot;><title>&quot;+escapeHtml(title)+&quot;</title>&quot;+
   &quot;<style>body{font-family:'PingFang TC','Microsoft JhengHei',sans-serif;color:#221a4a;line-height:1.8;padding:32px}h1{font-size:24px}pre{white-space:pre-wrap;font:inherit}.note{color:#554a78;border:1px dashed #c9971c;padding:10px 14px;border-radius:12px}@media print{.note{display:none}}</style></head><body>&quot;+
   &quot;<h1>&quot;+escapeHtml(title)+&quot;</h1><p class=\&quot;note\&quot;>這是本機產生的報告，沒有上傳。在列印視窗選「另存為PDF」即可下載；手機選分享／列印再存成PDF。</p>&quot;+
-  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.6 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
+  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.7 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
  w.document.open();w.document.write(doc);w.document.close();w.focus();
  if(status)status.textContent=&quot;已開列印視窗，請選「另存為PDF」下載。&quot;;
  setTimeout(function(){try{w.print()}catch(e){}},350);
@@ -11311,7 +11367,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>星座：</b>太陽月亮上升與行星位置用天文近似公式，靠近星座交界時請以專業星曆為準。</li>
         <li>全部解讀都是民俗文化與娛樂參考、傾向與時間窗參考，<b>不保證</b>結果，不取代醫療、法律與投資專業意見。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.6</b> · 2026-12-31（建置 v1.1.6）</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.7</b> · 2026-12-31（建置 v1.1.7）</p>
     </div>
   </section>
 
@@ -11327,7 +11383,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>下載與分享：</b>八字、紫微、合婚可下載PDF（列印視窗選「另存為PDF」，本機產生）；LINE分享只帶結論與官網連結，不自動帶出生年月日。</li>
         <li><b>先講清楚：</b>真 AI 聊天、會員帳號、雲端備份、管理後台、付費驗證都是規劃中、未推出；目前是本機規則式問答。未來完整版規劃一次性參考 NT$60、不用訂閱。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.6</b> · 2026-12-31（建置 v1.1.6）</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.7</b> · 2026-12-31（建置 v1.1.7）</p>
     </div>
   </section>
 
@@ -11436,10 +11492,10 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
       <li><b>離線：</b>網站第一次打開需網路，載入後主要排盤在本機計算；關閉後離線重開看瀏覽器快取、不保證。App 本機功能可離線使用，分享與寄信仍需網路。</li>
       <li><b>解讀：</b>照傳統命理規則排盤、白話講傾向與時間窗；民俗文化與娛樂參考，不保證準確或改運，不取代醫療、法律與投資專業意見。</li>
       <li><b>支援：</b><a href="#feedback">建議事項／修改事項／問題回報</a> · <a href="mailto:n0928191276@gmail.com">寄 Email 給作者</a> · <a href="https://www.facebook.com/profile.php?id=61597921484209" target="_blank" rel="noopener">FB 粉專</a>。請不要傳身分證字號、銀行帳號、密碼或驗證碼。</li>
-      <li><b>版本：</b>網站版本 v1.1.6 · 2026-12-31（建置 v1.1.6）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
+      <li><b>版本：</b>網站版本 v1.1.7 · 2026-12-31（建置 v1.1.7）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
     </ul>
   </div>
-  <p>© 2026 Musi天命AI · 網站版本 v1.1.6 · 2026-12-31</p>
+  <p>© 2026 Musi天命AI · 網站版本 v1.1.7 · 2026-12-31</p>
 </footer>
 
 <script>
