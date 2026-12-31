@@ -1370,7 +1370,22 @@
   .profile-chart{font-size:14.5px;color:var(--muted);font-weight:700;margin-top:3px}
   .profile-btns{margin-top:10px}
   .profile-btns button{min-height:46px}
-  .profile-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;
+  .profile-item{padding:0}
+.profile-row{width:100%;display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 16px;background:transparent;border:none;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}
+.profile-row:active{transform:scale(.99)}
+.profile-row .profile-ava{flex-basis:44px;width:44px;height:44px;font-size:20px}
+.profile-row .profile-name{font-size:20px}
+.profile-open{margin-left:auto;flex:0 0 auto;color:var(--gold);font-size:15px;font-weight:900;white-space:nowrap}
+.profile-detail{padding:0 16px 14px 72px}
+.profile-detail .profile-btns{margin-top:10px}
+@media(max-width:480px){.profile-detail{padding-left:16px}}
+#profiles .profile-toolbar{gap:8px;padding:10px;flex-wrap:wrap}
+#profiles .profile-count{padding:7px 12px;font-size:15px}
+#profiles .profile-add-round{width:50px;height:50px;font-size:30px}
+#profiles .profile-sort{flex:1 1 110px;min-width:0;padding:9px 8px;font-size:14.5px}
+.profile-row .profile-name{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.profile-row .profile-badge{margin-left:0;padding:1px 8px;font-size:12px;vertical-align:0}
+.profile-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;
     padding:10px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--card2)}
   .profile-count{background:linear-gradient(120deg,#e7549a,#7c5cbf);color:#fff;border-radius:999px;
     padding:7px 16px;font-weight:900;font-size:16px;white-space:nowrap}
@@ -1691,7 +1706,7 @@
   <!-- ===== 命盤庫：存很多人的生日，選一個自動帶入 ===== -->
   <section class=&quot;card&quot; id=&quot;profiles&quot;>
     <h2>命盤數據管理 · 一個人一筆<span class=&quot;seal&quot;>免費</span></h2>
-    <p class=&quot;sub&quot;>免費查盤看四柱、日主、生肖；完整解盤 NT$60 預覽，測試期間免費、不扣款。自己、家人、朋友、客人存一次就好，一個人一筆。之後點「用這個人算」，八字、紫微、星座、水晶和命理問答會自動帶入，不用每次重打生日；合八字和結婚喜慶排盤都可以分別選兩個人。</p>
+    <p class=&quot;sub&quot;>一人一筆，資料收在裡面，點名字才打開看。點開後按「用這個人算」，會自動帶入，不用重打生日。</p>
     <div class=&quot;profile-note&quot;><b>先講清楚：</b>命盤只存在<b>這支手機的 App 本機儲存</b>，不會上傳，也沒有帳號雲端同步；刪除 App 或清除 App 資料就會消失。換手機前，請先用下面的「匯出備份／匯入備份」自己保管備份檔。<br><b>共用手機／瀏覽器提醒：</b>命盤資料存在這台裝置的瀏覽器裡，如果手機或瀏覽器跟別人共用，別人打開這個網站／App 就可能看到命盤庫裡的姓名、生日等資料；共用裝置請不要存，或用完按下面「刪除全部個人資料」清掉。<br><b>匯出備份檔提醒：</b>備份檔含姓名／暱稱、生日、出生時間等個人資料，自己保管好，不要亂傳給別人、不要公開貼到社群。</div>
     <div class=&quot;profile-status&quot; id=&quot;profile-status&quot; aria-live=&quot;polite&quot;></div>
 
@@ -1704,7 +1719,7 @@
     <div class=&quot;profile-toolbar&quot;>
       <span class=&quot;profile-count&quot; id=&quot;profile-count&quot;>共 0 筆</span>
       <button type=&quot;button&quot; class=&quot;profile-add-round&quot; id=&quot;profile-add-round&quot; aria-label=&quot;新增一個人&quot;>＋</button>
-      <button type=&quot;button&quot; class=&quot;profile-sort&quot; id=&quot;profile-sort&quot;>⇅ 排序：預設優先</button>
+      <button type=&quot;button&quot; class=&quot;profile-sort&quot; id=&quot;profile-sort&quot;>⇅ 預設優先</button>
     </div>
 
     <button class=&quot;big-btn&quot; id=&quot;profile-add-toggle&quot; type=&quot;button&quot; onclick=&quot;return window.__profileAdd&amp;&amp;window.__profileAdd(event)&quot;>＋ 新增一個人</button>
@@ -10255,7 +10270,7 @@ function calendarSetMode(id,mode,focusFirst){
    只存這支手機 App 的本機儲存；換手機不會同步（畫面上已老實標明）。存不進去（無痕模式等）就只留在這次開啟的記憶體，並提醒使用者。 */
 var PROFILE_KEY=&quot;tianming-profiles-v1&quot;, PROFILE_MAX=50;
 var profileState={profiles:[],defaultId:&quot;&quot;,activeId:&quot;&quot;,matchAId:&quot;&quot;,matchBId:&quot;&quot;,weddingAId:&quot;&quot;,weddingBId:&quot;&quot;};
-var profileEditingId=&quot;&quot;, profileFormGender=&quot;男&quot;, profileFormDefault=false, profileDeleteArmedId=&quot;&quot;;
+var profileEditingId=&quot;&quot;, profileFormGender=&quot;男&quot;, profileFormDefault=false, profileDeleteArmedId=&quot;&quot;, profileExpandedId=&quot;&quot;;
 var profileStorageOk=true;
 function profileNewId(){return &quot;p&quot;+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function profileValidBirth(v){
@@ -10374,12 +10389,17 @@ function profileRender(){
     box.innerHTML=list.map(function(p,idx){
       var isDefault=p.id===profileState.defaultId,isActive=p.id===profileState.activeId;
       var armed=profileDeleteArmedId===p.id;
-      return '<div class=&quot;profile-item'+(isActive?&quot; active&quot;:&quot;&quot;)+'&quot;>'+
-        '<div class=&quot;profile-head&quot;><div class=&quot;profile-ava&quot; aria-hidden=&quot;true&quot;>'+escapeHtml(p.name.charAt(0))+'</div>'+
-        '<div class=&quot;profile-main&quot;><div class=&quot;profile-name&quot;>('+ (idx+1) +') '+escapeHtml(p.name)+
-        (isDefault?'<span class=&quot;profile-badge me&quot;>我自己 · 預設</span>':&quot;&quot;)+
-        (isActive?'<span class=&quot;profile-badge&quot;>使用中</span>':&quot;&quot;)+'</div>'+
-        '<div class=&quot;profile-meta&quot;>'+profileRowLabel(p)+'</div><div class=&quot;profile-chart&quot;>'+profileChartLabel(p)+'</div></div></div>'+
+      var open=profileExpandedId===p.id||armed;
+      var html='<div class=&quot;profile-item'+(isActive?&quot; active&quot;:&quot;&quot;)+'&quot;>'+
+        '<button type=&quot;button&quot; class=&quot;profile-row&quot; data-act=&quot;toggle&quot; data-id=&quot;'+escapeHtml(p.id)+'&quot; aria-expanded=&quot;'+(open?&quot;true&quot;:&quot;false&quot;)+'&quot;>'+
+        '<span class=&quot;profile-ava&quot; aria-hidden=&quot;true&quot;>'+escapeHtml(p.name.charAt(0))+'</span>'+
+        '<span class=&quot;profile-main&quot;><span class=&quot;profile-name&quot;>('+ (idx+1) +') '+escapeHtml(p.name)+
+        (isDefault?'<span class=&quot;profile-badge me&quot;>我自己</span>':&quot;&quot;)+
+        (isActive?'<span class=&quot;profile-badge&quot;>使用中</span>':&quot;&quot;)+'</span></span>'+
+        '<span class=&quot;profile-open&quot;>'+(open?&quot;收起 ▾&quot;:&quot;點開 ▸&quot;)+'</span></button>';
+      if(open){
+        html+='<div class=&quot;profile-detail&quot;><div class=&quot;profile-meta&quot;>'+profileRowLabel(p)+'</div>'+
+        '<div class=&quot;profile-chart&quot;>'+profileChartLabel(p)+'</div>'+
         '<div class=&quot;profile-btns&quot;>'+
         '<button type=&quot;button&quot; class=&quot;use&quot; data-act=&quot;use&quot; data-id=&quot;'+escapeHtml(p.id)+'&quot;>用這個人算</button>'+
         '<button type=&quot;button&quot; data-act=&quot;edit&quot; data-id=&quot;'+escapeHtml(p.id)+'&quot;>修改</button>'+
@@ -10388,6 +10408,8 @@ function profileRender(){
           :'<button type=&quot;button&quot; data-act=&quot;default&quot; data-id=&quot;'+escapeHtml(p.id)+'&quot;>設為自己</button>')+
         '<button type=&quot;button&quot; class=&quot;del'+(armed?&quot; armed&quot;:&quot;&quot;)+'&quot; data-act=&quot;delete&quot; data-id=&quot;'+escapeHtml(p.id)+'&quot;>'+(armed?&quot;確定刪除？&quot;:&quot;刪除&quot;)+'</button>'+
         '</div></div>';
+      }
+      return html+'</div>';
     }).join(&quot;&quot;);
   }
   $(&quot;profile-search&quot;).hidden=false;
@@ -10526,7 +10548,7 @@ if(profileAddRound)profileAddRound.addEventListener(&quot;click&quot;,function(e
 var profileSortBtn=$(&quot;profile-sort&quot;);
 if(profileSortBtn)profileSortBtn.addEventListener(&quot;click&quot;,function(){
   profileSortMode=profileSortMode===&quot;default&quot;?&quot;name&quot;:profileSortMode===&quot;name&quot;?&quot;birth&quot;:&quot;default&quot;;
-  profileSortBtn.textContent=&quot;⇅ 排序：&quot;+(profileSortMode===&quot;default&quot;?&quot;預設優先&quot;:profileSortMode===&quot;name&quot;?&quot;姓名&quot;:&quot;生日&quot;);
+  profileSortBtn.textContent=&quot;⇅ &quot;+(profileSortMode===&quot;default&quot;?&quot;預設優先&quot;:profileSortMode===&quot;name&quot;?&quot;姓名&quot;:&quot;生日&quot;);
   profileRender();
 });
 $(&quot;profile-form&quot;).addEventListener(&quot;submit&quot;,function(e){
@@ -10576,7 +10598,10 @@ $(&quot;profile-list&quot;).addEventListener(&quot;click&quot;,function(e){
   var p=profileById(b.dataset.id);if(!p)return;
   var act=b.dataset.act;
   if(act!==&quot;delete&quot;)profileDeleteArmedId=&quot;&quot;;
-  if(act===&quot;use&quot;){
+  if(act===&quot;toggle&quot;){
+    profileExpandedId=profileExpandedId===p.id?&quot;&quot;:p.id;
+    profileRender();
+  }else if(act===&quot;use&quot;){
     profileApply(p);
     $(&quot;bazi&quot;).scrollIntoView({behavior:&quot;auto&quot;,block:&quot;start&quot;});
   }else if(act===&quot;edit&quot;){
@@ -10595,6 +10620,7 @@ $(&quot;profile-list&quot;).addEventListener(&quot;click&quot;,function(e){
       return;
     }
     profileDeleteArmedId=&quot;&quot;;
+    if(profileExpandedId===p.id)profileExpandedId=&quot;&quot;;
     var wasActive=profileState.activeId===p.id,wasDefault=profileState.defaultId===p.id;
     var wasA=profileState.matchAId===p.id,wasB=profileState.matchBId===p.id;
     var wasWedB=profileState.weddingBId===p.id;
@@ -11070,7 +11096,7 @@ function v11Pdf(title,resultId,btn,statusId){
  var doc=&quot;<!doctype html><html lang=\&quot;zh-Hant\&quot;><head><meta charset=\&quot;utf-8\&quot;><title>&quot;+escapeHtml(title)+&quot;</title>&quot;+
   &quot;<style>body{font-family:'PingFang TC','Microsoft JhengHei',sans-serif;color:#221a4a;line-height:1.8;padding:32px}h1{font-size:24px}pre{white-space:pre-wrap;font:inherit}.note{color:#554a78;border:1px dashed #c9971c;padding:10px 14px;border-radius:12px}@media print{.note{display:none}}</style></head><body>&quot;+
   &quot;<h1>&quot;+escapeHtml(title)+&quot;</h1><p class=\&quot;note\&quot;>這是本機產生的報告，沒有上傳。在列印視窗選「另存為PDF」即可下載；手機選分享／列印再存成PDF。</p>&quot;+
-  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.11 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
+  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.12 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
  w.document.open();w.document.write(doc);w.document.close();w.focus();
  if(status)status.textContent=&quot;已開列印視窗，請選「另存為PDF」下載。&quot;;
  setTimeout(function(){try{w.print()}catch(e){}},350);
@@ -11515,7 +11541,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>星座：</b>太陽月亮上升與行星位置用天文近似公式，靠近星座交界時請以專業星曆為準。</li>
         <li>全部解讀都是民俗文化與娛樂參考、傾向與時間窗參考，<b>不保證</b>結果，不取代醫療、法律與投資專業意見。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.11</b> · 2026-12-31（建置 v1.1.11）</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.12</b> · 2026-12-31（建置 v1.1.12）</p>
     </div>
   </section>
 
@@ -11531,7 +11557,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>下載與分享：</b>八字、紫微、合婚可下載PDF（列印視窗選「另存為PDF」，本機產生）；LINE分享只帶結論與官網連結，不自動帶出生年月日。</li>
         <li><b>先講清楚：</b>真 AI 聊天、會員帳號、雲端備份、管理後台、付費驗證都是規劃中、未推出；目前是本機規則式問答。未來完整版規劃一次性參考 NT$60、不用訂閱。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.11</b> · 2026-12-31（建置 v1.1.11）</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.12</b> · 2026-12-31（建置 v1.1.12）</p>
     </div>
   </section>
 
@@ -11640,10 +11666,10 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
       <li><b>離線：</b>網站第一次打開需網路，載入後主要排盤在本機計算；關閉後離線重開看瀏覽器快取、不保證。App 本機功能可離線使用，分享與寄信仍需網路。</li>
       <li><b>解讀：</b>照傳統命理規則排盤、白話講傾向與時間窗；民俗文化與娛樂參考，不保證準確或改運，不取代醫療、法律與投資專業意見。</li>
       <li><b>支援：</b><a href="#feedback">建議事項／修改事項／問題回報</a> · <a href="mailto:n0928191276@gmail.com">寄 Email 給作者</a> · <a href="https://www.facebook.com/profile.php?id=61597921484209" target="_blank" rel="noopener">FB 粉專</a>。請不要傳身分證字號、銀行帳號、密碼或驗證碼。</li>
-      <li><b>版本：</b>網站版本 v1.1.11 · 2026-12-31（建置 v1.1.11）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
+      <li><b>版本：</b>網站版本 v1.1.12 · 2026-12-31（建置 v1.1.12）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
     </ul>
   </div>
-  <p>© 2026 Musi天命AI · 網站版本 v1.1.11 · 2026-12-31</p>
+  <p>© 2026 Musi天命AI · 網站版本 v1.1.12 · 2026-12-31</p>
 </footer>
 
 <script>
