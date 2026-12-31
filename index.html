@@ -1061,7 +1061,7 @@
   .div-card p{margin:10px 0 0;color:#efe8ff;font-size:15.5px;text-align:left}
   .div-free-note{text-align:center;color:var(--muted);font-weight:700;margin:12px 0 0}
   .liuyao{margin-top:12px;border:1.5px solid var(--gold2);border-radius:14px;overflow:hidden;background:var(--card)}
-  .liuyao-head,.liuyao-row{display:grid;grid-template-columns:40px 48px 1fr 88px 58px;gap:6px;align-items:center;padding:8px 10px}
+  .liuyao-head,.liuyao-row{display:grid;grid-template-columns:40px 48px 1fr 82px 76px;gap:6px;align-items:center;padding:8px 10px}
   .liuyao-head{background:linear-gradient(180deg,#3d2a86,#241547);color:#f0d488;font-weight:900;font-size:13.5px;text-align:center}
   .liuyao-row{border-top:1px solid var(--line);font-size:14.5px}
   .liuyao-row .ly-pos{font-weight:900;text-align:center}
@@ -1073,7 +1073,7 @@
   .liuyao-row .ly-bar i.gap{background:transparent}
   .liuyao-row .ly-mark{font-weight:900;color:var(--gold);font-size:13.5px;text-align:center}
   .liuyao-row.moving{background:rgba(242,193,78,.14)}
-  @media (max-width:420px){.liuyao-head,.liuyao-row{grid-template-columns:38px 46px 1fr 58px 54px;padding:7px 7px;font-size:13.5px}}
+  @media (max-width:420px){.liuyao-head,.liuyao-row{grid-template-columns:32px 36px 1fr 44px 78px;gap:4px;padding:7px 6px;font-size:13px}.liuyao-row .ly-mark{font-size:12.5px}}
   .div-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
   @media (max-width:560px){.div-btns{grid-template-columns:1fr}}
   .div-btns .copy-btn{margin-top:0}
@@ -1636,7 +1636,7 @@
   .fan-card.picked{--lift:-8px;transform:rotate(0deg) translateY(-8px) scale(1.07);z-index:60!important;outline:3px solid #ffd970;outline-offset:2px;filter:brightness(1.3);box-shadow:0 0 0 4px rgba(255,217,112,.45),0 18px 34px rgba(242,193,78,.65)}
   .fan-card.picked .pick-badge{width:30px;height:30px;top:-14px;right:-12px;font-size:15px;background:linear-gradient(180deg,#ffe9a8,#d9a92e)}
   @media (max-width:420px){.fan-wrap{gap:6px}.fan-card{width:100%}}
-  /* 文王爻象：少陽一整條、少陰兩段大缺口，一眼分清 */
+  /* 文王爻象：陽爻一整條、陰爻兩段大缺口，一眼分清 */
   .gua-row .g-bar i.gap,.liuyao-row .ly-bar i.gap{flex:0 0 24%;background:transparent;box-shadow:none}
   .gua-line-bar{display:flex;gap:0;height:13px;max-width:300px;margin:7px auto}
   .gua-line-bar i{flex:1;border-radius:4px;background:#f0d488;box-shadow:0 2px 8px rgba(0,0,0,.35)}
@@ -2773,7 +2773,7 @@
         <option value=&quot;manual&quot;>手動輸入（自己擲銅錢）</option>
       </select>
       <div id=&quot;gua-manual&quot; style=&quot;display:none&quot;>
-        <p class=&quot;sub&quot; style=&quot;margin:8px 0 0&quot;><b>自己擲銅錢，這樣填最簡單：</b><br>1. 擲 3 枚銅錢，看是幾個「字」、幾個「背」。<br>2. <b>先填最下面「第 1 次（初爻）」</b>，再一層一層往上填，一共 6 次。<br>照你看到的按就好：陽爻是一整條粗線，陰爻是中間斷開兩段。背背背是老陽，後面加「○」；字字字是老陰，後面加「×」，有○或×的是會變的爻。</p>
+        <p class=&quot;sub&quot; style=&quot;margin:8px 0 0&quot;><b>自己擲銅錢，這樣填最簡單：</b><br>1. 擲 3 枚銅錢，看是幾個「字」、幾個「背」。<br>2. <b>先填最下面「第 1 次（初爻）」</b>，再一層一層往上填，一共 6 次。<br>照你看到的按就好：有「天命通寶」的是字面，沒字、花紋的是背面。字字背＝陽爻（一整條粗線）；字背背＝陰爻（中間斷開兩段）；背背背＝老陽○（一整條，後面加○）；字字字＝老陰×（兩段，後面加×）。有○或×的是會變的爻。</p>
         <div class=&quot;manual-gua&quot; id=&quot;gua-manual-rows&quot;></div>
         <p class=&quot;sub mg-preview&quot; id=&quot;gua-manual-preview&quot; aria-live=&quot;polite&quot;></p>
       </div>
@@ -8066,7 +8066,7 @@ if($(&quot;tarot-spread&quot;))$(&quot;tarot-spread&quot;).addEventListener(&quo
 (function(){
   var rows=$(&quot;gua-manual-rows&quot;);
   var names=[&quot;初爻&quot;,&quot;二爻&quot;,&quot;三爻&quot;,&quot;四爻&quot;,&quot;五爻&quot;,&quot;上爻&quot;];
-  var opts=[[7,'<i class=&quot;full&quot;></i>',&quot;字字背&quot;,&quot;少陽&quot;],[8,'<i class=&quot;half&quot;></i><i class=&quot;half&quot;></i>',&quot;字背背&quot;,&quot;少陰&quot;],[9,'<i class=&quot;full&quot;></i><b>○</b>',&quot;背背背&quot;,&quot;老陽○&quot;],[6,'<i class=&quot;half&quot;></i><i class=&quot;half&quot;></i><b>×</b>',&quot;字字字&quot;,&quot;老陰×&quot;]];
+  var opts=[[7,'<i class=&quot;full&quot;></i>',&quot;字字背&quot;,&quot;陽爻&quot;],[8,'<i class=&quot;half&quot;></i><i class=&quot;half&quot;></i>',&quot;字背背&quot;,&quot;陰爻&quot;],[9,'<i class=&quot;full&quot;></i><b>○</b>',&quot;背背背&quot;,&quot;老陽○&quot;],[6,'<i class=&quot;half&quot;></i><i class=&quot;half&quot;></i><b>×</b>',&quot;字字字&quot;,&quot;老陰×&quot;]];
   if(rows){
     var html=&quot;&quot;;
     for(var i=5;i>=0;i--){ /* 畫面由上爻排到初爻；填的時候從最下面初爻開始，往上填 */
@@ -8075,7 +8075,7 @@ if($(&quot;tarot-spread&quot;))$(&quot;tarot-spread&quot;).addEventListener(&quo
         '<div class=&quot;mg-opts&quot; role=&quot;group&quot; aria-label=&quot;第 '+(i+1)+' 次擲到的銅錢&quot;>'+
         opts.map(function(o){return '<button type=&quot;button&quot; data-mg-i=&quot;'+i+'&quot; data-mg-val=&quot;'+o[0]+'&quot; aria-pressed=&quot;false&quot;><span class=&quot;mg-yao&quot; aria-hidden=&quot;true&quot;>'+o[1]+'</span><small class=&quot;mg-name&quot;>'+o[3]+'</small><small>'+o[2]+'</small></button>'}).join(&quot;&quot;)+
         '</div><select id=&quot;gua-manual-'+i+'&quot; class=&quot;mg-hidden&quot; tabindex=&quot;-1&quot; aria-hidden=&quot;true&quot;><option value=&quot;&quot; selected>還沒選</option>'+
-        '<option value=&quot;7&quot;>少陽</option><option value=&quot;8&quot;>少陰</option><option value=&quot;9&quot;>老陽</option><option value=&quot;6&quot;>老陰</option></select></div>';
+        '<option value=&quot;7&quot;>陽爻</option><option value=&quot;8&quot;>陰爻</option><option value=&quot;9&quot;>老陽</option><option value=&quot;6&quot;>老陰</option></select></div>';
     }
     rows.innerHTML=html;
   }
@@ -8150,7 +8150,7 @@ function castGuaCoins(){
   for(var i=0;i<6;i++){
     var coins=[],sum=0;
     for(var c=0;c<3;c++){var v=Math.random()<0.5?2:3;coins.push(v);sum+=v} /* 銅錢：字2、背3 */
-    out.push({coins:coins,sum:sum}); /* 6老陰動 7少陽 8少陰 9老陽動 */
+    out.push({coins:coins,sum:sum}); /* 6老陰動 7陽爻 8陰爻 9老陽動 */
   }
   return out;
 }
@@ -8171,7 +8171,7 @@ function guaScore(lines){
 function guaLinesHtml(lines,moving){
   var out=&quot;&quot;;
   for(var i=5;i>=0;i--){
-    var mark=moving&amp;&amp;moving.indexOf(i)>-1?(lines[i]?&quot;○動&quot;:&quot;×動&quot;):(lines[i]?&quot;少陽&quot;:&quot;少陰&quot;);
+    var mark=moving&amp;&amp;moving.indexOf(i)>-1?(lines[i]?&quot;老陽○動&quot;:&quot;老陰×動&quot;):(lines[i]?&quot;陽爻&quot;:&quot;陰爻&quot;);
     out+='<div class=&quot;gua-line-wrap&quot;><span class=&quot;gua-line-bar&quot; aria-label=&quot;'+(lines[i]?&quot;陽爻一整條&quot;:&quot;陰爻兩段&quot;)+'&quot;>'+
       (lines[i]?&quot;<i></i>&quot;:'<i></i><i class=&quot;gap&quot;></i><i></i>')+'</span><span class=&quot;g-mark&quot;>'+mark+&quot;</span></div>&quot;;
   }
@@ -9087,7 +9087,7 @@ function setCoinFace(i,val){
     label.textContent=&quot;字面 · 2&quot;;
   }else{
     coin.classList.add(&quot;back&quot;);
-    coin.innerHTML='<span class=&quot;c-t&quot;>福</span><span class=&quot;c-b&quot;>喜</span><span class=&quot;c-l&quot;>祿</span><span class=&quot;c-r&quot;>壽</span>';
+    coin.innerHTML='<span class=&quot;c-t&quot;>✿</span><span class=&quot;c-b&quot;>✿</span><span class=&quot;c-l&quot;>✦</span><span class=&quot;c-r&quot;>✦</span>';
     label.textContent=&quot;背面 · 3&quot;;
   }
 }
@@ -9095,7 +9095,7 @@ function fillGuaRow(i,sum){
   var row=$(&quot;gua-row-&quot;+i);
   if(!row)return;
   var yang=(sum===7||sum===9);
-  var note={6:&quot;老陰 ×動&quot;,7:&quot;少陽&quot;,8:&quot;少陰&quot;,9:&quot;老陽 ○動&quot;}[sum];
+  var note={6:&quot;老陰 ×動&quot;,7:&quot;陽爻&quot;,8:&quot;陰爻&quot;,9:&quot;老陽 ○動&quot;}[sum];
   row.classList.remove(&quot;waiting&quot;);
   row.innerHTML='<span class=&quot;g-lab&quot;>'+GUA_LINE_NAMES[i]+'</span>'+
     '<span class=&quot;g-bar&quot; aria-label=&quot;'+(yang?&quot;陽爻一整條&quot;:&quot;陰爻兩段&quot;)+'&quot;>'+(yang?&quot;<i></i>&quot;:'<i></i><i class=&quot;gap&quot;></i><i></i>')+&quot;</span>&quot;+
@@ -9121,7 +9121,7 @@ function doDivDraw(){ /* 文王卦專用；塔羅走洗牌＋扇形選牌 */
   var manualMode=$(&quot;gua-cast-mode&quot;)&amp;&amp;$(&quot;gua-cast-mode&quot;).value===&quot;manual&quot;;
   var preCoins=manualMode?[0,1,2,3,4,5].map(function(i){
       var sum=+$(&quot;gua-manual-&quot;+i).value;
-      var coins=sum===6?[2,2,2]:sum===9?[3,3,3]:sum===7?[2,2,3]:[3,3,2];
+      var coins=sum===6?[2,2,2]:sum===9?[3,3,3]:sum===7?[2,2,3]:[2,3,3];
       return {coins:coins,sum:sum};
     }):castGuaCoins();
   var preTosses=preCoins.map(function(t){return t.sum});
@@ -9192,7 +9192,7 @@ function doDivDraw(){ /* 文王卦專用；塔羅走洗牌＋扇形選牌 */
       /* 六爻排盤表（上爻到初爻） */
       var tableHtml='<div class=&quot;liuyao&quot;><div class=&quot;liuyao-head&quot;><span>爻位</span><span>六神</span><span style=&quot;text-align:left&quot;>六親 · 納甲</span><span>爻象</span><span>世應動</span></div>'+
         rows.slice().reverse().map(function(r){
-          var mark=(r.shi?&quot;世&quot;:&quot;&quot;)+(r.ying?&quot;應&quot;:&quot;&quot;)+(r.moving?(r.yang?&quot; ○動&quot;:&quot; ×動&quot;):&quot;&quot;)+(kw.indexOf(r.branch)>-1?&quot; 空&quot;:&quot;&quot;);
+          var mark=(r.shi?&quot;世&quot;:&quot;&quot;)+(r.ying?&quot;應&quot;:&quot;&quot;)+(r.moving?(r.yang?&quot; 老陽○動&quot;:&quot; 老陰×動&quot;):&quot;&quot;)+(kw.indexOf(r.branch)>-1?&quot; 空&quot;:&quot;&quot;);
           return '<div class=&quot;liuyao-row'+(r.moving?&quot; moving&quot;:&quot;&quot;)+'&quot;><span class=&quot;ly-pos&quot;>'+GUA_LINE_NAMES[r.i]+'</span>'+
             '<span class=&quot;ly-god&quot;>'+r.god+'</span>'+
             '<span class=&quot;ly-qin&quot;>'+r.qin+&quot; &quot;+r.stem+r.branch+r.el+
@@ -9263,7 +9263,7 @@ function doDivDraw(){ /* 文王卦專用；塔羅走洗牌＋扇形選牌 */
           for(var c2=0;c2<3;c2++)setCoinFace(c2,t.coins[c2]);
           fillGuaRow(line,t.sum);
           status2.textContent=GUA_LINE_NAMES[line]+&quot;落定：&quot;+t.coins.map(function(v){return v===2?&quot;字&quot;:&quot;背&quot;}).join(&quot;、&quot;)+
-            &quot;，共 &quot;+t.sum+&quot;，是&quot;+({6:&quot;老陰，會變&quot;,7:&quot;少陽&quot;,8:&quot;少陰&quot;,9:&quot;老陽，會變&quot;}[t.sum])+&quot;。&quot;;
+            &quot;，共 &quot;+t.sum+&quot;，是&quot;+({6:&quot;老陰，會變&quot;,7:&quot;陽爻&quot;,8:&quot;陰爻&quot;,9:&quot;老陽，會變&quot;}[t.sum])+&quot;。&quot;;
           line++;
           setTimeout(tossNext,380*slow);
         },580*slow);
@@ -11111,7 +11111,7 @@ function v11Pdf(title,resultId,btn,statusId){
  var doc=&quot;<!doctype html><html lang=\&quot;zh-Hant\&quot;><head><meta charset=\&quot;utf-8\&quot;><title>&quot;+escapeHtml(title)+&quot;</title>&quot;+
   &quot;<style>body{font-family:'PingFang TC','Microsoft JhengHei',sans-serif;color:#221a4a;line-height:1.8;padding:32px}h1{font-size:24px}pre{white-space:pre-wrap;font:inherit}.note{color:#554a78;border:1px dashed #c9971c;padding:10px 14px;border-radius:12px}@media print{.note{display:none}}</style></head><body>&quot;+
   &quot;<h1>&quot;+escapeHtml(title)+&quot;</h1><p class=\&quot;note\&quot;>這是本機產生的報告，沒有上傳。在列印視窗選「另存為PDF」即可下載；手機選分享／列印再存成PDF。</p>&quot;+
-  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.13 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
+  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.14 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
  w.document.open();w.document.write(doc);w.document.close();w.focus();
  if(status)status.textContent=&quot;已開列印視窗，請選「另存為PDF」下載。&quot;;
  setTimeout(function(){try{w.print()}catch(e){}},350);
@@ -11556,7 +11556,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>星座：</b>太陽月亮上升與行星位置用天文近似公式，靠近星座交界時請以專業星曆為準。</li>
         <li>全部解讀都是民俗文化與娛樂參考、傾向與時間窗參考，<b>不保證</b>結果，不取代醫療、法律與投資專業意見。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.13</b> · 2026-12-31（建置 v1.1.13）</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.14</b> · 2026-12-31（建置 v1.1.14）</p>
     </div>
   </section>
 
@@ -11572,7 +11572,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>下載與分享：</b>八字、紫微、合婚可下載PDF（列印視窗選「另存為PDF」，本機產生）；LINE分享只帶結論與官網連結，不自動帶出生年月日。</li>
         <li><b>先講清楚：</b>真 AI 聊天、會員帳號、雲端備份、管理後台、付費驗證都是規劃中、未推出；目前是本機規則式問答。未來完整版規劃一次性參考 NT$60、不用訂閱。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.13</b> · 2026-12-31（建置 v1.1.13）</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.14</b> · 2026-12-31（建置 v1.1.14）</p>
     </div>
   </section>
 
@@ -11681,10 +11681,10 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
       <li><b>離線：</b>網站第一次打開需網路，載入後主要排盤在本機計算；關閉後離線重開看瀏覽器快取、不保證。App 本機功能可離線使用，分享與寄信仍需網路。</li>
       <li><b>解讀：</b>照傳統命理規則排盤、白話講傾向與時間窗；民俗文化與娛樂參考，不保證準確或改運，不取代醫療、法律與投資專業意見。</li>
       <li><b>支援：</b><a href="#feedback">建議事項／修改事項／問題回報</a> · <a href="mailto:n0928191276@gmail.com">寄 Email 給作者</a> · <a href="https://www.facebook.com/profile.php?id=61597921484209" target="_blank" rel="noopener">FB 粉專</a>。請不要傳身分證字號、銀行帳號、密碼或驗證碼。</li>
-      <li><b>版本：</b>網站版本 v1.1.13 · 2026-12-31（建置 v1.1.13）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
+      <li><b>版本：</b>網站版本 v1.1.14 · 2026-12-31（建置 v1.1.14）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
     </ul>
   </div>
-  <p>© 2026 Musi天命AI · 網站版本 v1.1.13 · 2026-12-31</p>
+  <p>© 2026 Musi天命AI · 網站版本 v1.1.14 · 2026-12-31</p>
 </footer>
 
 <script>
