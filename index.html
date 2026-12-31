@@ -549,7 +549,17 @@
   .match-bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#e88ca0,var(--red));transition:width .8s ease}
   @media (prefers-reduced-motion: reduce){.match-bar .fill{transition:none}}
   .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-  @media (max-width:560px){.duo{grid-template-columns:1fr}}
+  @media (max-width:560px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.duo .mini{padding:10px 6px;min-width:0;overflow-wrap:anywhere}.duo .mini .gz{font-size:19px;line-height:1.35}.duo .mini .cap{font-size:13px}
+#match>.row2,#wedding>.row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+#match .person,#wedding .person{padding:4px 8px 12px;min-width:0}
+#match .person h3,#wedding .person h3{font-size:17px}
+#match .person .who-icon,#wedding .person .who-icon{font-size:24px}
+#match .person label.f,#wedding .person label.f{font-size:13px;line-height:1.35}
+#match .person input,#match .person select,#wedding .person input,#wedding .person select{min-width:0;padding:9px 6px;font-size:15px}
+#match .person .profile-pick,#wedding .person .profile-pick{padding:8px 6px}
+#match .profile-pick label,#wedding .profile-pick label{font-size:13px;line-height:1.35}
+#match .profile-pick-row,#wedding .profile-pick-row{flex-direction:column;align-items:stretch;gap:4px}
+#match .profile-pick-row a,#wedding .profile-pick-row a{font-size:13px;text-align:center}}
   .duo .mini{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:center}
   .duo .mini .gz{font-family:&quot;Songti TC&quot;,&quot;PMingLiU&quot;,serif;font-size:30px;font-weight:900}
   .duo .mini .cap{color:var(--muted);font-size:14px;font-weight:700}
@@ -1214,7 +1224,7 @@
   .deep-locked{filter:blur(5px);opacity:.55;user-select:none;pointer-events:none}
   .deep-price{display:inline-block;margin:8px 0;padding:5px 14px;border-radius:999px;background:linear-gradient(180deg,#ffe9a8,#f2c14e);color:#3a2408;font-weight:900}
   .pro-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-  @media (max-width:560px){.pro-grid{grid-template-columns:1fr}}
+  @media (max-width:560px){.pro-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.pro-card{padding:10px 8px}.pro-card h4{font-size:15px;line-height:1.4}.pro-card p{font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}}
   .pro-card{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
   .pro-card h4{margin:0 0 6px;font-size:18px;color:var(--gold)}
   .pro-card p{margin:4px 0;color:var(--muted);font-size:15.5px;word-break:break-word}
@@ -1555,6 +1565,20 @@
   .lunar-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)}
   .row2&gt;*,.lunar-grid&gt;*,.person,.card{min-width:0}
   @media (max-width:560px){.row2,.duo,.compare,.plans{grid-template-columns:minmax(0,1fr)}.wrap{padding:0 12px 56px}section.card{padding:20px 14px}}
+  @media (max-width:560px){#match .duo,#wedding .duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  #match .duo .mini,#wedding .duo .mini{padding:10px 6px}
+  #match .pro-card,#wedding .pro-card{padding:10px 8px}}
+  .match-records{margin-top:18px;border:1.5px solid var(--line);border-radius:18px;padding:14px;background:var(--card2)}
+  .match-records h3{margin:0 0 4px}
+  .match-records .sub{margin:0 0 10px}
+  .match-records input[type="text"],.match-records input[type="search"]{width:100%;box-sizing:border-box;min-height:50px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;margin:4px 0}
+  .match-record-list{margin-top:10px;display:grid;gap:8px}
+  .match-record{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);overflow-wrap:anywhere}
+  .match-record b{color:var(--gold)}
+  .match-record .meta{color:var(--muted);font-size:14.5px;line-height:1.55}
+  .match-record .acts{display:flex;gap:8px;margin-top:8px}
+  .match-record .acts button{flex:1;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+  .match-record-empty{color:var(--muted);font-weight:700;padding:8px 2px}
   .zw-chart{grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
   .zw-cell{min-width:0;overflow-wrap:anywhere;word-break:break-word}
   .zw-cell .pal,.zw-stars{overflow-wrap:anywhere}
@@ -2176,6 +2200,18 @@
     &lt;button class=&quot;ghost-btn&quot; id=&quot;match-save-profile&quot; type=&quot;button&quot;&gt;儲存兩個人到命盤庫&lt;/button&gt;
     &lt;div class=&quot;profile-status&quot; id=&quot;match-remember-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;err&quot; id=&quot;match-err&quot; role=&quot;alert&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;match-records&quot; id=&quot;match-records&quot;&gt;
+      &lt;h3&gt;合婚儲存&lt;/h3&gt;
+      &lt;p class=&quot;sub&quot;&gt;甲乙填完、點「合八字看姻緣」後，按下面儲存這次合婚。編號 001 開始，存甲＋乙、日期和備註，只存在這台裝置。&lt;/p&gt;
+      &lt;label class=&quot;f&quot; for=&quot;match-note&quot;&gt;備註（可以不填）&lt;/label&gt;
+      &lt;input type=&quot;text&quot; id=&quot;match-note&quot; placeholder=&quot;例如：朋友介紹、想結婚&quot; maxlength=&quot;60&quot; autocomplete=&quot;off&quot;&gt;
+      &lt;button class=&quot;ghost-btn&quot; id=&quot;match-record-save&quot; type=&quot;button&quot;&gt;儲存這次合婚&lt;/button&gt;
+      &lt;label class=&quot;f&quot; for=&quot;match-record-search&quot;&gt;搜尋合婚儲存&lt;/label&gt;
+      &lt;input type=&quot;search&quot; id=&quot;match-record-search&quot; placeholder=&quot;🔍 搜尋：001、甲、乙、日期、備註&quot; autocomplete=&quot;off&quot;&gt;
+      &lt;div class=&quot;profile-status&quot; id=&quot;match-record-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;match-record-list&quot; id=&quot;match-record-list&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
 
     &lt;div id=&quot;match-result&quot; aria-live=&quot;polite&quot;&gt;
       &lt;div class=&quot;big-score&quot;&gt;
@@ -10830,7 +10866,7 @@ function v11Pdf(title,resultId,btn,statusId){
  var doc=&quot;&lt;!doctype html&gt;&lt;html lang=\&quot;zh-Hant\&quot;&gt;&lt;head&gt;&lt;meta charset=\&quot;utf-8\&quot;&gt;&lt;title&gt;&quot;+escapeHtml(title)+&quot;&lt;/title&gt;&quot;+
   &quot;&lt;style&gt;body{font-family:&#x27;PingFang TC&#x27;,&#x27;Microsoft JhengHei&#x27;,sans-serif;color:#221a4a;line-height:1.8;padding:32px}h1{font-size:24px}pre{white-space:pre-wrap;font:inherit}.note{color:#554a78;border:1px dashed #c9971c;padding:10px 14px;border-radius:12px}@media print{.note{display:none}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&quot;+
   &quot;&lt;h1&gt;&quot;+escapeHtml(title)+&quot;&lt;/h1&gt;&lt;p class=\&quot;note\&quot;&gt;這是本機產生的報告，沒有上傳。在列印視窗選「另存為PDF」即可下載；手機選分享／列印再存成PDF。&lt;/p&gt;&quot;+
-  &quot;&lt;pre&gt;&quot;+escapeHtml(text)+&quot;&lt;/pre&gt;&lt;p&gt;Musi天命AI v1.1 · 2026-12-30 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&quot;;
+  &quot;&lt;pre&gt;&quot;+escapeHtml(text)+&quot;&lt;/pre&gt;&lt;p&gt;Musi天命AI v1.1.5 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&quot;;
  w.document.open();w.document.write(doc);w.document.close();w.focus();
  if(status)status.textContent=&quot;已開列印視窗，請選「另存為PDF」下載。&quot;;
  setTimeout(function(){try{w.print()}catch(e){}},350);
@@ -11000,6 +11036,83 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
   }
   watch(document);
   new MutationObserver(function(){watch(document);}).observe(document.body,{childList:true,subtree:true});
+})();
+
+(function(){
+  var KEY='musi-match-records-v1';
+  function el(id){return document.getElementById(id)}
+  function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
+  function pad(n){var t=String(n);while(t.length&lt;3)t='0'+t;return t}
+  function person(pre,fallback){
+    return {name:(el(pre+'-name').value||'').trim()||fallback,birth:el(pre+'-birth').value||'',
+      hour:el(pre+'-hour').value||'',gender:el(pre+'-gender').value||''};
+  }
+  function status(msg){var st=el('match-record-status');if(st){st.textContent=msg;st.classList.add('show')}}
+  function render(){
+    var list=el('match-record-list');if(!list)return;
+    var q=(el('match-record-search').value||'').trim().toLowerCase();
+    var rows=load().filter(function(r){
+      if(!q)return true;
+      var hay=[pad(r.seq),r.a.name,r.b.name,r.date,r.a.birth,r.b.birth,r.note||'',r.score||''].join(' ').toLowerCase();
+      return hay.indexOf(q)&gt;-1;
+    });
+    list.textContent='';
+    if(!rows.length){
+      var d=document.createElement('div');d.className='match-record-empty';
+      d.textContent=q?'找不到符合的合婚儲存。':'還沒有合婚儲存，甲乙填完點合婚後按「儲存這次合婚」。';
+      list.appendChild(d);return;
+    }
+    rows.slice().reverse().forEach(function(r){
+      var box=document.createElement('div');box.className='match-record';
+      var title=document.createElement('div');
+      var b=document.createElement('b');b.textContent=pad(r.seq)+' ';
+      title.appendChild(b);
+      title.appendChild(document.createTextNode(r.a.name+' ＋ '+r.b.name+(r.score?'　'+r.score:' ')));
+      var meta=document.createElement('div');meta.className='meta';
+      meta.textContent='日期：'+r.date+'｜'+r.a.name+' '+r.a.birth+'｜'+r.b.name+' '+r.b.birth+(r.note?'｜備註：'+r.note:'');
+      var acts=document.createElement('div');acts.className='acts';
+      var loadBtn=document.createElement('button');loadBtn.type='button';loadBtn.textContent='載入甲乙';
+      loadBtn.addEventListener('click',function(){
+        [['a',r.a],['b',r.b]].forEach(function(pair){
+          el(pair[0]+'-name').value=pair[1].name;el(pair[0]+'-birth').value=pair[1].birth;
+          if(pair[1].hour)el(pair[0]+'-hour').value=pair[1].hour;
+          if(pair[1].gender)el(pair[0]+'-gender').value=pair[1].gender;
+        });
+        el('match-note').value=r.note||'';
+        status('已載入 '+pad(r.seq)+' '+r.a.name+' ＋ '+r.b.name+'，按「合八字看姻緣」看盤。');
+        el('match-go').scrollIntoView({behavior:'auto',block:'center'});
+      });
+      var delBtn=document.createElement('button');delBtn.type='button';delBtn.textContent='刪除';
+      delBtn.addEventListener('click',function(){
+        save(load().filter(function(x){return x.seq!==r.seq}));
+        status('已刪除 '+pad(r.seq)+'。');render();
+      });
+      acts.appendChild(loadBtn);acts.appendChild(delBtn);
+      box.appendChild(title);box.appendChild(meta);box.appendChild(acts);
+      list.appendChild(box);
+    });
+  }
+  function init(){
+    if(!el('match-record-save'))return;
+    el('match-record-save').addEventListener('click',function(){
+      var a=person('a','甲'),b=person('b','乙');
+      if(!a.birth||!b.birth){status('甲乙生日都填完，再儲存這次合婚。');return}
+      var score=(el('match-score').textContent||'').trim();
+      var rows=load();
+      var seq=rows.reduce(function(m,r){return Math.max(m,r.seq||0)},0)+1;
+      var now=new Date();
+      var date=now.getFullYear()+'-'+pad(now.getMonth()+1).slice(1)+'-'+pad(now.getDate()).slice(1);
+      rows.push({seq:seq,a:a,b:b,date:date,note:(el('match-note').value||'').trim(),score:score});
+      if(!save(rows)){status('儲存失敗，這台裝置儲存空間可能已滿。');return}
+      el('match-note').value='';
+      status('已儲存 '+pad(seq)+' '+a.name+' ＋ '+b.name+'。');
+      render();
+    });
+    el('match-record-search').addEventListener('input',render);
+    render();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 &lt;/script&gt;
 &lt;/body&gt;
@@ -11198,7 +11311,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>星座：</b>太陽月亮上升與行星位置用天文近似公式，靠近星座交界時請以專業星曆為準。</li>
         <li>全部解讀都是民俗文化與娛樂參考、傾向與時間窗參考，<b>不保證</b>結果，不取代醫療、法律與投資專業意見。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.3</b> · 2026-12-31（建置 v1.1.3）</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.5</b> · 2026-12-31（建置 v1.1.5）</p>
     </div>
   </section>
 
@@ -11214,7 +11327,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>下載與分享：</b>八字、紫微、合婚可下載PDF（列印視窗選「另存為PDF」，本機產生）；LINE分享只帶結論與官網連結，不自動帶出生年月日。</li>
         <li><b>先講清楚：</b>真 AI 聊天、會員帳號、雲端備份、管理後台、付費驗證都是規劃中、未推出；目前是本機規則式問答。未來完整版規劃一次性參考 NT$60、不用訂閱。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.3</b> · 2026-12-31（建置 v1.1.3）</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.5</b> · 2026-12-31（建置 v1.1.5）</p>
     </div>
   </section>
 
@@ -11323,10 +11436,10 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
       <li><b>離線：</b>網站第一次打開需網路，載入後主要排盤在本機計算；關閉後離線重開看瀏覽器快取、不保證。App 本機功能可離線使用，分享與寄信仍需網路。</li>
       <li><b>解讀：</b>照傳統命理規則排盤、白話講傾向與時間窗；民俗文化與娛樂參考，不保證準確或改運，不取代醫療、法律與投資專業意見。</li>
       <li><b>支援：</b><a href="#feedback">建議事項／修改事項／問題回報</a> · <a href="mailto:n0928191276@gmail.com">寄 Email 給作者</a> · <a href="https://www.facebook.com/profile.php?id=61597921484209" target="_blank" rel="noopener">FB 粉專</a>。請不要傳身分證字號、銀行帳號、密碼或驗證碼。</li>
-      <li><b>版本：</b>網站版本 v1.1.3 · 2026-12-31（建置 v1.1.3）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
+      <li><b>版本：</b>網站版本 v1.1.5 · 2026-12-31（建置 v1.1.5）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
     </ul>
   </div>
-  <p>© 2026 Musi天命AI · 網站版本 v1.1.3 · 2026-12-31</p>
+  <p>© 2026 Musi天命AI · 網站版本 v1.1.5 · 2026-12-31</p>
 </footer>
 
 <script>
