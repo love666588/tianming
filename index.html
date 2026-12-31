@@ -1534,7 +1534,12 @@
   .mg-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   .mg-opts button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-size:15px;font-weight:800;padding:8px 2px;line-height:1.25;min-height:44px;cursor:pointer}
   .mg-opts button small{display:block;white-space:nowrap;font-size:11px;color:var(--muted);font-weight:700}
-  .mg-yao{display:block;font-size:14px;line-height:1.4;letter-spacing:0;font-weight:900;white-space:nowrap}
+  .mg-yao{display:flex;align-items:center;justify-content:center;gap:4px;height:22px;white-space:nowrap}
+  .mg-yao i{display:block;flex:none;height:6px;border-radius:3px;background:currentColor}
+  .mg-yao i.full{width:26px}
+  .mg-yao i.half{width:11px}
+  .mg-yao b{font-size:17px;line-height:1;font-weight:900}
+  .mg-opts button small.mg-name{font-size:12px;color:var(--ink);font-weight:900}
   .mg-opts button.on{background:var(--accent);border-color:var(--accent);color:#fff}
   .mg-opts button.on small{color:#fff}
   .mg-hidden{display:none}
@@ -2746,7 +2751,7 @@
         <option value=&quot;manual&quot;>手動輸入（自己擲銅錢）</option>
       </select>
       <div id=&quot;gua-manual&quot; style=&quot;display:none&quot;>
-        <p class=&quot;sub&quot; style=&quot;margin:8px 0 0&quot;><b>自己擲銅錢，這樣填最簡單：</b><br>1. 擲 3 枚銅錢，看是幾個「字」、幾個「背」。<br>2. <b>先填最下面「第 1 次（初爻）」</b>，再一層一層往上填，一共 6 次。<br>不用懂少陽、少陰，照你看到的按就好。陽爻是「——」，陰爻是「— —」，有○或×的是會變的爻。</p>
+        <p class=&quot;sub&quot; style=&quot;margin:8px 0 0&quot;><b>自己擲銅錢，這樣填最簡單：</b><br>1. 擲 3 枚銅錢，看是幾個「字」、幾個「背」。<br>2. <b>先填最下面「第 1 次（初爻）」</b>，再一層一層往上填，一共 6 次。<br>照你看到的按就好：陽爻是一整條粗線，陰爻是中間斷開兩段。背背背是老陽，後面加「○」；字字字是老陰，後面加「×」，有○或×的是會變的爻。</p>
         <div class=&quot;manual-gua&quot; id=&quot;gua-manual-rows&quot;></div>
         <p class=&quot;sub mg-preview&quot; id=&quot;gua-manual-preview&quot; aria-live=&quot;polite&quot;></p>
       </div>
@@ -8018,14 +8023,14 @@ if($(&quot;tarot-spread&quot;))$(&quot;tarot-spread&quot;).addEventListener(&quo
 (function(){
   var rows=$(&quot;gua-manual-rows&quot;);
   var names=[&quot;初爻&quot;,&quot;二爻&quot;,&quot;三爻&quot;,&quot;四爻&quot;,&quot;五爻&quot;,&quot;上爻&quot;];
-  var opts=[[7,&quot;——&quot;,&quot;字字背&quot;],[8,&quot;— —&quot;,&quot;字背背&quot;],[9,&quot;——○&quot;,&quot;背背背&quot;],[6,&quot;— —×&quot;,&quot;字字字&quot;]];
+  var opts=[[7,'<i class=&quot;full&quot;></i>',&quot;字字背&quot;,&quot;少陽&quot;],[8,'<i class=&quot;half&quot;></i><i class=&quot;half&quot;></i>',&quot;字背背&quot;,&quot;少陰&quot;],[9,'<i class=&quot;full&quot;></i><b>○</b>',&quot;背背背&quot;,&quot;老陽○&quot;],[6,'<i class=&quot;half&quot;></i><i class=&quot;half&quot;></i><b>×</b>',&quot;字字字&quot;,&quot;老陰×&quot;]];
   if(rows){
     var html=&quot;&quot;;
     for(var i=5;i>=0;i--){ /* 畫面由上爻排到初爻；填的時候從最下面初爻開始，往上填 */
       var hint=i===0?&quot;初爻・最下面，先填這裡&quot;:(i===5?&quot;上爻・最上面，最後填&quot;:names[i]);
       html+='<div class=&quot;mg-row&quot; data-mg-row=&quot;'+i+'&quot;><div class=&quot;mg-lab&quot;><b>第 '+(i+1)+' 次</b><small>'+hint+'</small></div>'+
         '<div class=&quot;mg-opts&quot; role=&quot;group&quot; aria-label=&quot;第 '+(i+1)+' 次擲到的銅錢&quot;>'+
-        opts.map(function(o){return '<button type=&quot;button&quot; data-mg-i=&quot;'+i+'&quot; data-mg-val=&quot;'+o[0]+'&quot; aria-pressed=&quot;false&quot;><span class=&quot;mg-yao&quot;>'+o[1]+'</span><small>'+o[2]+'</small></button>'}).join(&quot;&quot;)+
+        opts.map(function(o){return '<button type=&quot;button&quot; data-mg-i=&quot;'+i+'&quot; data-mg-val=&quot;'+o[0]+'&quot; aria-pressed=&quot;false&quot;><span class=&quot;mg-yao&quot; aria-hidden=&quot;true&quot;>'+o[1]+'</span><small class=&quot;mg-name&quot;>'+o[3]+'</small><small>'+o[2]+'</small></button>'}).join(&quot;&quot;)+
         '</div><select id=&quot;gua-manual-'+i+'&quot; class=&quot;mg-hidden&quot; tabindex=&quot;-1&quot; aria-hidden=&quot;true&quot;><option value=&quot;&quot; selected>還沒選</option>'+
         '<option value=&quot;7&quot;>少陽</option><option value=&quot;8&quot;>少陰</option><option value=&quot;9&quot;>老陽</option><option value=&quot;6&quot;>老陰</option></select></div>';
     }
@@ -11025,7 +11030,7 @@ function v11Pdf(title,resultId,btn,statusId){
  var doc=&quot;<!doctype html><html lang=\&quot;zh-Hant\&quot;><head><meta charset=\&quot;utf-8\&quot;><title>&quot;+escapeHtml(title)+&quot;</title>&quot;+
   &quot;<style>body{font-family:'PingFang TC','Microsoft JhengHei',sans-serif;color:#221a4a;line-height:1.8;padding:32px}h1{font-size:24px}pre{white-space:pre-wrap;font:inherit}.note{color:#554a78;border:1px dashed #c9971c;padding:10px 14px;border-radius:12px}@media print{.note{display:none}}</style></head><body>&quot;+
   &quot;<h1>&quot;+escapeHtml(title)+&quot;</h1><p class=\&quot;note\&quot;>這是本機產生的報告，沒有上傳。在列印視窗選「另存為PDF」即可下載；手機選分享／列印再存成PDF。</p>&quot;+
-  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.9 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
+  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.10 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
  w.document.open();w.document.write(doc);w.document.close();w.focus();
  if(status)status.textContent=&quot;已開列印視窗，請選「另存為PDF」下載。&quot;;
  setTimeout(function(){try{w.print()}catch(e){}},350);
@@ -11470,7 +11475,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>星座：</b>太陽月亮上升與行星位置用天文近似公式，靠近星座交界時請以專業星曆為準。</li>
         <li>全部解讀都是民俗文化與娛樂參考、傾向與時間窗參考，<b>不保證</b>結果，不取代醫療、法律與投資專業意見。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.9</b> · 2026-12-31（建置 v1.1.9）</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.10</b> · 2026-12-31（建置 v1.1.10）</p>
     </div>
   </section>
 
@@ -11486,7 +11491,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>下載與分享：</b>八字、紫微、合婚可下載PDF（列印視窗選「另存為PDF」，本機產生）；LINE分享只帶結論與官網連結，不自動帶出生年月日。</li>
         <li><b>先講清楚：</b>真 AI 聊天、會員帳號、雲端備份、管理後台、付費驗證都是規劃中、未推出；目前是本機規則式問答。未來完整版規劃一次性參考 NT$60、不用訂閱。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.9</b> · 2026-12-31（建置 v1.1.9）</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.10</b> · 2026-12-31（建置 v1.1.10）</p>
     </div>
   </section>
 
@@ -11595,10 +11600,10 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
       <li><b>離線：</b>網站第一次打開需網路，載入後主要排盤在本機計算；關閉後離線重開看瀏覽器快取、不保證。App 本機功能可離線使用，分享與寄信仍需網路。</li>
       <li><b>解讀：</b>照傳統命理規則排盤、白話講傾向與時間窗；民俗文化與娛樂參考，不保證準確或改運，不取代醫療、法律與投資專業意見。</li>
       <li><b>支援：</b><a href="#feedback">建議事項／修改事項／問題回報</a> · <a href="mailto:n0928191276@gmail.com">寄 Email 給作者</a> · <a href="https://www.facebook.com/profile.php?id=61597921484209" target="_blank" rel="noopener">FB 粉專</a>。請不要傳身分證字號、銀行帳號、密碼或驗證碼。</li>
-      <li><b>版本：</b>網站版本 v1.1.9 · 2026-12-31（建置 v1.1.9）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
+      <li><b>版本：</b>網站版本 v1.1.10 · 2026-12-31（建置 v1.1.10）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
     </ul>
   </div>
-  <p>© 2026 Musi天命AI · 網站版本 v1.1.9 · 2026-12-31</p>
+  <p>© 2026 Musi天命AI · 網站版本 v1.1.10 · 2026-12-31</p>
 </footer>
 
 <script>
