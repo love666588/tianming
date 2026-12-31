@@ -1344,6 +1344,32 @@
   @media (max-width:420px){.profile-pick-row{grid-template-columns:1fr}}
   #profile-search[hidden],#profile-search-label[hidden]{display:none!important}
   .profile-pick-note{margin:10px 0 0;color:var(--muted);font-size:15px;font-weight:700}
+  /* 數據管理列表（原創粉紫金，一列一筆） */
+  .profile-search-wrap{margin-top:16px}
+  .profile-search-wrap input{width:100%;min-height:56px;border-radius:999px;border:1.5px solid var(--gold2);
+    background:var(--card2);color:var(--ink);padding:12px 20px 12px 48px;font-size:18px;font-weight:700;
+    background-image:radial-gradient(circle at 24px 50%,transparent 7px,var(--gold2) 7.5px,var(--gold2) 9px,transparent 9.5px)}
+  .profile-list{gap:0;border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+  .profile-list:empty{border:none}
+  .profile-item{border:none;border-radius:0;padding:14px 16px;background:#fff7fb}
+  .profile-item:nth-child(even){background:#efe9ff}
+  @media (prefers-color-scheme: dark){.profile-item{background:#241a45}.profile-item:nth-child(even){background:#2e2054}}
+  .profile-item.active{border:none;box-shadow:inset 5px 0 0 var(--gold2)}
+  .profile-name{font-size:20px}
+  .profile-meta{font-size:16px;font-weight:800;color:var(--ink)}
+  .profile-chart{font-size:14.5px;color:var(--muted);font-weight:700;margin-top:3px}
+  .profile-btns{margin-top:10px}
+  .profile-btns button{min-height:46px}
+  .profile-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;
+    padding:10px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--card2)}
+  .profile-count{background:linear-gradient(120deg,#e7549a,#7c5cbf);color:#fff;border-radius:999px;
+    padding:7px 16px;font-weight:900;font-size:16px;white-space:nowrap}
+  .profile-add-round{width:58px;height:58px;border-radius:50%;border:none;flex:0 0 auto;cursor:pointer;
+    background:linear-gradient(180deg,#f3d67e,#d9a92e);color:#2a1e05;font-size:34px;font-weight:900;line-height:1;
+    box-shadow:0 6px 16px rgba(201,151,28,.4)}
+  .profile-add-round:active{transform:scale(.95)}
+  .profile-sort{min-height:50px;border-radius:999px;border:1.5px solid var(--gold2);background:transparent;
+    color:var(--gold);padding:9px 16px;font-size:15.5px;font-weight:900;white-space:nowrap;cursor:pointer}
   .person .profile-pick{margin-top:12px;padding:10px}
   .person .profile-pick-row{grid-template-columns:1fr}
   .person .profile-pick-row a{min-height:46px}
@@ -1623,15 +1649,22 @@
 
   &lt;!-- ===== 命盤庫：存很多人的生日，選一個自動帶入 ===== --&gt;
   &lt;section class=&quot;card&quot; id=&quot;profiles&quot;&gt;
-    &lt;h2&gt;命盤庫 · 一個人一筆&lt;span class=&quot;seal&quot;&gt;免費&lt;/span&gt;&lt;/h2&gt;
+    &lt;h2&gt;命盤數據管理 · 一個人一筆&lt;span class=&quot;seal&quot;&gt;免費&lt;/span&gt;&lt;/h2&gt;
     &lt;p class=&quot;sub&quot;&gt;免費查盤看四柱、日主、生肖；完整解盤 NT$60 預覽，測試期間免費、不扣款。自己、家人、朋友、客人存一次就好，一個人一筆。之後點「用這個人算」，八字、紫微、星座、水晶和命理問答會自動帶入，不用每次重打生日；合八字和結婚喜慶排盤都可以分別選兩個人。&lt;/p&gt;
     &lt;div class=&quot;profile-note&quot;&gt;&lt;b&gt;先講清楚：&lt;/b&gt;命盤只存在&lt;b&gt;這支手機的 App 本機儲存&lt;/b&gt;，不會上傳，也沒有帳號雲端同步；刪除 App 或清除 App 資料就會消失。換手機前，請先用下面的「匯出備份／匯入備份」自己保管備份檔。&lt;br&gt;&lt;b&gt;共用手機／瀏覽器提醒：&lt;/b&gt;命盤資料存在這台裝置的瀏覽器裡，如果手機或瀏覽器跟別人共用，別人打開這個網站／App 就可能看到命盤庫裡的姓名、生日等資料；共用裝置請不要存，或用完按下面「刪除全部個人資料」清掉。&lt;br&gt;&lt;b&gt;匯出備份檔提醒：&lt;/b&gt;備份檔含姓名／暱稱、生日、出生時間等個人資料，自己保管好，不要亂傳給別人、不要公開貼到社群。&lt;/div&gt;
     &lt;div class=&quot;profile-status&quot; id=&quot;profile-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
 
-    &lt;label class=&quot;f&quot; for=&quot;profile-search&quot; id=&quot;profile-search-label&quot; hidden&gt;找人（打暱稱）&lt;/label&gt;
-    &lt;input type=&quot;text&quot; id=&quot;profile-search&quot; placeholder=&quot;例如：媽媽&quot; autocomplete=&quot;off&quot; hidden&gt;
+    &lt;div class=&quot;profile-search-wrap&quot;&gt;
+      &lt;label class=&quot;f&quot; for=&quot;profile-search&quot; id=&quot;profile-search-label&quot;&gt;搜尋數據（姓名、生日、性別都可以）&lt;/label&gt;
+      &lt;input type=&quot;search&quot; id=&quot;profile-search&quot; placeholder=&quot;🔍 搜尋：例如 媽媽、1990、女&quot; autocomplete=&quot;off&quot;&gt;
+    &lt;/div&gt;
 
     &lt;div class=&quot;profile-list&quot; id=&quot;profile-list&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;profile-toolbar&quot;&gt;
+      &lt;span class=&quot;profile-count&quot; id=&quot;profile-count&quot;&gt;共 0 筆&lt;/span&gt;
+      &lt;button type=&quot;button&quot; class=&quot;profile-add-round&quot; id=&quot;profile-add-round&quot; aria-label=&quot;新增一個人&quot;&gt;＋&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;profile-sort&quot; id=&quot;profile-sort&quot;&gt;⇅ 排序：預設優先&lt;/button&gt;
+    &lt;/div&gt;
 
     &lt;button class=&quot;big-btn&quot; id=&quot;profile-add-toggle&quot; type=&quot;button&quot; onclick=&quot;return window.__profileAdd&amp;&amp;window.__profileAdd(event)&quot;&gt;＋ 新增一個人&lt;/button&gt;
 
@@ -10078,11 +10111,19 @@ function profileStatus(msg){
   el.textContent=msg+(profileStorageOk?&quot;&quot;:&quot;（注意：這支手機現在存不進本機儲存，關掉頁面可能會不見，先用匯出備份留一份。）&quot;);
   el.classList.add(&quot;show&quot;);
 }
+var profileSortMode=&quot;default&quot;;
 function profileSorted(){
   return profileState.profiles.slice().sort(function(a,b){
+    if(profileSortMode===&quot;name&quot;)return a.name.localeCompare(b.name,&quot;zh-Hant&quot;);
+    if(profileSortMode===&quot;birth&quot;)return a.birth&lt;b.birth?-1:a.birth&gt;b.birth?1:0;
     var da=a.id===profileState.defaultId?0:1,db=b.id===profileState.defaultId?0:1;
     return da-db;
   });
+}
+function profileRowLabel(p){
+  var a=p.birth.split(&quot;-&quot;);
+  var hour=p.hour===&quot;unknown&quot;?&quot;時辰未知&quot;:pad(+p.hour)+&quot;時&quot;;
+  return a[0]+&quot;年&quot;+a[1]+&quot;月&quot;+a[2]+&quot;日&quot;+hour+&quot;【&quot;+p.gender+&quot;】&quot;;
 }
 function profileChartLabel(p){
   try{
@@ -10093,22 +10134,22 @@ function profileChartLabel(p){
 }
 function profileRender(){
   var q=($(&quot;profile-search&quot;).value||&quot;&quot;).trim();
-  var list=profileSorted().filter(function(p){return !q||p.name.indexOf(q)&gt;-1});
+  var list=profileSorted().filter(function(p){return !q||p.name.indexOf(q)&gt;-1||p.birth.indexOf(q)&gt;-1||p.gender===q||profileRowLabel(p).indexOf(q)&gt;-1});
   var box=$(&quot;profile-list&quot;);
   if(!profileState.profiles.length){
     box.innerHTML=&#x27;&lt;div class=&quot;profile-empty&quot;&gt;命盤庫還是空的。先在下面存第一個人（通常是自己），之後算命就不用再打生日了。&lt;/div&gt;&#x27;;
   }else if(!list.length){
     box.innerHTML=&#x27;&lt;div class=&quot;profile-empty&quot;&gt;找不到叫「&#x27;+escapeHtml(q)+&#x27;」的人，換個暱稱找找看。&lt;/div&gt;&#x27;;
   }else{
-    box.innerHTML=list.map(function(p){
+    box.innerHTML=list.map(function(p,idx){
       var isDefault=p.id===profileState.defaultId,isActive=p.id===profileState.activeId;
       var armed=profileDeleteArmedId===p.id;
       return &#x27;&lt;div class=&quot;profile-item&#x27;+(isActive?&quot; active&quot;:&quot;&quot;)+&#x27;&quot;&gt;&#x27;+
         &#x27;&lt;div class=&quot;profile-head&quot;&gt;&lt;div class=&quot;profile-ava&quot; aria-hidden=&quot;true&quot;&gt;&#x27;+escapeHtml(p.name.charAt(0))+&#x27;&lt;/div&gt;&#x27;+
-        &#x27;&lt;div class=&quot;profile-main&quot;&gt;&lt;div class=&quot;profile-name&quot;&gt;&#x27;+escapeHtml(p.name)+
+        &#x27;&lt;div class=&quot;profile-main&quot;&gt;&lt;div class=&quot;profile-name&quot;&gt;(&#x27;+ (idx+1) +&#x27;) &#x27;+escapeHtml(p.name)+
         (isDefault?&#x27;&lt;span class=&quot;profile-badge me&quot;&gt;我自己 · 預設&lt;/span&gt;&#x27;:&quot;&quot;)+
         (isActive?&#x27;&lt;span class=&quot;profile-badge&quot;&gt;使用中&lt;/span&gt;&#x27;:&quot;&quot;)+&#x27;&lt;/div&gt;&#x27;+
-        &#x27;&lt;div class=&quot;profile-meta&quot;&gt;&#x27;+profileBirthLabel(p)+&#x27; · &#x27;+profileHourLabel(p)+&#x27; · &#x27;+p.gender+&#x27;&lt;/div&gt;&lt;div class=&quot;profile-meta&quot; style=&quot;margin-top:6px;font-weight:800;color:var(--ink)&quot;&gt;&#x27;+profileChartLabel(p)+&#x27;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&#x27;+
+        &#x27;&lt;div class=&quot;profile-meta&quot;&gt;&#x27;+profileRowLabel(p)+&#x27;&lt;/div&gt;&lt;div class=&quot;profile-chart&quot;&gt;&#x27;+profileChartLabel(p)+&#x27;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&#x27;+
         &#x27;&lt;div class=&quot;profile-btns&quot;&gt;&#x27;+
         &#x27;&lt;button type=&quot;button&quot; class=&quot;use&quot; data-act=&quot;use&quot; data-id=&quot;&#x27;+escapeHtml(p.id)+&#x27;&quot;&gt;用這個人算&lt;/button&gt;&#x27;+
         &#x27;&lt;button type=&quot;button&quot; data-act=&quot;edit&quot; data-id=&quot;&#x27;+escapeHtml(p.id)+&#x27;&quot;&gt;修改&lt;/button&gt;&#x27;+
@@ -10119,9 +10160,9 @@ function profileRender(){
         &#x27;&lt;/div&gt;&lt;/div&gt;&#x27;;
     }).join(&quot;&quot;);
   }
-  var showSearch=profileState.profiles.length&gt;=6;
-  $(&quot;profile-search&quot;).hidden=!showSearch;
-  $(&quot;profile-search-label&quot;).hidden=!showSearch;
+  $(&quot;profile-search&quot;).hidden=false;
+  $(&quot;profile-search-label&quot;).hidden=false;
+  var cnt=$(&quot;profile-count&quot;);if(cnt)cnt.textContent=&quot;共 &quot;+profileState.profiles.length+&quot; 筆&quot;+(q?&quot;（找到 &quot;+list.length+&quot; 筆）&quot;:&quot;&quot;);
   profileRenderPickers();
 }
 function profileRenderPickers(){
@@ -10250,6 +10291,14 @@ $(&quot;profile-default-toggle&quot;).addEventListener(&quot;click&quot;,functio
   profileSyncDefaultToggle();
 });
 $(&quot;profile-search&quot;).addEventListener(&quot;input&quot;,profileRender);
+var profileAddRound=$(&quot;profile-add-round&quot;);
+if(profileAddRound)profileAddRound.addEventListener(&quot;click&quot;,function(e){window.__profileAdd(e)});
+var profileSortBtn=$(&quot;profile-sort&quot;);
+if(profileSortBtn)profileSortBtn.addEventListener(&quot;click&quot;,function(){
+  profileSortMode=profileSortMode===&quot;default&quot;?&quot;name&quot;:profileSortMode===&quot;name&quot;?&quot;birth&quot;:&quot;default&quot;;
+  profileSortBtn.textContent=&quot;⇅ 排序：&quot;+(profileSortMode===&quot;default&quot;?&quot;預設優先&quot;:profileSortMode===&quot;name&quot;?&quot;姓名&quot;:&quot;生日&quot;);
+  profileRender();
+});
 $(&quot;profile-form&quot;).addEventListener(&quot;submit&quot;,function(e){
   e.preventDefault();
   var name=$(&quot;profile-name&quot;).value.trim().slice(0,20);
@@ -11149,7 +11198,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>星座：</b>太陽月亮上升與行星位置用天文近似公式，靠近星座交界時請以專業星曆為準。</li>
         <li>全部解讀都是民俗文化與娛樂參考、傾向與時間窗參考，<b>不保證</b>結果，不取代醫療、法律與投資專業意見。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.2</b> · 2026-12-31（建置 v1.1.2）</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.3</b> · 2026-12-31（建置 v1.1.3）</p>
     </div>
   </section>
 
@@ -11165,7 +11214,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>下載與分享：</b>八字、紫微、合婚可下載PDF（列印視窗選「另存為PDF」，本機產生）；LINE分享只帶結論與官網連結，不自動帶出生年月日。</li>
         <li><b>先講清楚：</b>真 AI 聊天、會員帳號、雲端備份、管理後台、付費驗證都是規劃中、未推出；目前是本機規則式問答。未來完整版規劃一次性參考 NT$60、不用訂閱。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.2</b> · 2026-12-31（建置 v1.1.2）</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.3</b> · 2026-12-31（建置 v1.1.3）</p>
     </div>
   </section>
 
@@ -11274,10 +11323,10 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
       <li><b>離線：</b>網站第一次打開需網路，載入後主要排盤在本機計算；關閉後離線重開看瀏覽器快取、不保證。App 本機功能可離線使用，分享與寄信仍需網路。</li>
       <li><b>解讀：</b>照傳統命理規則排盤、白話講傾向與時間窗；民俗文化與娛樂參考，不保證準確或改運，不取代醫療、法律與投資專業意見。</li>
       <li><b>支援：</b><a href="#feedback">建議事項／修改事項／問題回報</a> · <a href="mailto:n0928191276@gmail.com">寄 Email 給作者</a> · <a href="https://www.facebook.com/profile.php?id=61597921484209" target="_blank" rel="noopener">FB 粉專</a>。請不要傳身分證字號、銀行帳號、密碼或驗證碼。</li>
-      <li><b>版本：</b>網站版本 v1.1.2 · 2026-12-31（建置 v1.1.2）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
+      <li><b>版本：</b>網站版本 v1.1.3 · 2026-12-31（建置 v1.1.3）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
     </ul>
   </div>
-  <p>© 2026 Musi天命AI · 網站版本 v1.1.2 · 2026-12-31</p>
+  <p>© 2026 Musi天命AI · 網站版本 v1.1.3 · 2026-12-31</p>
 </footer>
 
 <script>
