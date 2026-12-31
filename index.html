@@ -1531,9 +1531,10 @@
   .mg-row.next{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
   .mg-lab b{display:block;font-size:17px;line-height:1.25}
   .mg-lab small{display:block;color:var(--muted);font-size:12px;font-weight:700;line-height:1.35}
-  .mg-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .mg-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   .mg-opts button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-size:15px;font-weight:800;padding:8px 2px;line-height:1.25;min-height:44px;cursor:pointer}
   .mg-opts button small{display:block;white-space:nowrap;font-size:11px;color:var(--muted);font-weight:700}
+  .mg-yao{display:block;font-size:14px;line-height:1.4;letter-spacing:0;font-weight:900;white-space:nowrap}
   .mg-opts button.on{background:var(--accent);border-color:var(--accent);color:#fff}
   .mg-opts button.on small{color:#fff}
   .mg-hidden{display:none}
@@ -2728,6 +2729,10 @@
     <div id=&quot;tarot-spread-wrap&quot;>
       <label class=&quot;f&quot;>選塔羅牌陣（基本解牌免費，完整解牌測試期間免費看，不會扣款）</label>
       <div class=&quot;spread-grid&quot; id=&quot;tarot-spread&quot;>
+        <button type=&quot;button&quot; data-spread=&quot;daily&quot;>每日一牌<small>今日提醒 · 1張</small></button>
+        <button type=&quot;button&quot; data-spread=&quot;yesno&quot;>是否占卜<small>答案原因提醒 · 3張</small></button>
+        <button type=&quot;button&quot; data-spread=&quot;choice&quot;>二選一<small>A路B路比較 · 3張</small></button>
+        <button type=&quot;button&quot; data-spread=&quot;love&quot;>感情三張<small>你對方關係 · 3張</small></button>
         <button type=&quot;button&quot; data-spread=&quot;single&quot;>單張<small>核心提醒 · 1張</small></button>
         <button type=&quot;button&quot; data-spread=&quot;three&quot; class=&quot;on&quot;>三張<small>過去現在未來 · 3張</small></button>
         <button type=&quot;button&quot; data-spread=&quot;cross&quot;>十字牌陣<small>現況挑戰建議 · 5張</small></button>
@@ -2741,7 +2746,7 @@
         <option value=&quot;manual&quot;>手動輸入（自己擲銅錢）</option>
       </select>
       <div id=&quot;gua-manual&quot; style=&quot;display:none&quot;>
-        <p class=&quot;sub&quot; style=&quot;margin:8px 0 0&quot;><b>自己擲銅錢，這樣填最簡單：</b><br>1. 擲 3 枚銅錢，看是幾個「字」、幾個「背」。<br>2. <b>先填最下面「第 1 次（初爻）」</b>，再一層一層往上填，一共 6 次。<br>不用懂少陽、少陰，照你看到的按就好。</p>
+        <p class=&quot;sub&quot; style=&quot;margin:8px 0 0&quot;><b>自己擲銅錢，這樣填最簡單：</b><br>1. 擲 3 枚銅錢，看是幾個「字」、幾個「背」。<br>2. <b>先填最下面「第 1 次（初爻）」</b>，再一層一層往上填，一共 6 次。<br>不用懂少陽、少陰，照你看到的按就好。陽爻是「——」，陰爻是「— —」，有○或×的是會變的爻。</p>
         <div class=&quot;manual-gua&quot; id=&quot;gua-manual-rows&quot;></div>
         <p class=&quot;sub mg-preview&quot; id=&quot;gua-manual-preview&quot; aria-live=&quot;polite&quot;></p>
       </div>
@@ -2750,6 +2755,12 @@
     <label class=&quot;f&quot; for=&quot;div-question&quot;>把你的問題寫下來（寫清楚一點，解牌比較貼近你）</label>
     <input type=&quot;text&quot; id=&quot;div-question&quot; placeholder=&quot;例如：我跟他還有機會嗎？／我的鑰匙不見了，找得到嗎？&quot; maxlength=&quot;80&quot; autocomplete=&quot;off&quot;>
     <div class=&quot;err&quot; id=&quot;div-question-err&quot; role=&quot;alert&quot;></div>
+    <div class=&quot;chips&quot; id=&quot;div-q-chips&quot; aria-label=&quot;問題範例&quot;>
+      <button type=&quot;button&quot; data-q=&quot;我跟他還有機會嗎？&quot;>我跟他還有機會嗎？</button>
+      <button type=&quot;button&quot; data-q=&quot;這份工作要不要換？&quot;>這份工作要不要換？</button>
+      <button type=&quot;button&quot; data-q=&quot;最近財運要注意什麼？&quot;>最近財運要注意什麼？</button>
+      <button type=&quot;button&quot; data-q=&quot;我該選哪一個比較好？&quot;>我該選哪一個比較好？</button>
+    </div>
 
     <div class=&quot;div-stage&quot; id=&quot;div-stage&quot; aria-live=&quot;polite&quot;></div>
     <button class=&quot;big-btn&quot; id=&quot;div-draw&quot; type=&quot;button&quot;>洗牌，親手選三張塔羅牌</button>
@@ -2764,9 +2775,11 @@
         <button class=&quot;copy-btn&quot; id=&quot;div-copy&quot; type=&quot;button&quot;>複製占卜結果，傳給朋友</button>
         <button class=&quot;copy-btn&quot; id=&quot;div-line&quot; type=&quot;button&quot;>LINE分享塔羅結果</button>
         <button class=&quot;copy-btn&quot; id=&quot;div-img&quot; type=&quot;button&quot;>做成占卜圖，傳給朋友</button>
+        <button class=&quot;copy-btn&quot; id=&quot;div-clarify&quot; type=&quot;button&quot; style=&quot;display:none&quot;>還不清楚？加抽一張補充牌</button>
         <button class=&quot;copy-btn&quot; id=&quot;div-again&quot; type=&quot;button&quot;>換一個問題再抽</button>
         <button class=&quot;copy-btn&quot; id=&quot;div-deep-btn&quot; type=&quot;button&quot;>完整解盤 NT$60 預覽（測試免費，不扣款）</button>
       </div>
+      <div id=&quot;tarot-journal&quot; style=&quot;margin-top:14px&quot;></div>
       <p class=&quot;sub&quot; style=&quot;margin:14px 0 0&quot;>占卜是看傾向、給方向，幫你把心裡的事想清楚；感情要不要追、錢要不要投、工作要不要換，最後還是你自己做主。保證獲利、保證在一起的說法，先當詐騙。</p>
     </div>
   </section>
@@ -7900,6 +7913,10 @@ var DIV_CARDS=[
 var DIV_TOPICS={love:&quot;感情&quot;,money:&quot;財運&quot;,work:&quot;工作&quot;,lost:&quot;尋物&quot;};
 
 var TAROT_SPREADS={
+  daily:{name:&quot;每日一牌&quot;,core:0,positions:[&quot;今日提醒&quot;]},
+  yesno:{name:&quot;是否占卜&quot;,core:0,positions:[&quot;答案&quot;,&quot;原因&quot;,&quot;提醒&quot;]},
+  choice:{name:&quot;二選一牌陣&quot;,core:2,positions:[&quot;選項A&quot;,&quot;選項B&quot;,&quot;選擇提醒&quot;]},
+  love:{name:&quot;感情三張&quot;,core:2,positions:[&quot;你的心&quot;,&quot;對方的心&quot;,&quot;關係走向&quot;]},
   single:{name:&quot;單張牌陣&quot;,core:0,positions:[&quot;核心提醒&quot;]},
   three:{name:&quot;三張牌陣&quot;,core:1,positions:[&quot;過去&quot;,&quot;現在&quot;,&quot;未來&quot;]},
   cross:{name:&quot;十字牌陣&quot;,core:0,positions:[&quot;現況&quot;,&quot;挑戰&quot;,&quot;過去&quot;,&quot;未來&quot;,&quot;建議&quot;]},
@@ -7956,7 +7973,11 @@ function divNote(){
     $(&quot;div-free-note&quot;).textContent=tarotFreeUsed()?
       &quot;塔羅&quot;+sp.name+&quot;（&quot;+sp.positions.join(&quot;、&quot;)+&quot;）；第一次免費、之後一直免費測試；完整版測試期間免費看，不會扣款。&quot;:
       &quot;塔羅&quot;+sp.name+&quot;（&quot;+sp.positions.join(&quot;、&quot;)+&quot;）；第一次免費、之後一直免費測試；完整版測試期間免費看，不會扣款。&quot;;
+    if(tarotSpread===&quot;daily&quot;)$(&quot;div-free-note&quot;).textContent=&quot;每日一牌：今天抽到的就是今天的提醒，同一天再抽還是同一張，明天才換新的。問題可以不填。&quot;;
+    if(tarotSpread===&quot;yesno&quot;)$(&quot;div-free-note&quot;).textContent=&quot;是否占卜：把問題寫成可以回答「要不要、會不會」的句子，抽答案、原因、提醒三張一起看。&quot;;
+    if(tarotSpread===&quot;choice&quot;)$(&quot;div-free-note&quot;).textContent=&quot;二選一：問題裡寫清兩個選項（例如：留原公司還是換新工作？），A、B 兩條路並排比較。&quot;;
     $(&quot;div-draw&quot;).textContent=tarotPhase===&quot;fan&quot;?&quot;重新洗牌&quot;:&quot;洗牌，親手選&quot;+sp.positions.length+&quot;張塔羅牌&quot;;
+    tarotJournalRender();
   }else{
     $(&quot;div-free-note&quot;).textContent=guaFreeUsed()?
       &quot;文王卦六爻排盤：本卦、互卦、變卦、世應、六親、六神、納甲，可問尋物；第一次免費、之後一直免費測試；尋物方向位置與應期在完整版，測試期間免費看，不會扣款。&quot;:
@@ -7997,14 +8018,14 @@ if($(&quot;tarot-spread&quot;))$(&quot;tarot-spread&quot;).addEventListener(&quo
 (function(){
   var rows=$(&quot;gua-manual-rows&quot;);
   var names=[&quot;初爻&quot;,&quot;二爻&quot;,&quot;三爻&quot;,&quot;四爻&quot;,&quot;五爻&quot;,&quot;上爻&quot;];
-  var opts=[[7,&quot;字字背&quot;,&quot;2字1背&quot;],[8,&quot;字背背&quot;,&quot;1字2背&quot;],[9,&quot;背背背&quot;,&quot;3背會變&quot;],[6,&quot;字字字&quot;,&quot;3字會變&quot;]];
+  var opts=[[7,&quot;——&quot;,&quot;字字背&quot;],[8,&quot;— —&quot;,&quot;字背背&quot;],[9,&quot;——○&quot;,&quot;背背背&quot;],[6,&quot;— —×&quot;,&quot;字字字&quot;]];
   if(rows){
     var html=&quot;&quot;;
     for(var i=5;i>=0;i--){ /* 畫面由上爻排到初爻；填的時候從最下面初爻開始，往上填 */
       var hint=i===0?&quot;初爻・最下面，先填這裡&quot;:(i===5?&quot;上爻・最上面，最後填&quot;:names[i]);
       html+='<div class=&quot;mg-row&quot; data-mg-row=&quot;'+i+'&quot;><div class=&quot;mg-lab&quot;><b>第 '+(i+1)+' 次</b><small>'+hint+'</small></div>'+
         '<div class=&quot;mg-opts&quot; role=&quot;group&quot; aria-label=&quot;第 '+(i+1)+' 次擲到的銅錢&quot;>'+
-        opts.map(function(o){return '<button type=&quot;button&quot; data-mg-i=&quot;'+i+'&quot; data-mg-val=&quot;'+o[0]+'&quot; aria-pressed=&quot;false&quot;>'+o[1]+'<small>'+o[2]+'</small></button>'}).join(&quot;&quot;)+
+        opts.map(function(o){return '<button type=&quot;button&quot; data-mg-i=&quot;'+i+'&quot; data-mg-val=&quot;'+o[0]+'&quot; aria-pressed=&quot;false&quot;><span class=&quot;mg-yao&quot;>'+o[1]+'</span><small>'+o[2]+'</small></button>'}).join(&quot;&quot;)+
         '</div><select id=&quot;gua-manual-'+i+'&quot; class=&quot;mg-hidden&quot; tabindex=&quot;-1&quot; aria-hidden=&quot;true&quot;><option value=&quot;&quot; selected>還沒選</option>'+
         '<option value=&quot;7&quot;>少陽</option><option value=&quot;8&quot;>少陰</option><option value=&quot;9&quot;>老陽</option><option value=&quot;6&quot;>老陰</option></select></div>';
     }
@@ -8840,8 +8861,41 @@ function renderDivStage(drawn){
       '<p class=&quot;stage-status&quot; id=&quot;stage-status&quot;>心裡想著你的問題，按下面起卦，銅錢會一爻一爻落下，六爻由下往上生成。</p>';
   }
 }
+function tarotDailySeed(){
+  var d=new Date(),key=d.getFullYear()+&quot;-&quot;+(d.getMonth()+1)+&quot;-&quot;+d.getDate(),h=2166136261;
+  for(var i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,16777619)}
+  return h>>>0;
+}
+function tarotSeededDeck(seed){
+  var idx=DIV_CARDS.map(function(_,i){return i}),s=seed||1;
+  function rnd(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}
+  for(var i=idx.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t}
+  return idx;
+}
+var TAROT_JOURNAL_KEY=&quot;musi-tarot-journal-v1&quot;;
+function tarotJournalLoad(){try{var a=JSON.parse(localStorage.getItem(TAROT_JOURNAL_KEY)||&quot;[]&quot;);return Array.isArray(a)?a:[]}catch(e){return[]}}
+function tarotJournalRender(){
+  var box=$(&quot;tarot-journal&quot;);if(!box)return;
+  var list=tarotJournalLoad();
+  if(divMode!==&quot;tarot&quot;||!list.length){box.innerHTML=&quot;&quot;;return;}
+  box.innerHTML='<p class=&quot;sub&quot; style=&quot;margin:0 0 6px&quot;><b>我的塔羅日誌</b>（只存在這支手機，最多留 20 次）'+
+    ' <button type=&quot;button&quot; id=&quot;tarot-journal-clear&quot; class=&quot;copy-btn&quot; style=&quot;padding:2px 10px&quot;>清除日誌</button></p>'+
+    list.slice(0,5).map(function(e){
+      return '<p class=&quot;sub&quot; style=&quot;margin:2px 0&quot;>'+escapeHtml(e.d||&quot;&quot;)+&quot;｜&quot;+escapeHtml(e.spread||&quot;&quot;)+&quot;｜&quot;+escapeHtml(e.q||&quot;&quot;)+&quot;<br>&quot;+escapeHtml((e.names||[]).join(&quot;／&quot;))+&quot;</p>&quot;;
+    }).join(&quot;&quot;);
+  var clr=$(&quot;tarot-journal-clear&quot;);
+  if(clr)clr.addEventListener(&quot;click&quot;,function(){try{localStorage.removeItem(TAROT_JOURNAL_KEY)}catch(e){}tarotJournalRender();});
+}
+function tarotJournalSave(entry){
+  try{
+    var list=tarotJournalLoad();list.unshift(entry);
+    localStorage.setItem(TAROT_JOURNAL_KEY,JSON.stringify(list.slice(0,20)));
+  }catch(e){}
+  tarotJournalRender();
+}
 function startTarotShuffle(){
   if(divBusy)return;
+  if(tarotSpread===&quot;daily&quot;&amp;&amp;!$(&quot;div-question&quot;).value.trim())$(&quot;div-question&quot;).value=&quot;今天的提醒是什麼？&quot;;
   if(!$(&quot;div-question&quot;).value.trim()){
     var q=$(&quot;div-question&quot;),err=$(&quot;div-question-err&quot;);
     err.textContent=&quot;請先輸入你的問題，寫清楚想問什麼，再按洗牌選牌。空白不能抽。&quot;;
@@ -8852,7 +8906,7 @@ function startTarotShuffle(){
   }
   $(&quot;div-question-err&quot;).classList.remove(&quot;show&quot;);$(&quot;div-question&quot;).classList.remove(&quot;invalid&quot;);
   tarotSnap={q:divQuestionText(),topic:divTopic,topicName:DIV_TOPICS[divTopic],spread:tarotSpread,positions:DIV_POS.slice()};
-  tarotDeck=shuffledDeck();tarotPicks=[];tarotPhase=&quot;shuffling&quot;;divBusy=true;
+  tarotDeck=tarotSpread===&quot;daily&quot;?tarotSeededDeck(tarotDailySeed()):shuffledDeck();tarotPicks=[];tarotPhase=&quot;shuffling&quot;;divBusy=true;
   $(&quot;div-result&quot;).classList.remove(&quot;show&quot;);
   var btn=$(&quot;div-draw&quot;);btn.disabled=true;btn.textContent=&quot;洗牌中…心裡想著你的問題&quot;;
   renderDivStage();
@@ -8866,7 +8920,7 @@ function pickFanCard(pos,btn){
   if(tarotPhase!==&quot;fan&quot;||tarotPicks.length>=DIV_POS.length)return;
   if(tarotPicks.some(function(pk){return pk.pos===pos}))return;
   var order=tarotPicks.length;
-  tarotPicks.push({pos:pos,idx:tarotDeck[pos],rev:Math.random()<0.25});saveTarotState();
+  tarotPicks.push({pos:pos,idx:tarotSnap&amp;&amp;tarotSnap.spread===&quot;daily&quot;?tarotDeck[0]:tarotDeck[pos],rev:tarotSnap&amp;&amp;tarotSnap.spread===&quot;daily&quot;?(tarotDailySeed()%4===0):Math.random()<0.25});saveTarotState();
   btn.classList.add(&quot;picked&quot;);
   btn.querySelector(&quot;.pick-badge&quot;).textContent=&quot;✓&quot;+(order+1);
   btn.setAttribute(&quot;aria-pressed&quot;,&quot;true&quot;);
@@ -8899,6 +8953,16 @@ function revealTarot(){
     }
   })();
 }
+function tarotGroupNote(drawn){
+  var major=drawn.filter(function(d){return d.idx<22}).length;
+  var suits=[[&quot;權杖（行動與熱情）&quot;,22,35],[&quot;聖杯（感情與感受）&quot;,36,49],[&quot;寶劍（想法與溝通）&quot;,50,63],[&quot;錢幣（金錢與實務）&quot;,64,77]];
+  var counts=suits.map(function(s){return [s[0],drawn.filter(function(d){return d.idx>=s[1]&amp;&amp;d.idx<=s[2]}).length]});
+  counts.sort(function(a,b){return b[1]-a[1]});
+  var rev=drawn.filter(function(d){return d.rev}).length;
+  var out=&quot;大牌 &quot;+major+&quot; 張&quot;+(major>=Math.ceil(drawn.length/2)?&quot;（這件事對你影響比較大，不只是小插曲）&quot;:&quot;&quot;)+&quot;、逆位 &quot;+rev+&quot; 張&quot;;
+  if(counts[0][1]>0)out+=&quot;；最多的是&quot;+counts[0][0]+&quot; &quot;+counts[0][1]+&quot; 張，這一塊是整組的重點&quot;;
+  return out+&quot;。&quot;;
+}
 function finishTarot(drawn){
   divBusy=false;tarotPhase=&quot;done&quot;;clearTarotState();
   var btn=$(&quot;div-draw&quot;);btn.disabled=false;
@@ -8921,7 +8985,10 @@ function finishTarot(drawn){
     drawn.map(function(d,i){
       var role=i===coreIdx?&quot;這是整組的關鍵，先看這張的提醒&quot;:(i===lastIdx&amp;&amp;drawn.length>1?&quot;這是下一步，照這張的方向做&quot;:&quot;這張補看背景與過程&quot;);
       return &quot;<br>&quot;+DIV_POS[i]+&quot;「&quot;+names[i]+&quot;」（&quot;+d.card[2]+&quot;）——&quot;+role+&quot;。&quot;;
-    }).join(&quot;&quot;)+&quot;<br><b>下一步：</b>&quot;+drawn[lastIdx].card[8];
+    }).join(&quot;&quot;)+
+    (tarotSnap.spread===&quot;yesno&quot;?&quot;<br><b>答案傾向：</b>&quot;+(drawn[0].rev?&quot;先不要急著做，或再等等——答案牌逆位，原因牌「&quot;+names[1]+&quot;」是卡住的地方，提醒牌「&quot;+names[2]+&quot;」先做到再決定。&quot;:&quot;傾向可以往前一步——答案牌正位，但原因牌「&quot;+names[1]+&quot;」和提醒牌「&quot;+names[2]+&quot;」要一起看，不要只看答案。&quot;):&quot;&quot;)+
+    &quot;<br><b>整組看：</b>&quot;+tarotGroupNote(drawn)+
+    &quot;<br><b>下一步：</b>&quot;+drawn[lastIdx].card[8];
   divLast={mode:&quot;tarot&quot;,topic:topicName,q:q,names:names,
     summary:&quot;【Musi天命AI · 塔羅&quot;+sp.name+&quot;】我問&quot;+topicName+&quot;：「&quot;+q+&quot;」\n&quot;+
       drawn.map(function(d,i){return DIV_POS[i]+&quot;：&quot;+names[i]}).join(&quot;／&quot;)+
@@ -8938,6 +9005,11 @@ function finishTarot(drawn){
       &quot;<br><b>測試期間免費看完整版，不會扣款。</b>按上面按鈕就解除模糊看完整內容。</div>&quot;};
   window.__v11Line=window.__v11Line||{};
   window.__v11Line.tarot=&quot;【Musi天命AI · 塔羅&quot;+sp.name+&quot;】&quot;+drawn.map(function(d,i){return DIV_POS[i]+&quot;：&quot;+names[i]}).join(&quot;／&quot;)+&quot;。下一步：&quot;+drawn[lastIdx].card[8]+&quot;傾向參考，不保證。&quot;;
+  divLast.drawnIdx=drawn.map(function(d){return d.idx});
+  divLast.field=field;divLast.clarified=false;
+  var cb=$(&quot;div-clarify&quot;);if(cb)cb.style.display=&quot;&quot;;
+  var now=new Date();
+  tarotJournalSave({d:now.getFullYear()+&quot;/&quot;+(now.getMonth()+1)+&quot;/&quot;+now.getDate(),spread:sp.name,q:q,names:names});
   try{localStorage.setItem(&quot;musi-tarot-free-v1&quot;,&quot;1&quot;)}catch(e){}
   var r=$(&quot;div-result&quot;);r.classList.add(&quot;show&quot;);
   divNote();
@@ -9147,6 +9219,7 @@ $(&quot;div-again&quot;).addEventListener(&quot;click&quot;,function(){
   if(divBusy)return;
   tarotPhase=&quot;idle&quot;;tarotPicks=[];clearTarotState();
   $(&quot;div-result&quot;).classList.remove(&quot;show&quot;);
+  var cb2=$(&quot;div-clarify&quot;);if(cb2)cb2.style.display=&quot;none&quot;;
   renderDivStage();divNote();
   var q=$(&quot;div-question&quot;);q.value=&quot;&quot;;
   /* 換問題再抽：停在問題輸入框，不要跳回占卜區頂端 */
@@ -9170,6 +9243,26 @@ $(&quot;div-deep-btn&quot;).addEventListener(&quot;click&quot;,function(){
     if(u){u.textContent=&quot;完整版已免費開啟（測試期間，不會扣款）&quot;;u.disabled=true;}}
   this.textContent=&quot;完整版已免費開啟（測試期間，不會扣款）&quot;;
   $(&quot;div-deep&quot;).scrollIntoView({behavior:&quot;auto&quot;,block:&quot;center&quot;});
+});
+if($(&quot;div-q-chips&quot;))$(&quot;div-q-chips&quot;).addEventListener(&quot;click&quot;,function(e){
+  var b=e.target.closest(&quot;button[data-q]&quot;);if(!b)return;
+  $(&quot;div-question&quot;).value=b.dataset.q;
+  $(&quot;div-question-err&quot;).classList.remove(&quot;show&quot;);$(&quot;div-question&quot;).classList.remove(&quot;invalid&quot;);
+});
+if($(&quot;div-clarify&quot;))$(&quot;div-clarify&quot;).addEventListener(&quot;click&quot;,function(){
+  if(!divLast||divLast.mode!==&quot;tarot&quot;||divLast.clarified)return;
+  var used=divLast.drawnIdx||[],pool=[];
+  for(var i=0;i<78;i++)if(used.indexOf(i)<0)pool.push(i);
+  var idx=pool[Math.floor(Math.random()*pool.length)],c=DIV_CARDS[idx],rev=Math.random()<0.25;
+  divLast.clarified=true;this.style.display=&quot;none&quot;;
+  var field=divLast.field||4;
+  $(&quot;div-cards&quot;).innerHTML+='<div class=&quot;div-card&quot;><div class=&quot;pos&quot;>補充牌（還不清楚時加抽的這一張）</div>'+
+    '<div class=&quot;art'+(rev?&quot; rev&quot;:&quot;&quot;)+'&quot;>'+tarotArt(idx)+'</div><div class=&quot;nm&quot;>'+c[0]+&quot;（&quot;+(rev?&quot;逆位&quot;:&quot;正位&quot;)+'）</div>'+
+    '<div class=&quot;kw&quot;>'+c[2]+&quot;</div><p><b>&quot;+(rev?&quot;逆位牌義&quot;:&quot;正位牌義&quot;)+&quot;：</b>&quot;+(rev?c[7]:c[3])+&quot; &quot;+c[field]+&quot;</p>&quot;+
+    &quot;<p><b>一句建議：</b>&quot;+c[8]+&quot;</p></div>&quot;;
+  $(&quot;div-verdict&quot;).innerHTML+=&quot;<br><b>補充牌「&quot;+c[0]+(rev?&quot;（逆位）&quot;:&quot;&quot;)+&quot;」：</b>&quot;+c[8];
+  divLast.names.push(&quot;補充：&quot;+c[0]+(rev?&quot;（逆位）&quot;:&quot;&quot;));
+  divLast.summary+=&quot;\n補充牌：&quot;+c[0]+(rev?&quot;（逆位）&quot;:&quot;&quot;)+&quot;，&quot;+c[8];
 });
 $(&quot;div-copy&quot;).addEventListener(&quot;click&quot;,function(){
   if(divLast)copyText(divLast.summary,this,&quot;已複製占卜結果！傳給朋友吧&quot;);
@@ -10799,8 +10892,18 @@ window.TAROT_POS_MEAN={
  &quot;自己&quot;:&quot;你自己的態度與位置&quot;,
  &quot;環境&quot;:&quot;身邊的人與外在條件&quot;,
  &quot;希望與恐懼&quot;:&quot;你最期待、也最擔心的部分&quot;,
- &quot;結果&quot;:&quot;整件事最後的走向傾向&quot;
-};
+ &quot;結果&quot;:&quot;整件事最後的走向傾向&quot;,
+  &quot;今日提醒&quot;:&quot;今天最值得留意的一件事，同一天抽都是同一張&quot;,
+  &quot;答案&quot;:&quot;傾向是可以、不要，還是再等等&quot;,
+  &quot;原因&quot;:&quot;為什麼會是這個答案，卡在哪裡&quot;,
+  &quot;提醒&quot;:&quot;做決定前先留意的一件事&quot;,
+  &quot;選項A&quot;:&quot;選第一條路會遇到的狀態&quot;,
+  &quot;選項B&quot;:&quot;選第二條路會遇到的狀態&quot;,
+  &quot;選擇提醒&quot;:&quot;比較兩條路時，最該看的一點&quot;,
+  &quot;你的心&quot;:&quot;你現在真正的感受與期待&quot;,
+  &quot;對方的心&quot;:&quot;對方目前的狀態與態度傾向&quot;,
+  &quot;關係走向&quot;:&quot;照目前相處方式，關係的下一步傾向&quot;
+ };
 function v11GodPlain(god){
  return {&quot;比肩&quot;:&quot;朋友同輩來往多，適合合作商量，錢財自己守好&quot;,&quot;劫財&quot;:&quot;人際花費較多，借貸合夥先講清&quot;,&quot;食神&quot;:&quot;適合表現、吃喝放鬆與做喜歡的事&quot;,&quot;傷官&quot;:&quot;想法多、表達強，說話留分寸&quot;,&quot;偏財&quot;:&quot;機會財與人緣較活絡，見好就收&quot;,&quot;正財&quot;:&quot;適合穩定賺錢、存錢與談實際的事&quot;,&quot;偏官&quot;:&quot;壓力與挑戰較大，穩紮穩打不衝動&quot;,&quot;正官&quot;:&quot;適合處理責任、正式文件與定下來的大事&quot;,&quot;偏印&quot;:&quot;適合學習研究、獨處想清楚&quot;,&quot;正印&quot;:&quot;貴人與長輩助力較明顯，適合學習休息&quot;}[god]||&quot;平穩經營，照日常節奏走&quot;;
 }
@@ -10922,7 +11025,7 @@ function v11Pdf(title,resultId,btn,statusId){
  var doc=&quot;<!doctype html><html lang=\&quot;zh-Hant\&quot;><head><meta charset=\&quot;utf-8\&quot;><title>&quot;+escapeHtml(title)+&quot;</title>&quot;+
   &quot;<style>body{font-family:'PingFang TC','Microsoft JhengHei',sans-serif;color:#221a4a;line-height:1.8;padding:32px}h1{font-size:24px}pre{white-space:pre-wrap;font:inherit}.note{color:#554a78;border:1px dashed #c9971c;padding:10px 14px;border-radius:12px}@media print{.note{display:none}}</style></head><body>&quot;+
   &quot;<h1>&quot;+escapeHtml(title)+&quot;</h1><p class=\&quot;note\&quot;>這是本機產生的報告，沒有上傳。在列印視窗選「另存為PDF」即可下載；手機選分享／列印再存成PDF。</p>&quot;+
-  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.7 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
+  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.9 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
  w.document.open();w.document.write(doc);w.document.close();w.focus();
  if(status)status.textContent=&quot;已開列印視窗，請選「另存為PDF」下載。&quot;;
  setTimeout(function(){try{w.print()}catch(e){}},350);
@@ -11367,7 +11470,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>星座：</b>太陽月亮上升與行星位置用天文近似公式，靠近星座交界時請以專業星曆為準。</li>
         <li>全部解讀都是民俗文化與娛樂參考、傾向與時間窗參考，<b>不保證</b>結果，不取代醫療、法律與投資專業意見。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.7</b> · 2026-12-31（建置 v1.1.7）</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.9</b> · 2026-12-31（建置 v1.1.9）</p>
     </div>
   </section>
 
@@ -11383,7 +11486,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>下載與分享：</b>八字、紫微、合婚可下載PDF（列印視窗選「另存為PDF」，本機產生）；LINE分享只帶結論與官網連結，不自動帶出生年月日。</li>
         <li><b>先講清楚：</b>真 AI 聊天、會員帳號、雲端備份、管理後台、付費驗證都是規劃中、未推出；目前是本機規則式問答。未來完整版規劃一次性參考 NT$60、不用訂閱。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.7</b> · 2026-12-31（建置 v1.1.7）</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.9</b> · 2026-12-31（建置 v1.1.9）</p>
     </div>
   </section>
 
@@ -11492,10 +11595,10 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
       <li><b>離線：</b>網站第一次打開需網路，載入後主要排盤在本機計算；關閉後離線重開看瀏覽器快取、不保證。App 本機功能可離線使用，分享與寄信仍需網路。</li>
       <li><b>解讀：</b>照傳統命理規則排盤、白話講傾向與時間窗；民俗文化與娛樂參考，不保證準確或改運，不取代醫療、法律與投資專業意見。</li>
       <li><b>支援：</b><a href="#feedback">建議事項／修改事項／問題回報</a> · <a href="mailto:n0928191276@gmail.com">寄 Email 給作者</a> · <a href="https://www.facebook.com/profile.php?id=61597921484209" target="_blank" rel="noopener">FB 粉專</a>。請不要傳身分證字號、銀行帳號、密碼或驗證碼。</li>
-      <li><b>版本：</b>網站版本 v1.1.7 · 2026-12-31（建置 v1.1.7）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
+      <li><b>版本：</b>網站版本 v1.1.9 · 2026-12-31（建置 v1.1.9）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
     </ul>
   </div>
-  <p>© 2026 Musi天命AI · 網站版本 v1.1.7 · 2026-12-31</p>
+  <p>© 2026 Musi天命AI · 網站版本 v1.1.9 · 2026-12-31</p>
 </footer>
 
 <script>
