@@ -5841,7 +5841,73 @@ if(&quot;speechSynthesis&quot; in window){
   if(&quot;onvoiceschanged&quot; in window.speechSynthesis)
     window.speechSynthesis.onvoiceschanged=function(){window.speechSynthesis.getVoices()};
 }
+/* 原生 TTS（App 內）：WKWebView 的 speechSynthesis 常無聲，
+   App 改用原生 TextToSpeech 插件唸，category 用 playback，
+   靜音開關打開也聽得到；網站沒有插件，自動用 Web 語音。 */
+function nativeTTS(){
+  try{
+    var C=window.Capacitor;
+    if(!C&amp;&amp;window.parent&amp;&amp;window.parent!==window)C=window.parent.Capacitor;
+    if(!C||!C.isNativePlatform||!C.isNativePlatform())return null;
+    var p=(C.Plugins&amp;&amp;C.Plugins.TextToSpeech)||null;
+    if(!p&amp;&amp;typeof C.registerPlugin===&quot;function&quot;)p=C.registerPlugin(&quot;TextToSpeech&quot;);
+    return (p&amp;&amp;typeof p.speak===&quot;function&quot;)?p:null;
+  }catch(e){return null}
+}
+function chunkSpeak(clean){
+  var chunks=[],rest=clean;
+  while(rest.length>50){
+    var cut=-1;
+    [&quot;。&quot;,&quot;！&quot;,&quot;？&quot;,&quot;；&quot;,&quot;，&quot;,&quot;、&quot;].forEach(function(p){
+      var i=rest.lastIndexOf(p,50);if(i>cut)cut=i;
+    });
+    if(cut<8)cut=49;
+    chunks.push(rest.slice(0,cut+1));rest=rest.slice(cut+1);
+  }
+  if(rest)chunks.push(rest);
+  return chunks;
+}
+function stopSpeaking(){
+  speechGen++;speaking=false;
+  var tts=nativeTTS();
+  if(tts&amp;&amp;tts.stop){try{var r=tts.stop();if(r&amp;&amp;r.catch)r.catch(function(){})}catch(e){}}
+  if(&quot;speechSynthesis&quot; in window){try{window.speechSynthesis.cancel()}catch(e){}}
+}
 function speakText(text,opts){
+  opts=opts||{};
+  var tts=nativeTTS();
+  if(!tts)return speakWeb(text,opts);
+  var clean=cleanSpeak(text);
+  if(!clean){if(opts.onDone)opts.onDone();return false}
+  var chunks=chunkSpeak(clean),gen=++speechGen,done=false;
+  function finish(){if(!done){done=true;if(opts.onDone)opts.onDone()}}
+  speaking=true;voiceUnlocked=true;
+  setVoiceStatus(&quot;🔊 師傅講話中…聽不到的話，音量開大再按「🔊 測試聲音」。&quot;);
+  var chain=Promise.resolve();
+  if(opts.interrupt!==false)chain=chain.then(function(){return tts.stop()}).catch(function(){});
+  chunks.forEach(function(chunk){
+    chain=chain.then(function(){
+      if(gen!==speechGen)throw new Error(&quot;stopped&quot;);
+      return tts.speak({text:chunk,lang:&quot;zh-TW&quot;,rate:0.95,pitch:1,volume:1,category:&quot;playback&quot;,queueStrategy:1});
+    });
+  });
+  chain.then(function(){
+    if(gen!==speechGen)return;
+    speaking=false;
+    setVoiceStatus(voiceRead
+      ?&quot;師傅聲音：開。打字或點問題送出，師傅會直接唸回答給你聽。&quot;
+      :&quot;師傅聲音：關。想聽聲音，按上面「測試聲音」或「師傅唸給我聽」打開。&quot;);
+    finish();
+  }).catch(function(e){
+    if(gen!==speechGen||(e&amp;&amp;e.message===&quot;stopped&quot;))return;
+    speaking=false;
+    /* 原生唸失敗（例如沒有中文聲音）就退回 Web 語音，不要沒聲音 */
+    if(!speakWeb(text,opts))finish();
+  });
+  if(opts.onDone)setTimeout(finish,opts.onDoneTimeout||Math.max(3000,clean.length*380));
+  return true;
+}
+function speakWeb(text,opts){
   opts=opts||{};
   if(!(&quot;speechSynthesis&quot; in window)){
     setVoiceStatus(&quot;這支手機不支援唸出聲音，先用看的；確認靜音關閉、音量開大再試一次。&quot;);
@@ -5945,8 +6011,7 @@ $(&quot;voice-read&quot;).addEventListener(&quot;click&quot;,function(){
     setVoiceStatus(&quot;師傅聲音打開了，正在試講給你聽…&quot;);
     speakText(&quot;好，我是Musi天命AI師傅。之後我的回答都會唸給你聽，你也可以按用講的問師傅，直接說話問我。&quot;,{interrupt:true});
   }else{
-    if(&quot;speechSynthesis&quot; in window)window.speechSynthesis.cancel();
-    speaking=false;
+    stopSpeaking();
     setVoiceStatus(&quot;師傅聲音：關。想聽聲音，再按一次「師傅唸給我聽」打開。&quot;);
   }
 });
@@ -5958,7 +6023,7 @@ $(&quot;voice-test&quot;).addEventListener(&quot;click&quot;,function(){
 $(&quot;daily-speak&quot;).addEventListener(&quot;click&quot;,function(){
   var btn=this;
   if(btn.dataset.speaking===&quot;1&quot;){
-    if(&quot;speechSynthesis&quot; in window)window.speechSynthesis.cancel();
+    stopSpeaking();
     btn.dataset.speaking=&quot;&quot;;btn.textContent=&quot;🔊 唸今天這句給我聽&quot;;return;
   }
   if(speakText(&quot;每日一句。「&quot;+dailyNow.sentence+&quot;」今日&quot;+dailyNow.cat+&quot;，&quot;+dailyNow.act,{interrupt:true})){
@@ -6056,8 +6121,7 @@ $(&quot;voice-mic&quot;).addEventListener(&quot;click&quot;,function(){
     setVoiceStatus(&quot;師傅先應你一聲，講完就聽你說…&quot;);
     speakText(&quot;好，你說，我聽著。&quot;,{interrupt:true,onDone:startListening,onDoneTimeout:2000});
   }else{
-    if(&quot;speechSynthesis&quot; in window)window.speechSynthesis.cancel();
-    speaking=false;
+    stopSpeaking();
     startListening();
   }
 });
@@ -11910,7 +11974,7 @@ function v11Pdf(title,resultId,btn,statusId){
  var doc=&quot;<!doctype html><html lang=\&quot;zh-Hant\&quot;><head><meta charset=\&quot;utf-8\&quot;><title>&quot;+escapeHtml(title)+&quot;</title>&quot;+
   &quot;<style>body{font-family:'PingFang TC','Microsoft JhengHei',sans-serif;color:#221a4a;line-height:1.8;padding:32px}h1{font-size:24px}pre{white-space:pre-wrap;font:inherit}.note{color:#554a78;border:1px dashed #c9971c;padding:10px 14px;border-radius:12px}@media print{.note{display:none}}</style></head><body>&quot;+
   &quot;<h1>&quot;+escapeHtml(title)+&quot;</h1><p class=\&quot;note\&quot;>這是本機產生的報告，沒有上傳。在列印視窗選「另存為PDF」即可下載；手機選分享／列印再存成PDF。</p>&quot;+
-  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.29 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
+  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.30 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
  w.document.open();w.document.write(doc);w.document.close();w.focus();
  if(status)status.textContent=&quot;已開列印視窗，請選「另存為PDF」下載。&quot;;
  setTimeout(function(){try{w.print()}catch(e){}},350);
@@ -12355,7 +12419,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>星座：</b>太陽月亮上升與行星位置用天文近似公式，靠近星座交界時請以專業星曆為準。</li>
         <li>全部解讀都是民俗文化與娛樂參考、傾向與時間窗參考，<b>不保證</b>結果，不取代醫療、法律與投資專業意見。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.29</b> · 2027-01-01（建置 v1.1.29）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.30</b> · 2027-01-01（建置 v1.1.30）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
     </div>
   </section>
 
@@ -12371,7 +12435,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>下載與分享：</b>八字、紫微、合婚可下載PDF（列印視窗選「另存為PDF」，本機產生）；LINE分享只帶結論與官網連結，不自動帶出生年月日。</li>
         <li><b>先講清楚：</b>真 AI 聊天、會員帳號、雲端備份、管理後台、付費驗證都是規劃中、未推出；目前是本機規則式問答。未來完整版規劃一次性參考 NT$60、不用訂閱。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.29</b> · 2027-01-01（建置 v1.1.29）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.30</b> · 2027-01-01（建置 v1.1.30）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
     </div>
   </section>
 
@@ -12480,10 +12544,10 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
       <li><b>離線：</b>網站第一次打開需網路，載入後主要排盤在本機計算；關閉後離線重開看瀏覽器快取、不保證。App 本機功能可離線使用，分享與寄信仍需網路。</li>
       <li><b>解讀：</b>照傳統命理規則排盤、白話講傾向與時間窗；民俗文化與娛樂參考，不保證準確或改運，不取代醫療、法律與投資專業意見。</li>
       <li><b>支援：</b><a href="#feedback">建議事項／修改事項／問題回報</a> · <a href="mailto:n0928191276@gmail.com">寄 Email 給作者</a> · <a href="https://www.facebook.com/profile.php?id=61597921484209" target="_blank" rel="noopener">FB 粉專</a>。請不要傳身分證字號、銀行帳號、密碼或驗證碼。</li>
-      <li><b>版本：</b>網站版本 v1.1.29 · 2026-12-31（建置 v1.1.29）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
+      <li><b>版本：</b>網站版本 v1.1.30 · 2026-12-31（建置 v1.1.30）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
     </ul>
   </div>
-  <p>© 2026 Musi天命AI · 網站版本 v1.1.29 · 2026-12-31</p>
+  <p>© 2026 Musi天命AI · 網站版本 v1.1.30 · 2026-12-31</p>
 </footer>
 
 <script>
