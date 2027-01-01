@@ -3211,7 +3211,7 @@
 })();
 </script>
 
-  <!-- ===== 星月塔羅養成收集遊戲 v1.1.19 ===== -->
+  <!-- ===== 星月塔羅養成收集遊戲 v1.1.20 精緻版 ===== -->
 <style>
 #xingyue{background:linear-gradient(160deg,#2a1454,#5b2a86 45%,#b04a8a);color:#fff;border:2px solid #ffd76a;border-radius:24px;overflow:hidden}
 #xingyue h2{color:#fff}
@@ -3270,6 +3270,92 @@
 @keyframes xypop{0%{transform:scale(.5) rotate(-6deg)}60%{transform:scale(1.12) rotate(3deg)}100%{transform:scale(1)}}
 .xy-confetti{font-size:34px;letter-spacing:6px;animation:xyjump .8s infinite}
 </style>
+
+<style>
+/* ===== v1.1.20 精緻版：夢幻房間星空/華麗牌框/花紋卡背 ===== */
+#xingyue{position:relative;background:radial-gradient(120% 60% at 85% -5%,#ffb3d9aa,transparent 55%),radial-gradient(100% 55% at 0% 10%,#7ab8ff88,transparent 55%),radial-gradient(90% 50% at 50% 110%,#ffd76a66,transparent 60%),linear-gradient(165deg,#3a1c6e,#6a2a8a 42%,#b04a8a 78%,#e88ab8);border:2px solid #ffd76a;border-radius:28px;box-shadow:0 18px 50px #5b2a8655,inset 0 0 0 2px #ffffff33,inset 0 0 60px #ffb3d944}
+#xingyue::before{content:'';position:absolute;inset:0;pointer-events:none;border-radius:28px;background-image:radial-gradient(2px 2px at 12% 8%,#fff,transparent),radial-gradient(1.6px 1.6px at 82% 6%,#ffe9a8,transparent),radial-gradient(2.2px 2.2px at 64% 16%,#fff,transparent),radial-gradient(1.5px 1.5px at 30% 22%,#ffd6f2,transparent),radial-gradient(2px 2px at 92% 30%,#fff,transparent),radial-gradient(1.6px 1.6px at 6% 38%,#cfe6ff,transparent),radial-gradient(2.2px 2.2px at 46% 44%,#fff,transparent),radial-gradient(1.5px 1.5px at 76% 52%,#ffe9a8,transparent),radial-gradient(2px 2px at 18% 62%,#fff,transparent),radial-gradient(1.6px 1.6px at 88% 72%,#ffd6f2,transparent),radial-gradient(2px 2px at 38% 84%,#fff,transparent),radial-gradient(1.5px 1.5px at 68% 92%,#cfe6ff,transparent);animation:xytwinkle 3.2s ease-in-out infinite alternate}
+@keyframes xytwinkle{from{opacity:.55}to{opacity:1}}
+.xy-wrap{position:relative;z-index:1}
+#xingyue h2{font-size:27px;letter-spacing:1px;text-shadow:0 2px 0 #7a2a8a,0 0 22px #ffb3d9aa,0 4px 14px #0007}
+#xingyue h3{text-shadow:0 0 14px #ffb3d988,0 2px 8px #0006}
+.xy-pill{background:linear-gradient(180deg,#fff8e6,#ffd76a);color:#6a3d00;border:1px solid #fff3c4;box-shadow:0 4px 14px #0005,inset 0 1px 0 #fff}
+.xy-profile,.xy-card{background:linear-gradient(160deg,#ffffff38,#ffffff14);border:1px solid #ffffff66;border-radius:24px;box-shadow:0 12px 30px #2a145466,inset 0 1px 0 #ffffff88;backdrop-filter:blur(6px)}
+.xy-avatar{background:radial-gradient(circle at 35% 30%,#fff,#ffe3f2 60%,#ffc7e3);border:3px solid #ffd76a;box-shadow:0 0 0 3px #ffffff66,0 8px 20px #0006}
+.xy-bar{height:17px;background:#2a1454cc;border:1px solid #ffd76a88;box-shadow:inset 0 2px 6px #000a}
+.xy-bar i{background:repeating-linear-gradient(45deg,#ffd76a 0 12px,#ffc7e3 12px 24px);box-shadow:0 0 14px #ffb3d9;border-radius:99px;animation:xystripe 1.2s linear infinite}
+@keyframes xystripe{to{background-position:34px 0}}
+.xy-nav button{white-space:nowrap;font-size:12px;background:linear-gradient(180deg,#ffffff33,#ffffff14);border:1px solid #ffffff66;border-radius:18px;box-shadow:0 6px 16px #2a145455,inset 0 1px 0 #ffffff77;transition:transform .15s}
+.xy-nav button:active{transform:scale(.94)}
+.xy-nav button.on{background:linear-gradient(180deg,#ffe9a8,#ffb3d9);box-shadow:0 8px 22px #ffb3d988,inset 0 1px 0 #fff;transform:translateY(-2px)}
+.xy-hero{border:3px solid #ffd76a;border-radius:28px;box-shadow:0 0 0 3px #ffffff55,0 18px 44px #2a145488,0 0 44px #ffb3d966}
+.xy-hero img{height:340px;filter:saturate(1.12)}
+.xy-hero::after{content:'✦ ✧ ✦';position:absolute;top:10px;right:14px;color:#fff;text-shadow:0 0 12px #ffd76a;font-size:18px;letter-spacing:4px;animation:xytwinkle 2s ease-in-out infinite alternate}
+.xy-tag{background:linear-gradient(160deg,#2a1454cc,#7a2a8acc);border:1px solid #ffd76a;border-radius:16px;box-shadow:0 8px 20px #0007;backdrop-filter:blur(4px)}
+#xy-cat{background:radial-gradient(circle at 35% 30%,#fff,#ffe3f2);border:3px solid #ffd76a;box-shadow:0 0 0 3px #ffffff66,0 10px 26px #0007}
+#xy-cat svg{animation:xybob 2.4s ease-in-out infinite}
+@keyframes xybob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.xy-btn{position:relative;overflow:hidden;background:linear-gradient(180deg,#ffe9a8,#ffb3d9 55%,#ff8ac2);border:1px solid #fff3c4;border-bottom:5px solid #c95b96;border-radius:999px;box-shadow:0 10px 24px #7a2a8a66,inset 0 1px 0 #fff;transition:transform .12s}
+.xy-btn:active{transform:translateY(3px);border-bottom-width:2px}
+.xy-btn::after{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,#ffffff88,transparent);transform:skewX(-20deg);animation:xyshine 3.4s ease-in-out infinite}
+@keyframes xyshine{0%,55%{left:-70%}90%,100%{left:130%}}
+.xy-btn.alt{background:linear-gradient(180deg,#ffffff40,#ffffff1c);color:#fff;border:1px solid #ffd76a;border-bottom:5px solid #7a2a8a;backdrop-filter:blur(4px)}
+.xy-btn:disabled{opacity:.55;filter:saturate(.6)}
+/* 牌面：華麗牌框+星月圖+稀有度閃框 */
+.xy-bigcard{position:relative;max-width:252px;padding:16px 14px 20px;border-radius:26px;border:3px solid #ffd76a;background:linear-gradient(170deg,#4a2a8a,#8a2a7a 55%,#e88ab8);box-shadow:0 0 0 3px #ffffff55,0 22px 50px #2a145488,0 0 54px #ffb3d977;overflow:hidden;gap:8px}
+.xy-bigcard::before{content:'';position:absolute;inset:9px;border:1.5px solid #ffd76acc;border-radius:19px;pointer-events:none;box-shadow:inset 0 0 24px #ffb3d955}
+.xy-bigcard::after{content:'✦ ✧ ✦';position:absolute;top:12px;left:0;right:0;color:#ffe9a8;text-shadow:0 0 12px #ffd76a;letter-spacing:6px;font-size:15px;animation:xytwinkle 1.8s ease-in-out infinite alternate}
+.xy-art{width:100%;height:168px;border-radius:16px;background-size:cover;background-position:center 22%;border:2px solid #ffd76a88;box-shadow:inset 0 0 30px #2a145466,0 8px 20px #0006;display:grid;place-items:center;margin-top:16px}
+.xy-bigcard .ic{font-size:58px;width:104px;height:104px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffe3f2 55%,#ffc7e3);border:3px solid #ffd76a;box-shadow:0 0 0 3px #ffffff77,0 0 34px #ffb3d9aa}
+.xy-bigcard b{font-size:27px;letter-spacing:2px;text-shadow:0 2px 0 #7a2a8a,0 0 18px #ffb3d9}
+.xy-rare{display:inline-block;padding:3px 14px;border-radius:999px;font-size:13px;font-weight:900;background:linear-gradient(180deg,#fff8e6,#ffd76a);color:#6a3d00;border:1px solid #fff3c4;box-shadow:0 4px 12px #0005}
+.xy-bigcard small{font-weight:800;text-shadow:0 1px 6px #0008}
+.xy-flip{animation:xyflip2 .85s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes xyflip2{0%{transform:rotateY(90deg) scale(.82);filter:brightness(2.2)}55%{transform:rotateY(-14deg) scale(1.05);filter:brightness(1.35)}100%{transform:rotateY(0) scale(1);filter:brightness(1)}}
+/* 圖鑑卡面 */
+.xy-tarot{position:relative;border-radius:16px;border:2px solid #ffd76a;background:linear-gradient(165deg,#5b2a86,#b04a8a);box-shadow:0 8px 18px #2a145466,inset 0 1px 0 #ffffff66;overflow:hidden;padding:10px 4px}
+.xy-tarot::before{content:'';position:absolute;inset:5px;border:1px solid #ffd76a99;border-radius:12px;pointer-events:none}
+.xy-grid .xy-tarot:nth-child(4n+1){background:linear-gradient(165deg,#6a2a8a,#e88ab8)}
+.xy-grid .xy-tarot:nth-child(4n+2){background:linear-gradient(165deg,#2a4a9a,#7ab8ff)}
+.xy-grid .xy-tarot:nth-child(4n+3){background:linear-gradient(165deg,#1c7a6e,#8affc1aa)}
+.xy-grid .xy-tarot:nth-child(4n){background:linear-gradient(165deg,#9a6a1c,#ffd76a)}
+.xy-tarot .ic{font-size:25px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffe3f2);border:2px solid #ffd76a;box-shadow:0 4px 12px #0005}
+.xy-tarot.major{box-shadow:0 0 0 2px #fff3c4,0 0 20px #ffd76a99}
+.xy-tarot.lock{opacity:.5;filter:grayscale(.55) brightness(.85)}
+/* 記憶翻牌卡背花紋 */
+.xy-memcard{position:relative;border-radius:18px;border:2.5px solid #ffd76a;box-shadow:0 10px 22px #2a145466,inset 0 1px 0 #ffffff77;overflow:hidden;transition:transform .18s}
+.xy-memcard:active{transform:scale(.93)}
+.xy-mem .xy-memcard:nth-child(4n+1){background:radial-gradient(circle at 50% 38%,#ffb3d955,transparent 55%),repeating-conic-gradient(from 0deg at 50% 50%,#6a2a8a 0 14deg,#8a2a7a 14deg 28deg)}
+.xy-mem .xy-memcard:nth-child(4n+2){background:radial-gradient(circle at 50% 38%,#cfe6ff66,transparent 55%),repeating-conic-gradient(from 20deg at 50% 50%,#2a4a9a 0 14deg,#4a7ad9 14deg 28deg)}
+.xy-mem .xy-memcard:nth-child(4n+3){background:radial-gradient(circle at 50% 38%,#d6ffe966,transparent 55%),repeating-conic-gradient(from 40deg at 50% 50%,#1c7a6e 0 14deg,#2aa88a 14deg 28deg)}
+.xy-mem .xy-memcard:nth-child(4n){background:radial-gradient(circle at 50% 38%,#fff3c466,transparent 55%),repeating-conic-gradient(from 60deg at 50% 50%,#9a6a1c 0 14deg,#c98a2a 14deg 28deg)}
+.xy-back{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffe3f2 60%,#ffc7e3);border:2.5px solid #ffd76a;box-shadow:0 0 18px #ffb3d9aa;font-size:28px}
+.xy-memcard.face{background:radial-gradient(circle at 50% 35%,#fff,#ffe3f2 70%,#ffc7e3);font-size:40px}
+.xy-memcard.done{opacity:.85;border-color:#8affc1;box-shadow:0 0 18px #8affc188}
+/* 12宮星空地圖 */
+.xy-map{gap:12px}
+.xy-palace{position:relative;border-radius:20px;border:2px solid #ffffff66;background:radial-gradient(circle at 50% 0%,#ffb3d955,transparent 60%),linear-gradient(165deg,#4a2a8a,#7a2a8a);box-shadow:0 10px 22px #2a145455,inset 0 1px 0 #ffffff66;overflow:hidden}
+.xy-map .xy-palace:nth-child(3n+2){background:radial-gradient(circle at 50% 0%,#cfe6ff55,transparent 60%),linear-gradient(165deg,#2a4a9a,#5b2a86)}
+.xy-map .xy-palace:nth-child(3n){background:radial-gradient(circle at 50% 0%,#ffe9a855,transparent 60%),linear-gradient(165deg,#7a3a6e,#b04a8a)}
+.xy-palace .ic{font-size:38px;text-shadow:0 0 16px #ffd76a}
+.xy-palace.open{border-color:#ffd76a;box-shadow:0 0 0 2px #fff3c4,0 0 26px #ffb3d988;animation:xypulse 2.2s ease-in-out infinite}
+@keyframes xypulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.xy-palace.lock{opacity:.55;filter:grayscale(.5)}
+/* 換裝預覽 */
+.xy-item{background:linear-gradient(165deg,#ffffff38,#ffffff14);border:1.5px solid #ffffff66;border-radius:22px;box-shadow:0 10px 24px #2a145455,inset 0 1px 0 #ffffff77}
+.xy-item .ic{font-size:44px;width:78px;height:78px;margin:0 auto;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffe3f2 60%,#ffc7e3);border:3px solid #ffd76a;box-shadow:0 0 22px #ffb3d977}
+#xy-toast{background:linear-gradient(160deg,#2a1454ee,#7a2a8aee);border:1.5px solid #ffd76a;box-shadow:0 12px 30px #0008,0 0 24px #ffb3d966}
+#xy-levelup .box{background:radial-gradient(circle at 50% 0%,#ffb3d988,transparent 60%),linear-gradient(160deg,#6a2a8a,#e88ab8);border:3px solid #ffd76a;box-shadow:0 0 0 3px #ffffff55,0 0 60px #ffb3d9aa}
+.xy-avatars button{box-shadow:0 6px 16px #0005}
+.xy-avatars button.on{box-shadow:0 0 0 3px #fff3c4,0 0 22px #ffd76a}
+
+.xy-racewrap{position:relative;border-radius:24px;overflow:hidden;border:3px solid #ffd76a;box-shadow:0 0 0 3px #ffffff55,0 16px 40px #2a145488,0 0 40px #ffb3d966;margin:12px 0;background:#2a1454}
+#xy-race{display:block;width:100%;height:420px;touch-action:none}
+.xy-racehud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none}
+.xy-racehud span{background:#2a1454cc;border:1px solid #ffd76a;border-radius:999px;padding:5px 13px;font-weight:900;color:#fff;text-shadow:0 1px 6px #000}
+.xy-racectl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.xy-racectl button{font-size:26px;padding:14px}
+</style>
 <section class=&quot;card&quot; id=&quot;xingyue&quot;>
 <div class=&quot;xy-wrap&quot;>
  <div class=&quot;xy-head&quot;><h2>✨ 星月塔羅養成收集</h2><div class=&quot;xy-pill&quot;>⭐ <span id=&quot;xy-stars&quot;>0</span></div></div>
@@ -3312,7 +3398,7 @@
 
  <div class=&quot;xy-page&quot; id=&quot;xy-p-draw&quot;>
   <h3>🃏 今日塔羅</h3>
-  <div class=&quot;xy-bigcard&quot; id=&quot;xy-bigCard&quot;><div class=&quot;ic&quot;>🌙</div><b>星月牌背</b><small>按下面抽一張</small></div>
+  <div class=&quot;xy-bigcard&quot; id=&quot;xy-bigCard&quot;><div class=&quot;xy-art&quot; id=&quot;xy-artBack&quot;><div class=&quot;ic&quot;>🌙</div></div><b>星月牌背</b><span class=&quot;xy-rare&quot;>✦ 星月塔羅 ✦</span><small>按下面抽一張</small></div>
   <button type=&quot;button&quot; class=&quot;xy-btn&quot; id=&quot;xy-drawBtn&quot;>✨ 抽一張（每天1次免費）</button>
   <div class=&quot;xy-card&quot; id=&quot;xy-reading&quot; style=&quot;display:none&quot;>
    <h3 id=&quot;xy-readTitle&quot;></h3><p id=&quot;xy-readFree&quot;></p>
@@ -3334,6 +3420,14 @@
   <button type=&quot;button&quot; class=&quot;xy-btn&quot; id=&quot;xy-miniStart&quot;>▶️ 開始一局</button>
   <div class=&quot;xy-mem&quot; id=&quot;xy-memGrid&quot;></div>
   <p class=&quot;xy-note&quot; id=&quot;xy-miniMsg&quot;>按開始，記住圖案位置，翻出配對！</p>
+
+  <h3>🏎️ 星月塞車</h3>
+  <p class=&quot;xy-note&quot;>星月開月亮車在星空道路奔馳！點左右或左右滑動換車道，吃星星加分、躲隕石，速度會慢慢變快。跟3位電腦車手比賽（櫻花王子、薄荷魔法少女、星河騎士），先到終點名次越前面獎勵越多；這是電腦對手，不是真人連線，真人比賽之後有伺服器再加。每天可玩3次，今天已玩 <b id=&quot;xy-raceplays&quot;>0</b>/3 次。撞到結束，依分數換星星獎勵。</p>
+  <div class=&quot;xy-racewrap&quot;><canvas id=&quot;xy-race&quot; width=&quot;340&quot; height=&quot;420&quot;></canvas>
+   <div class=&quot;xy-racehud&quot;><span>🏁 <b id=&quot;xy-racescore&quot;>0</b> 分</span><span id=&quot;xy-racerank&quot;>第 1 / 4 名</span><span>⭐ <b id=&quot;xy-racestars&quot;>0</b></span></div></div>
+  <div class=&quot;xy-racectl&quot;><button type=&quot;button&quot; class=&quot;xy-btn alt&quot; id=&quot;xy-raceL&quot;>◀ 左</button><button type=&quot;button&quot; class=&quot;xy-btn alt&quot; id=&quot;xy-raceR&quot;>右 ▶</button></div>
+  <button type=&quot;button&quot; class=&quot;xy-btn&quot; id=&quot;xy-raceStart&quot;>🏎️ 開始塞車</button>
+  <p class=&quot;xy-note&quot; id=&quot;xy-raceMsg&quot;>按開始，左右換車道吃星星！</p>
  </div>
 
  <div class=&quot;xy-page&quot; id=&quot;xy-p-tasks&quot;>
@@ -3450,6 +3544,7 @@ function render(){
  var cat=$(&quot;xy-cat&quot;);cat.style.width=st[2]+&quot;px&quot;;cat.style.height=st[2]+&quot;px&quot;;cat.innerHTML=catSVG(st[2]);
  var o=OUTFITS.filter(function(x){return x.id===S.outfit})[0]||OUTFITS[0];
  $(&quot;xy-heroImg&quot;).style.filter=&quot;hue-rotate(&quot;+o.hue+&quot;deg) saturate(1.15)&quot;;
+ var xySec=$(&quot;xingyue&quot;);if(xySec)xySec.style.backgroundImage=&quot;linear-gradient(180deg,#3a1c6edd,#6a2a8acc 45%,#b04a8add),url(&quot;+$(&quot;xy-heroImg&quot;).src+&quot;)&quot;;if(xySec){xySec.style.backgroundSize=&quot;cover&quot;;xySec.style.backgroundPosition=&quot;center top&quot;}
  $(&quot;xy-miniplays&quot;).textContent=S.miniPlays[today()]||0;
  save();
 }
@@ -3458,7 +3553,9 @@ function doneTask(k,reward,label){
 }
 function showCard(c,isNew){
  var bc=$(&quot;xy-bigCard&quot;);bc.classList.remove(&quot;xy-flip&quot;);void bc.offsetWidth;bc.classList.add(&quot;xy-flip&quot;);
- bc.innerHTML='<div class=&quot;ic&quot;>'+c.icon+'</div><b>'+c.name+'</b><small>'+(isNew?&quot;✨ 新收集！&quot;:&quot;已在圖鑑裡&quot;)+'</small>';
+ var rare=c.major?&quot;👑 傳說大牌&quot;:&quot;✦ 星月小牌&quot;;
+ bc.innerHTML='<div class=&quot;xy-art&quot;><div class=&quot;ic&quot;>'+c.icon+'</div></div><b>'+c.name+'</b><span class=&quot;xy-rare&quot;>'+rare+'</span><small>'+(isNew?&quot;✨ 新收集！&quot;:&quot;已在圖鑑裡&quot;)+'</small>';
+ var art=bc.querySelector(&quot;.xy-art&quot;);if(art)art.style.backgroundImage=&quot;linear-gradient(180deg,#2a145433,#7a2a8a55),url(&quot;+$(&quot;xy-heroImg&quot;).src+&quot;)&quot;;
  $(&quot;xy-reading&quot;).style.display=&quot;block&quot;;
  $(&quot;xy-readTitle&quot;).textContent=c.icon+&quot; &quot;+c.name+&quot;（免費一句）&quot;;
  $(&quot;xy-readFree&quot;).textContent=c.line+&quot;。&quot;;
@@ -3505,7 +3602,7 @@ function renderBook(){
  $(&quot;xy-bookCount&quot;).textContent=&quot;（&quot;+S.collected.length+&quot;/78）&quot;;
  $(&quot;xy-bookGrid&quot;).innerHTML=CARDS.map(function(c){
   var has=S.collected.indexOf(c.id)>=0;
-  return '<div class=&quot;xy-tarot '+(has?&quot;&quot;:&quot;lock&quot;)+'&quot;><div class=&quot;ic&quot;>'+(has?c.icon:&quot;❓&quot;)+'</div><b>'+(has?c.name:&quot;未收集&quot;)+'</b><small>'+(c.major?&quot;大牌&quot;:&quot;小牌&quot;)+'</small></div>'}).join(&quot;&quot;);
+  return '<div class=&quot;xy-tarot '+(c.major?&quot;major &quot;:&quot;&quot;)+(has?&quot;&quot;:&quot;lock&quot;)+'&quot;><div class=&quot;ic&quot;>'+(has?c.icon:&quot;❓&quot;)+'</div><b>'+(has?c.name:&quot;未收集&quot;)+'</b><small>'+(c.major?&quot;大牌&quot;:&quot;小牌&quot;)+'</small></div>'}).join(&quot;&quot;);
 }
 function setProgress(){
  var sets=[[&quot;大牌套裝&quot;,S.collected.filter(function(id){return id<22}).length,22,&quot;送月光藍造型&quot;]];
@@ -3630,7 +3727,7 @@ $(&quot;xy-miniStart&quot;).addEventListener(&quot;click&quot;,function(){
 function renderMem(){
  $(&quot;xy-memGrid&quot;).innerHTML=mem.cards.map(function(c,i){
   var face=mem.open.indexOf(i)>=0||c.done;
-  return '<button type=&quot;button&quot; class=&quot;xy-memcard '+(face?&quot;face&quot;:&quot;&quot;)+(c.done?&quot; done&quot;:&quot;&quot;)+'&quot; data-mem=&quot;'+i+'&quot;>'+(face?c.ic:&quot;🌙&quot;)+&quot;</button>&quot;}).join(&quot;&quot;);
+  return '<button type=&quot;button&quot; class=&quot;xy-memcard '+(face?&quot;face&quot;:&quot;&quot;)+(c.done?&quot; done&quot;:&quot;&quot;)+'&quot; data-mem=&quot;'+i+'&quot;>'+(face?c.ic:'<span class=&quot;xy-back&quot;>🌙</span>')+&quot;</button>&quot;}).join(&quot;&quot;);
  document.querySelectorAll(&quot;#xy-memGrid [data-mem]&quot;).forEach(function(b){b.addEventListener(&quot;click&quot;,function(){flipMem(+b.dataset.mem)})});
 }
 function flipMem(i){
@@ -3657,6 +3754,125 @@ function flipMem(i){
   setTimeout(function(){mem.open=[];mem.lock=false;renderMem()},750);
  }
 }
+
+/* 星月塞車小遊戲 */
+if(!S.racePlays)S.racePlays={};
+var race={on:false,lane:1,x:170,items:[],score:0,got:0,speed:3,tick:0,raf:0,starsBg:[],dist:0,goal:6000,rank:1};
+var RIVALS=[
+ {name:&quot;櫻花王子&quot;,lane:0,dist:0,base:6.1,color:&quot;#7ab8ff&quot;,dark:&quot;#2a4a9a&quot;,hair:&quot;#3a2a6e&quot;,acc:&quot;👑&quot;},
+ {name:&quot;薄荷魔法少女&quot;,lane:2,dist:0,base:6.5,color:&quot;#8affc1&quot;,dark:&quot;#1c7a6e&quot;,hair:&quot;#2aa88a&quot;,acc:&quot;🎩&quot;},
+ {name:&quot;星河騎士&quot;,lane:1,dist:-260,base:6.9,color:&quot;#ffd76a&quot;,dark:&quot;#9a6a1c&quot;,hair:&quot;#6a3d00&quot;,acc:&quot;⚜️&quot;}];
+function raceRank(){var r=1;RIVALS.forEach(function(a){if(a.dist>race.dist)r++});return r}
+for(var ri=0;ri<60;ri++)race.starsBg.push([Math.random()*340,Math.random()*420,Math.random()*2+0.6]);
+function raceDraw(){
+ var cv=$(&quot;xy-race&quot;);if(!cv)return;var x=cv.getContext(&quot;2d&quot;);
+ var g=x.createLinearGradient(0,0,0,420);g.addColorStop(0,&quot;#1c0f42&quot;);g.addColorStop(.55,&quot;#5b2a86&quot;);g.addColorStop(1,&quot;#b04a8a&quot;);
+ x.fillStyle=g;x.fillRect(0,0,340,420);
+ x.fillStyle=&quot;#fff&quot;;race.starsBg.forEach(function(st){x.globalAlpha=.5+st[2]/4;x.beginPath();x.arc(st[0],st[1],st[2],0,7);x.fill()});x.globalAlpha=1;
+ x.font=&quot;44px sans-serif&quot;;x.fillText(&quot;🌙&quot;,282,52);
+ /* 道路 */
+ x.fillStyle=&quot;#3a2a6ecc&quot;;x.beginPath();x.moveTo(118,0);x.lineTo(222,0);x.lineTo(318,420);x.lineTo(22,420);x.closePath();x.fill();
+ x.strokeStyle=&quot;#ffd76a&quot;;x.lineWidth=4;x.beginPath();x.moveTo(118,0);x.lineTo(22,420);x.moveTo(222,0);x.lineTo(318,420);x.stroke();
+ x.strokeStyle=&quot;#ffffffcc&quot;;x.lineWidth=4;x.setLineDash([26,30]);x.lineDashOffset=-(race.tick*race.speed)%56;
+ [1,2].forEach(function(i){x.beginPath();x.moveTo(118+i*34.7,0);x.lineTo(22+i*98.7,420);x.stroke()});x.setLineDash([]);
+ /* 物品 */
+ race.items.forEach(function(it){
+  var px=170+(it.lane-1)*(34.7+ (it.y/420)*64);
+  var sc=.45+it.y/420*.85;
+  x.font=Math.round(40*sc)+&quot;px sans-serif&quot;;x.textAlign=&quot;center&quot;;
+  if(it.type===&quot;star&quot;){x.shadowColor=&quot;#ffd76a&quot;;x.shadowBlur=18}else{x.shadowColor=&quot;#ff8a5c&quot;;x.shadowBlur=14}
+  x.fillText(it.type===&quot;star&quot;?&quot;⭐&quot;:&quot;☄️&quot;,px,it.y);x.shadowBlur=0;
+ });
+ /* 電腦對手車 */
+ RIVALS.forEach(function(a){
+  var ry=368-(a.dist-race.dist)*.32;
+  if(ry<-70||ry>470)return;
+  var sc=.55+Math.max(0,ry)/420*.6;
+  var rx=170+(a.lane-1)*(34.7+(Math.max(0,ry)/420)*64);
+  drawCar(x,rx,ry,sc,a.color,a.dark,a.hair,a.acc);
+  x.font=&quot;bold &quot;+Math.round(13*sc+4)+&quot;px sans-serif&quot;;x.textAlign=&quot;center&quot;;
+  x.fillStyle=&quot;#2a1454cc&quot;;var tw=x.measureText(a.name).width+16;
+  x.beginPath();x.roundRect(rx-tw/2,ry-64*sc,tw,20,10);x.fill();
+  x.strokeStyle=&quot;#ffd76a&quot;;x.lineWidth=1;x.stroke();
+  x.fillStyle=&quot;#fff&quot;;x.fillText(a.name,rx,ry-64*sc+15);
+ });
+ /* 月亮車（星月白貓） */
+ drawCar(x,race.x,368,1,&quot;#ff8ac2&quot;,&quot;#c95b96&quot;,&quot;#ffb3d9&quot;,&quot;🐱&quot;);
+}
+function drawCar(x,cx,cy,sc,color,dark,hair,acc){
+ x.save();x.translate(cx,cy);x.scale(sc,sc);
+ x.shadowColor=color;x.shadowBlur=22;
+ x.fillStyle=color;x.beginPath();x.roundRect(-42,-14,84,36,17);x.fill();
+ x.fillStyle=&quot;#fff3fa&quot;;x.beginPath();x.roundRect(-27,-40,54,30,15);x.fill();
+ x.shadowBlur=0;
+ x.strokeStyle=&quot;#ffd76a&quot;;x.lineWidth=2.5;x.beginPath();x.roundRect(-42,-14,84,36,17);x.stroke();
+ /* 車手頭像：臉+頭髮+配件 */
+ x.fillStyle=&quot;#ffe9d6&quot;;x.beginPath();x.arc(0,-26,15,0,7);x.fill();
+ x.fillStyle=hair;x.beginPath();x.arc(0,-31,15,Math.PI,0);x.fill();
+ x.fillRect(-15,-31,6,16);x.fillRect(9,-31,6,16);
+ x.fillStyle=&quot;#3a2b4f&quot;;x.beginPath();x.arc(-5,-25,2,0,7);x.arc(5,-25,2,0,7);x.fill();
+ x.fillStyle=&quot;#ffb3d9&quot;;x.beginPath();x.arc(-10,-20,3.4,0,7);x.arc(10,-20,3.4,0,7);x.fill();
+ x.font=&quot;19px sans-serif&quot;;x.textAlign=&quot;center&quot;;x.fillText(acc,13,-38);
+ x.fillStyle=dark;[-27,27].forEach(function(dx){x.beginPath();x.arc(dx,22,12,0,7);x.fill()});
+ x.fillStyle=&quot;#ffd76a&quot;;[-27,27].forEach(function(dx){x.beginPath();x.arc(dx,22,5.5,0,7);x.fill()});
+ x.fillStyle=&quot;#fff8c9&quot;;x.shadowColor=&quot;#ffd76a&quot;;x.shadowBlur=15;[-31,31].forEach(function(dx){x.beginPath();x.arc(dx,3,6,0,7);x.fill()});x.shadowBlur=0;
+ x.restore();
+}
+function raceEnd(finished){
+ if(!race.on)return;
+ race.on=false;cancelAnimationFrame(race.raf);
+ race.rank=raceRank();
+ var rankBonus=[0,25,12,6,2][race.rank]||2;
+ var reward=Math.min(30,Math.floor(race.score/60)+race.got*2)+rankBonus;
+ S.stars+=reward;gainXP(15);
+ $(&quot;xy-racerank&quot;).textContent=&quot;第 &quot;+race.rank+&quot; / 4 名&quot;;
+ $(&quot;xy-raceMsg&quot;).textContent=(finished?&quot;🏁 到終點！&quot;:&quot;💥 撞到隕石！&quot;)+&quot;第 &quot;+race.rank+&quot; 名，得分 &quot;+race.score+&quot;、吃到 &quot;+race.got+&quot; 顆星星，獎勵 +&quot;+reward+&quot;⭐（名次獎勵 +&quot;+rankBonus+&quot;）&quot;;
+ doneTask(&quot;mini&quot;,10,&quot;小遊戲任務完成&quot;);render();
+}
+function raceLoop(){
+ if(!race.on)return;
+ race.tick++;race.score+=2;race.speed=3+race.tick/900;
+ race.dist+=race.speed*2.1;
+ RIVALS.forEach(function(a,i){a.dist+=a.base+Math.sin(race.tick/70+i*2)*.9});
+ race.rank=raceRank();
+ $(&quot;xy-racerank&quot;).textContent=&quot;第 &quot;+race.rank+&quot; / 4 名&quot;;
+ if(race.dist>=race.goal){raceDraw();raceEnd(true);return}
+ var target=170+(race.lane-1)*98.7;race.x+=(target-race.x)*.22;
+ race.starsBg.forEach(function(st){st[1]+=race.speed*1.6;if(st[1]>420){st[1]=0;st[0]=Math.random()*340}});
+ if(race.tick%42===0)race.items.push({lane:Math.floor(Math.random()*3),y:-20,type:Math.random()<.55?&quot;star&quot;:&quot;rock&quot;});
+ race.items.forEach(function(it){it.y+=race.speed*(1.4+it.y/300)});
+ race.items=race.items.filter(function(it){
+  if(it.y>338&&it.y<398&&it.lane===race.lane){
+   if(it.type===&quot;star&quot;){race.got++;race.score+=50;return false}
+   raceEnd();return false;
+  }
+  return it.y<445;
+ });
+ $(&quot;xy-racescore&quot;).textContent=race.score;$(&quot;xy-racestars&quot;).textContent=race.got;
+ raceDraw();
+ if(race.on)race.raf=requestAnimationFrame(raceLoop);
+}
+function raceMove(d){race.lane=Math.max(0,Math.min(2,race.lane+d))}
+$(&quot;xy-raceL&quot;).addEventListener(&quot;click&quot;,function(){raceMove(-1)});
+$(&quot;xy-raceR&quot;).addEventListener(&quot;click&quot;,function(){raceMove(1)});
+(function(){var cv=$(&quot;xy-race&quot;),sx=null;
+ cv.addEventListener(&quot;touchstart&quot;,function(e){sx=e.touches[0].clientX},{passive:true});
+ cv.addEventListener(&quot;touchmove&quot;,function(e){if(sx==null)return;var dx=e.touches[0].clientX-sx;if(dx>28){raceMove(1);sx=e.touches[0].clientX}else if(dx<-28){raceMove(-1);sx=e.touches[0].clientX}},{passive:true});
+ cv.addEventListener(&quot;click&quot;,function(e){var r=cv.getBoundingClientRect();raceMove((e.clientX-r.left)<r.width/2?-1:1)});
+})();
+$(&quot;xy-raceStart&quot;).addEventListener(&quot;click&quot;,function(){
+ if(race.on)return;
+ var played=S.racePlays[today()]||0;
+ if(played>=3){toast(&quot;今天塞車玩滿3次了，明天再來🏎️&quot;);$(&quot;xy-raceMsg&quot;).textContent=&quot;今天已玩滿3次，明天再來挑戰！&quot;;return}
+ S.racePlays[today()]=played+1;$(&quot;xy-raceplays&quot;).textContent=S.racePlays[today()];
+ race.on=true;race.lane=1;race.x=170;race.items=[];race.score=0;race.got=0;race.speed=3;race.tick=0;race.dist=0;race.rank=1;
+ RIVALS[0].dist=0;RIVALS[1].dist=0;RIVALS[2].dist=-260;
+ $(&quot;xy-racerank&quot;).textContent=&quot;第 1 / 4 名&quot;;
+ $(&quot;xy-raceMsg&quot;).textContent=&quot;出發！左右換車道吃星星，躲隕石！&quot;;
+ save();raceLoop();
+});
+$(&quot;xy-raceplays&quot;).textContent=S.racePlays[today()]||0;
+raceDraw();
 /* 個人檔案與存檔碼 */
 function renderProfile(force){
  var cur=$(&quot;xy-nick&quot;).value;
@@ -12275,7 +12491,7 @@ function v11Pdf(title,resultId,btn,statusId){
  var doc=&quot;<!doctype html><html lang=\&quot;zh-Hant\&quot;><head><meta charset=\&quot;utf-8\&quot;><title>&quot;+escapeHtml(title)+&quot;</title>&quot;+
   &quot;<style>body{font-family:'PingFang TC','Microsoft JhengHei',sans-serif;color:#221a4a;line-height:1.8;padding:32px}h1{font-size:24px}pre{white-space:pre-wrap;font:inherit}.note{color:#554a78;border:1px dashed #c9971c;padding:10px 14px;border-radius:12px}@media print{.note{display:none}}</style></head><body>&quot;+
   &quot;<h1>&quot;+escapeHtml(title)+&quot;</h1><p class=\&quot;note\&quot;>這是本機產生的報告，沒有上傳。在列印視窗選「另存為PDF」即可下載；手機選分享／列印再存成PDF。</p>&quot;+
-  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.19 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
+  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.20 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
  w.document.open();w.document.write(doc);w.document.close();w.focus();
  if(status)status.textContent=&quot;已開列印視窗，請選「另存為PDF」下載。&quot;;
  setTimeout(function(){try{w.print()}catch(e){}},350);
@@ -12726,7 +12942,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>星座：</b>太陽月亮上升與行星位置用天文近似公式，靠近星座交界時請以專業星曆為準。</li>
         <li>全部解讀都是民俗文化與娛樂參考、傾向與時間窗參考，<b>不保證</b>結果，不取代醫療、法律與投資專業意見。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.19</b> · 2027-01-01（建置 v1.1.19）新增「星月塔羅養成收集」遊戲：每天抽牌收集78張、星月等級、白貓成長、星座12宮闖關、記憶翻牌小遊戲、寶箱成就與套裝收集，遊戲免費玩；本機個人檔案與存檔碼換手機還原，目前不用註冊、無雲端帳號。</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.20</b> · 2027-01-01（建置 v1.1.20）新增「星月塔羅養成收集」遊戲：每天抽牌收集78張、星月等級、白貓成長、星座12宮闖關、記憶翻牌小遊戲、寶箱成就與套裝收集，遊戲免費玩；本機個人檔案與存檔碼換手機還原，目前不用註冊、無雲端帳號。</p>
     </div>
   </section>
 
@@ -12742,7 +12958,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>下載與分享：</b>八字、紫微、合婚可下載PDF（列印視窗選「另存為PDF」，本機產生）；LINE分享只帶結論與官網連結，不自動帶出生年月日。</li>
         <li><b>先講清楚：</b>真 AI 聊天、會員帳號、雲端備份、管理後台、付費驗證都是規劃中、未推出；目前是本機規則式問答。未來完整版規劃一次性參考 NT$60、不用訂閱。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.19</b> · 2027-01-01（建置 v1.1.19）新增「星月塔羅養成收集」遊戲：每天抽牌收集78張、星月等級、白貓成長、星座12宮闖關、記憶翻牌小遊戲、寶箱成就與套裝收集，遊戲免費玩；本機個人檔案與存檔碼換手機還原，目前不用註冊、無雲端帳號。</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.20</b> · 2027-01-01（建置 v1.1.20）新增「星月塔羅養成收集」遊戲：每天抽牌收集78張、星月等級、白貓成長、星座12宮闖關、記憶翻牌小遊戲、寶箱成就與套裝收集，遊戲免費玩；本機個人檔案與存檔碼換手機還原，目前不用註冊、無雲端帳號。</p>
     </div>
   </section>
 
@@ -12851,10 +13067,10 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
       <li><b>離線：</b>網站第一次打開需網路，載入後主要排盤在本機計算；關閉後離線重開看瀏覽器快取、不保證。App 本機功能可離線使用，分享與寄信仍需網路。</li>
       <li><b>解讀：</b>照傳統命理規則排盤、白話講傾向與時間窗；民俗文化與娛樂參考，不保證準確或改運，不取代醫療、法律與投資專業意見。</li>
       <li><b>支援：</b><a href="#feedback">建議事項／修改事項／問題回報</a> · <a href="mailto:n0928191276@gmail.com">寄 Email 給作者</a> · <a href="https://www.facebook.com/profile.php?id=61597921484209" target="_blank" rel="noopener">FB 粉專</a>。請不要傳身分證字號、銀行帳號、密碼或驗證碼。</li>
-      <li><b>版本：</b>網站版本 v1.1.19 · 2026-12-31（建置 v1.1.19）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
+      <li><b>版本：</b>網站版本 v1.1.20 · 2026-12-31（建置 v1.1.20）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
     </ul>
   </div>
-  <p>© 2026 Musi天命AI · 網站版本 v1.1.19 · 2026-12-31</p>
+  <p>© 2026 Musi天命AI · 網站版本 v1.1.20 · 2026-12-31</p>
 </footer>
 
 <script>
