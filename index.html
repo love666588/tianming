@@ -1839,8 +1839,9 @@
     <div class=&quot;voice-bar&quot;>
       <button type=&quot;button&quot; class=&quot;main&quot; id=&quot;voice-mic&quot;>🎤 用講的問師傅</button>
       <button type=&quot;button&quot; class=&quot;on&quot; id=&quot;voice-read&quot; aria-pressed=&quot;true&quot;>🔊 師傅唸給我聽：開</button>
+      <button type=&quot;button&quot; id=&quot;voice-test&quot;>🔊 測試聲音</button>
     </div>
-    <p class=&quot;voice-status&quot; id=&quot;voice-status&quot; aria-live=&quot;polite&quot;>師傅聲音：開。打字或點問題送出，師傅會直接唸回答給你聽。聽不到聲音，先把手機側邊靜音關掉、音量開大。</p>
+    <p class=&quot;voice-status&quot; id=&quot;voice-status&quot; aria-live=&quot;polite&quot;>師傅聲音：開。先按「🔊 測試聲音」確認聽得到師傅說話，再打字或用講的問。聽不到，先把手機側邊靜音關掉、音量開大。</p>
 
     <div class=&quot;chat-box&quot; id=&quot;chat-box&quot; aria-live=&quot;polite&quot; aria-label=&quot;本機命理問答對話&quot;></div>
 
@@ -5813,7 +5814,7 @@ $(&quot;daily-img&quot;).addEventListener(&quot;click&quot;,function(){openLuckI
    4. iPhone 網頁裡常常擋麥克風（語音辨識不存在或 not-allowed），
       這時直接打開輸入框、叫使用者按鍵盤上的麥克風用講的打字。 */
 var voiceRead=true, recog=null, listening=false, speaking=false;
-var voiceUnlocked=false, utterKeep=[], micHelpShown=false;
+var voiceUnlocked=false, utterKeep=[], micHelpShown=false, speechGen=0;
 function setVoiceStatus(t){var el=$(&quot;voice-status&quot;);if(el)el.textContent=String(t).replace(/<[^>]+>/g,&quot;&quot;)}
 function updateVoiceBtn(){
   var b=$(&quot;voice-read&quot;);
@@ -5822,7 +5823,7 @@ function updateVoiceBtn(){
   b.textContent=voiceRead?&quot;🔊 師傅唸給我聽：開&quot;:&quot;🔇 師傅唸給我聽：關&quot;;
 }
 function cleanSpeak(text){
-  return String(text).replace(/<[^>]+>/g,&quot;&quot;)
+  return String(text).replace(/<br\s*\/?>/gi,&quot;。&quot;).replace(/<[^>]+>/g,&quot;&quot;).replace(/\*\*/g,&quot;&quot;)
     .replace(/🔊\s*唸這段給我聽/g,&quot;&quot;)
     .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}♥★☆☯]/gu,&quot;&quot;)
     .replace(/\s+/g,&quot; &quot;).trim();
@@ -5849,58 +5850,79 @@ function speakText(text,opts){
   }
   var clean=cleanSpeak(text);
   if(!clean){if(opts.onDone)opts.onDone();return false}
-  /* 切短句：一句一句唸，iOS 才不會唸到一半停掉 */
+  /* 切短句：一句一句排隊唸，iOS 才不會唸到一半停掉 */
   var chunks=[],rest=clean;
-  while(rest.length>70){
+  while(rest.length>50){
     var cut=-1;
-    [&quot;。&quot;,&quot;！&quot;,&quot;？&quot;,&quot;；&quot;,&quot;，&quot;].forEach(function(p){
-      var i=rest.lastIndexOf(p,70);if(i>cut)cut=i;
+    [&quot;。&quot;,&quot;！&quot;,&quot;？&quot;,&quot;；&quot;,&quot;，&quot;,&quot;、&quot;].forEach(function(p){
+      var i=rest.lastIndexOf(p,50);if(i>cut)cut=i;
     });
-    if(cut<10)cut=69;
+    if(cut<8)cut=49;
     chunks.push(rest.slice(0,cut+1));rest=rest.slice(cut+1);
   }
   if(rest)chunks.push(rest);
-  var synth=window.speechSynthesis,done=false;
+  var synth=window.speechSynthesis,done=false,started=false,retried=false;
+  var gen=++speechGen;
   function finish(){if(!done){done=true;if(opts.onDone)opts.onDone()}}
   function queue(){
+    if(gen!==speechGen)return;
     var voice=pickVoice();
     chunks.forEach(function(chunk,idx){
       var u=new SpeechSynthesisUtterance(chunk);
-      u.lang=&quot;zh-TW&quot;;u.rate=0.95;u.pitch=1;
+      u.lang=&quot;zh-TW&quot;;u.rate=0.95;u.pitch=1;u.volume=1;
       if(voice)u.voice=voice;
       utterKeep.push(u); /* 留著參照，避免被回收唸到一半消失 */
       u.onstart=function(){
-        speaking=true;voiceUnlocked=true;
+        started=true;speaking=true;voiceUnlocked=true;
         setVoiceStatus(&quot;🔊 師傅講話中…聽不到的話，把手機側邊靜音關掉、音量開大。&quot;);
       };
       u.onend=function(){
         utterKeep=utterKeep.filter(function(x){return x!==u});
-        if(idx===chunks.length-1){
+        if(idx===chunks.length-1&amp;&amp;gen===speechGen){
           speaking=false;
           setVoiceStatus(voiceRead
             ?&quot;師傅聲音：開。打字或點問題送出，師傅會直接唸回答給你聽。&quot;
-            :&quot;師傅聲音：關。想聽聲音，按上面「師傅唸給我聽」打開。&quot;);
+            :&quot;師傅聲音：關。想聽聲音，按上面「測試聲音」或「師傅唸給我聽」打開。&quot;);
           finish();
         }
       };
       u.onerror=function(e){
         utterKeep=utterKeep.filter(function(x){return x!==u});
-        if(idx===chunks.length-1){
+        if(idx===chunks.length-1&amp;&amp;gen===speechGen){
           speaking=false;
           if(e.error&amp;&amp;e.error!==&quot;interrupted&quot;&amp;&amp;e.error!==&quot;canceled&quot;)
-            setVoiceStatus(&quot;剛剛聲音沒出來。把手機側邊靜音關掉、音量開大，再按回答下面的「唸這段給我聽」試一次。&quot;);
+            setVoiceStatus(&quot;剛剛聲音沒出來。把手機側邊靜音關掉、音量開大，再按「🔊 測試聲音」試一次。&quot;);
           finish();
         }
       };
       try{synth.speak(u)}catch(e){finish()}
     });
-    if(synth.resume)synth.resume();
+    if(synth.resume)try{synth.resume()}catch(e){}
+    /* iOS/Chrome 有時唸到一半自己 paused，定時 resume 拉回來 */
+    var resumeTimer=setInterval(function(){
+      if(done||gen!==speechGen){clearInterval(resumeTimer);return}
+      if(synth.paused&amp;&amp;synth.resume)try{synth.resume()}catch(e){}
+    },4000);
     /* 保險：萬一 onend 沒回來，也不要卡住後面的動作 */
-    if(opts.onDone)setTimeout(finish,Math.max(2500,clean.length*320));
+    if(opts.onDone)setTimeout(finish,opts.onDoneTimeout||Math.max(3000,clean.length*380));
+    /* 沒聲音偵測：1.6秒還沒 onstart 且沒在唸，重試一次並明講怎麼確認 */
+    setTimeout(function(){
+      if(done||started||gen!==speechGen)return;
+      if(!synth.speaking&amp;&amp;!synth.pending&amp;&amp;!retried){
+        retried=true;
+        setVoiceStatus(&quot;師傅聲音還沒出來，正在重試一次…請確認手機側邊靜音已關閉、音量開大。&quot;);
+        queue();
+      }else if(!started){
+        setVoiceStatus(&quot;師傅正在唸但你可能聽不到：把手機側邊靜音關掉、音量開大，再按「🔊 測試聲音」確認。&quot;);
+      }
+    },1600);
   }
   if(opts.interrupt!==false&amp;&amp;(synth.speaking||synth.pending)){
     try{synth.cancel()}catch(e){}
-    setTimeout(queue,80); /* iOS：cancel 後馬上 speak 會沒聲音 */
+    speaking=false;
+    /* 已解鎖過才延遲（避開 iOS cancel 後馬上 speak 被吃掉）；
+       還沒解鎖就同步排隊，保住這次按按鈕的手勢資格。 */
+    if(voiceUnlocked)setTimeout(queue,250);else queue();
   }else queue();
   return true;
 }
@@ -5927,6 +5949,11 @@ $(&quot;voice-read&quot;).addEventListener(&quot;click&quot;,function(){
     speaking=false;
     setVoiceStatus(&quot;師傅聲音：關。想聽聲音，再按一次「師傅唸給我聽」打開。&quot;);
   }
+});
+$(&quot;voice-test&quot;).addEventListener(&quot;click&quot;,function(){
+  voiceRead=true;updateVoiceBtn();
+  setVoiceStatus(&quot;正在測試聲音…應該會聽到師傅說話。聽不到就把手機側邊靜音關掉、音量開大，再按一次。&quot;);
+  speakText(&quot;你好，我是Musi天命AI師傅。聽得到我的聲音嗎？聽得到，就代表聲音正常，可以打字或用講的問我感情、財運、工作。&quot;,{interrupt:true});
 });
 $(&quot;daily-speak&quot;).addEventListener(&quot;click&quot;,function(){
   var btn=this;
@@ -5957,6 +5984,7 @@ function stopListeningUI(){
   b.textContent=&quot;🎤 用講的問師傅&quot;;
 }
 function startListening(){
+  if(listening)return;
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){
     micFallback(&quot;這支手機擋住麥克風，我沒辦法直接聽你講。\n請按手機鍵盤上的<b>麥克風鍵</b>，用講的打字，再按送出，師傅就會唸回答給你聽。&quot;);
@@ -6015,11 +6043,18 @@ function startListening(){
 $(&quot;voice-mic&quot;).addEventListener(&quot;click&quot;,function(){
   if(listening){if(recog){if(recog._cancel)recog._cancel();recog.stop()}return}
   if(chatBusy)return;
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){
+    /* WKWebView 常不支援語音辨識：立刻明講改用鍵盤麥克風，不要按了沒反應 */
+    if(voiceRead)speakText(&quot;這支手機擋住麥克風，請按鍵盤上的麥克風，用講的打字，再按送出。&quot;,{interrupt:true});
+    micFallback(&quot;這支手機擋住麥克風，我沒辦法直接聽你講。\n請按手機鍵盤上的<b>麥克風鍵</b>，用講的打字，再按送出，師傅就會唸回答給你聽。&quot;);
+    return;
+  }
   /* 第一次用講的之前，先讓師傅在這次按按鈕時講一句話，
      iPhone 之後才准師傅唸回答（不然回答會沒聲音）。 */
   if(voiceRead&amp;&amp;!voiceUnlocked&amp;&amp;(&quot;speechSynthesis&quot; in window)){
     setVoiceStatus(&quot;師傅先應你一聲，講完就聽你說…&quot;);
-    speakText(&quot;好，你說，我聽著。&quot;,{interrupt:true,onDone:startListening});
+    speakText(&quot;好，你說，我聽著。&quot;,{interrupt:true,onDone:startListening,onDoneTimeout:2000});
   }else{
     if(&quot;speechSynthesis&quot; in window)window.speechSynthesis.cancel();
     speaking=false;
@@ -7769,9 +7804,14 @@ function chatAdd(who,html){
 function ctxFromBirth(y,m,d,hour,gender){
   var P=pillars(y,m,d,hour),dayEl=STEM_EL[P.day.stem],counts=elCounts(P);
   var an=analyzeEl(P),strong=an.strong,weakEl=an.weakEl,favor=an.favor,favor2=an.favor2;
-  var seed=y+&quot;-&quot;+m+&quot;-&quot;+d+hour;
+  var tg=tenGodCounts(P);
+  function elBonus(el){return el===favor?10:el===favor2?6:0}
+  var moneyEl=(dayEl+2)%5,loveEl=gender===&quot;女&quot;?(dayEl+3)%5:moneyEl,jobEl=(dayEl+3)%5;
   return {name:&quot;&quot;,y:y,m:m,d:d,hour:hour,gender:gender||&quot;&quot;,P:P,dayEl:dayEl,favor:favor,favor2:favor2,strong:strong,weakEl:weakEl,counts:counts,
-    scores:{money:scoreOf(seed,&quot;money&quot;),love:scoreOf(seed,&quot;love&quot;),job:scoreOf(seed,&quot;job&quot;),health:scoreOf(seed,&quot;health&quot;)}};
+    scores:{money:ruleScore(52,[(tg[&quot;正財&quot;]||0)*3+(tg[&quot;偏財&quot;]||0)*3,elBonus(moneyEl),strong?6:-4]),
+      love:ruleScore(54,[(tg[gender===&quot;女&quot;?&quot;正官&quot;:&quot;正財&quot;]||0)*4,elBonus(loveEl),branchScore(P.day.branch,P.day.branch).s]),
+      job:ruleScore(52,[(tg[&quot;正官&quot;]||0)*3+(tg[&quot;偏官&quot;]||0)*2+(tg[&quot;正印&quot;]||0)*2,elBonus(jobEl)]),
+      health:ruleScore(58,[an.scores[weakEl]*2,an.ratio>0.65||an.ratio<0.35?-8:4])}};
 }
 function cnNums(q){
   /* 用講的生日會變成中文數字：一九九零年五月二十日上午九點 */
@@ -7870,17 +7910,127 @@ function aiAnswer(q){
   var ctx=chatCtx, now=new Date(), yy=todayPillars().p.effYear;
   var birth=parseBirth(q);
   if(birth){
-    ctx=ctxFromBirth(birth.y,birth.m,birth.d,birth.hour);
+    ctx=ctxFromBirth(birth.y,birth.m,birth.d,birth.hour,/(我是|性別[:：]?)\s*女/.test(q)?&quot;女&quot;:/(我是|性別[:：]?)\s*男/.test(q)?&quot;男&quot;:&quot;&quot;);
     chatCtx=ctx;myDayEl=ctx.dayEl;renderToday();
     var P=ctx.P;
     var head=&quot;排好了&quot;+(birth.lunar?&quot;（你給的是農曆，我先換成國曆 &quot;+birth.y+&quot;年&quot;+birth.m+&quot;月&quot;+birth.d+&quot;日再排）&quot;:&quot;&quot;)+
       &quot;。你的四柱是 <b>&quot;+gzName(P.year.idx)+&quot;、&quot;+gzName(P.month.idx)+&quot;、&quot;+gzName(P.day.idx)+&quot;、&quot;+gzName(P.hour.idx)+&quot;</b>（&quot;+BRANCHES[P.hour.branch]+&quot;時），屬&quot;+ZODIAC[P.year.branch]+&quot;，日主<b>&quot;+STEMS[P.day.stem]+ELS[ctx.dayEl]+&quot;</b>，命盤偏&quot;+(ctx.strong?&quot;旺&quot;:&quot;弱&quot;)+&quot;，喜用神是「<b>&quot;+ELS[ctx.favor]+&quot;</b>」，「&quot;+ELS[ctx.favor2]+&quot;」也幫你。&quot;+
       (birth.hourKnown?&quot;&quot;:&quot;\n先講清楚：你沒說出生時間，我先用午時估算，時柱可能不準；把出生時間告訴我（例如亥時、晚上十點半），我馬上重排。&quot;)+
       &quot;\n&quot;+DAYMASTER[P.day.stem][0];
-    if(q.length<26)return head+&quot;\n\n現在你問我感情、財運、水晶、吉日，我都依這張命盤回答。&quot;;
+    if(q.length<26&amp;&amp;!/感情|桃花|姻緣|對象|結婚|財|錢|工作|事業|健康|水晶|吉日/.test(q))return head+&quot;\n\n現在你問我感情、財運、水晶、吉日，我都依這張命盤回答。&quot;;
     return head+&quot;\n\n&quot;+aiAnswerTopic(q,ctx,yy);
   }
   return aiAnswerTopic(q,ctx,yy);
+}
+
+/* ---- 命理問答個人化：依命盤四柱/十神/夫妻宮/流年回答，不講通用空話 ---- */
+function ctxPillarsText(ctx){var P=ctx.P;return gzName(P.year.idx)+&quot;、&quot;+gzName(P.month.idx)+&quot;、&quot;+gzName(P.day.idx)+&quot;、&quot;+gzName(P.hour.idx)}
+function ctxHead(ctx){
+  var who=ctx.name?(&quot;「&quot;+escapeHtml(ctx.name)+&quot;」&quot;):&quot;你&quot;;
+  return &quot;依&quot;+who+&quot;的命盤看（&quot;+ctx.y+&quot;年&quot;+ctx.m+&quot;月&quot;+ctx.d+&quot;日&quot;+BRANCHES[ctx.P.hour.branch]+&quot;時生&quot;+(ctx.gender?&quot;、&quot;+ctx.gender+&quot;命&quot;:&quot;&quot;)+&quot;）：四柱 <b>&quot;+ctxPillarsText(ctx)+&quot;</b>，日主<b>&quot;+STEMS[ctx.P.day.stem]+ELS[ctx.dayEl]+&quot;</b>偏&quot;+(ctx.strong?&quot;旺&quot;:&quot;弱&quot;)+&quot;，喜用「<b>&quot;+ELS[ctx.favor]+&quot;</b>」&quot;+(ctx.favor2!==undefined&amp;&amp;ctx.favor2!==null?&quot;、「&quot;+ELS[ctx.favor2]+&quot;」也幫你&quot;:&quot;&quot;)+&quot;。&quot;;
+}
+function godPositions(ctx,gods){
+  var P=ctx.P,list=[[&quot;年&quot;,P.year],[&quot;月&quot;,P.month],[&quot;日&quot;,P.day],[&quot;時&quot;,P.hour]],out=[];
+  list.forEach(function(it){
+    if(it[0]!==&quot;日&quot;&amp;&amp;gods.indexOf(tenGod(P.day.stem,it[1].stem))>-1)
+      out.push(it[0]+&quot;干&quot;+STEMS[it[1].stem]+&quot;（&quot;+tenGod(P.day.stem,it[1].stem)+&quot;）&quot;);
+    HIDDEN_STEMS[it[1].branch].forEach(function(hs){
+      if(gods.indexOf(tenGod(P.day.stem,hs))>-1)
+        out.push(it[0]+&quot;支&quot;+BRANCHES[it[1].branch]+&quot;藏&quot;+STEMS[hs]+&quot;（&quot;+tenGod(P.day.stem,hs)+&quot;）&quot;);
+    });
+  });
+  return out;
+}
+function flowInfo(ctx,yy){
+  var ts=((yy-4)%10+10)%10,tb=((yy-4)%12+12)%12;
+  return {stem:ts,branch:tb,name:STEMS[ts]+BRANCHES[tb]+&quot;年（屬&quot;+ZODIAC[tb]+&quot;）&quot;,
+    stemGod:tenGod(ctx.P.day.stem,ts),
+    branchGod:tenGod(ctx.P.day.stem,HIDDEN_STEMS[tb][0]),
+    branchGods:HIDDEN_STEMS[tb].map(function(hs){return tenGod(ctx.P.day.stem,hs)}),
+    rel:relation(ctx.dayEl,STEM_EL[ts])};
+}
+function sixHe(a,b){return (a+b)%12===1}
+function triadSame(a,b){
+  var g=[[8,0,4],[2,6,10],[5,9,1],[11,3,7]];
+  for(var i=0;i<4;i++)if(g[i].indexOf(a)>-1&amp;&amp;g[i].indexOf(b)>-1)return true;
+  return false;
+}
+function branchRelText(a,b){
+  if(a===b)return &quot;同支，夫妻宮被引動，感情議題變明顯&quot;;
+  if(Math.abs(a-b)===6)return &quot;相沖，感情與住家容易有變動，重要決定多想一步、不要衝動分合&quot;;
+  if(sixHe(a,b))return &quot;六合，互相吸引、容易靠近，是感情加分的引動&quot;;
+  if(triadSame(a,b))return &quot;半合，目標與節奏較合拍，越相處越有默契&quot;;
+  return &quot;沒有直接沖合，感情照日常經營、平穩推進&quot;;
+}
+function taoBranches(ctx){
+  var taoOf=function(br){return [9,6,3,0,9,6,3,0,9,6,3,0][br]};
+  var a=taoOf(ctx.P.year.branch),b=taoOf(ctx.P.day.branch);
+  return a===b?[a]:[a,b];
+}
+function spouseGods(ctx){
+  if(ctx.gender===&quot;男&quot;)return [&quot;正財&quot;,&quot;偏財&quot;];
+  if(ctx.gender===&quot;女&quot;)return [&quot;正官&quot;,&quot;偏官&quot;];
+  return [&quot;正財&quot;,&quot;偏財&quot;,&quot;正官&quot;,&quot;偏官&quot;];
+}
+function loveAnswer(ctx,yy){
+  var P=ctx.P,fi=EL_INFO[ctx.favor],yl=flowInfo(ctx,yy),tg=tenGodCounts(ctx.P);
+  var gods=spouseGods(ctx),pos=godPositions(ctx,gods);
+  var spouseVal=gods.reduce(function(s,g){return s+(tg[g]||0)},0);
+  var spouseLabel=ctx.gender===&quot;男&quot;?&quot;男命以財星為配偶星&quot;:ctx.gender===&quot;女&quot;?&quot;女命以官殺為配偶星&quot;:&quot;你還沒填性別，配偶星先財星、官殺一起看（男看財星、女看官殺，補上性別會更準）&quot;;
+  var spouseText=gods.map(function(g){return g+&quot;約&quot;+(tg[g]||0).toFixed(1)}).join(&quot;、&quot;);
+  var strength=spouseVal>=5?&quot;配偶星有力，緣分訊號明顯，遇到合適的人要主動把握&quot;
+    :spouseVal>=2.5?&quot;配偶星平穩，緣分靠相處培養，不是一見鍾情型，越熟越有機會&quot;
+    :&quot;配偶星較弱，感情宜晚一點定下來，先把自己生活站穩，緣分反而來得實在&quot;;
+  var dayBr=P.day.branch,dayHidden=HIDDEN_STEMS[dayBr][0];
+  var tao=taoBranches(ctx),branches=[P.year.branch,P.month.branch,P.day.branch,P.hour.branch];
+  var taoIn=tao.filter(function(b){return branches.indexOf(b)>-1});
+  var flowSpouse=(gods.indexOf(yl.stemGod)>-1||yl.branchGods.some(function(g){return gods.indexOf(g)>-1}));
+  var years=[];
+  for(var k=0;k<5;k++){
+    var y=yy+k,f=flowInfo(ctx,y),pts=0,why=[];
+    if(gods.indexOf(f.stemGod)>-1||f.branchGods.some(function(g){return gods.indexOf(g)>-1})){pts+=3;why.push(&quot;流年引動配偶星&quot;)}
+    if(tao.indexOf(f.branch)>-1){pts+=3;why.push(&quot;流年支&quot;+BRANCHES[f.branch]+&quot;是你的桃花位&quot;)}
+    if(sixHe(f.branch,dayBr)){pts+=3;why.push(&quot;流年支與夫妻宮六合&quot;)}
+    if(Math.abs(f.branch-dayBr)===6){pts+=1;why.push(&quot;沖夫妻宮，變動中見真心&quot;)}
+    if(STEM_EL[f.stem]===ctx.favor||BRANCH_EL[f.branch]===ctx.favor){pts+=1;why.push(&quot;帶喜用&quot;+ELS[ctx.favor])}
+    years.push({y:y,pts:pts,why:why});
+  }
+  years.sort(function(a,b){return b.pts-a.pts||a.y-b.y});
+  var best=years.slice(0,2).sort(function(a,b){return a.y-b.y});
+  return &quot;<b>結論：</b>&quot;+ctxHead(ctx)+&quot;感情分 <b>&quot;+ctx.scores.love+&quot; 分</b>，&quot;+strength+&quot;。&quot;+DAYMASTER[P.day.stem][2]+&quot;\n&quot;+
+    &quot;<b>依據：</b>&quot;+spouseLabel+&quot;，你的&quot;+spouseText+&quot;（十神分量，藏干加權）&quot;+(pos.length?&quot;，落在&quot;+pos.join(&quot;、&quot;):&quot;，四柱明藏都未見配偶星&quot;)+&quot;。&quot;+
+    &quot;夫妻宮是日支<b>&quot;+BRANCHES[dayBr]+&quot;</b>，藏&quot;+STEMS[dayHidden]+&quot;為&quot;+tenGod(P.day.stem,dayHidden)+&quot;，日支屬&quot;+ELS[BRANCH_EL[dayBr]]+&quot;、對日主是&quot;+[&quot;同氣&quot;,&quot;生扶&quot;,&quot;洩秀&quot;,&quot;剋身&quot;,&quot;耗身&quot;][relation(ctx.dayEl,BRANCH_EL[dayBr])]+&quot;的關係，相處模式看這裡。&quot;+
+    &quot;你的桃花位在<b>&quot;+tao.map(function(b){return BRANCHES[b]}).join(&quot;、&quot;)+&quot;</b>（年支&quot;+BRANCHES[P.year.branch]+&quot;、日支&quot;+BRANCHES[dayBr]+&quot;並看）&quot;+(taoIn.length?&quot;，命盤四支已有&quot;+taoIn.map(function(b){return BRANCHES[b]}).join(&quot;、&quot;)+&quot;，人緣桃花較容易被看見&quot;:&quot;，命盤四支未見桃花位，緣分要靠走出去與流年引動&quot;)+&quot;。\n&quot;+
+    &quot;<b>時間：</b>今年流年&quot;+yl.name+&quot;（八字以立春換年），流年干&quot;+STEMS[yl.stem]+&quot;是你的&quot;+yl.stemGod+&quot;、流年支&quot;+BRANCHES[yl.branch]+&quot;藏干主氣是&quot;+yl.branchGod+(flowSpouse?&quot;，今年有引動配偶星，感情機會比平常明顯&quot;:&quot;，今年沒有直接引動配偶星，先經營自己與人脈&quot;)+&quot;；流年支與夫妻宮&quot;+BRANCHES[dayBr]+branchRelText(yl.branch,dayBr)+&quot;。&quot;+REL_TEXT[yl.rel]+&quot;\n&quot;+
+    &quot;未來五年較有感的是&quot;+best.map(function(x){return &quot;<b>&quot;+x.y+&quot;年&quot;+flowInfo(ctx,x.y).name+&quot;</b>&quot;+(x.why.length?&quot;（&quot;+x.why.join(&quot;、&quot;)+&quot;）&quot;:&quot;（平穩經營年）&quot;)}).join(&quot;、&quot;)+&quot;，想定下來那幾年要主動，不要在家等。\n&quot;+
+    &quot;<b>注意：</b>桃花旺不等於正緣，吸引力強的時候更要看對方人品與相處；沖夫妻宮的年份不要衝動結婚或分手，先把話說開。\n&quot;+
+    &quot;<b>下一步：</b>平常多用&quot;+fi.color+&quot;、往&quot;+fi.dir+&quot;走走參加活動，緣分在人群裡；有好感就傳一句話、約一次見面，行動比等運來實在。以上是命盤傾向，不保證感情結果。&quot;;
+}
+function moneyAnswer(ctx,yy){
+  var P=ctx.P,fi=EL_INFO[ctx.favor],yl=flowInfo(ctx,yy),tg=tenGodCounts(P);
+  var pos=godPositions(ctx,[&quot;正財&quot;,&quot;偏財&quot;]);
+  var flowMoney=[&quot;正財&quot;,&quot;偏財&quot;].indexOf(yl.stemGod)>-1||yl.branchGods.some(function(g){return g===&quot;正財&quot;||g===&quot;偏財&quot;});
+  return &quot;<b>結論：</b>&quot;+ctxHead(ctx)+&quot;財運分 <b>&quot;+ctx.scores.money+&quot; 分</b>。&quot;+DAYMASTER[P.day.stem][1]+&quot;\n&quot;+
+    &quot;<b>依據：</b>財星正財約&quot;+(tg[&quot;正財&quot;]||0).toFixed(1)+&quot;、偏財約&quot;+(tg[&quot;偏財&quot;]||0).toFixed(1)+(pos.length?&quot;，落在&quot;+pos.join(&quot;、&quot;):&quot;，四柱財星不明顯，財運靠大運流年與本事打開&quot;)+&quot;。日主偏&quot;+(ctx.strong?&quot;旺，擔得起財，適合主動求財、談生意&quot;:&quot;弱，先補身站穩再求財，借錢投資與保證獲利都要避開&quot;)+&quot;。\n&quot;+
+    &quot;<b>時間：</b>今年流年&quot;+yl.name+&quot;（八字以立春換年），流年干是你的&quot;+yl.stemGod+&quot;、支藏主氣&quot;+yl.branchGod+(flowMoney?&quot;，今年引動財星，談錢機會較多，見好就收&quot;:&quot;，今年未直接引動財星，先存安全墊、學本事&quot;)+&quot;。&quot;+REL_TEXT[yl.rel]+&quot;\n&quot;+
+    &quot;<b>注意：</b>先存一筆安全錢再投資，不借錢投資，保證獲利先當詐騙。\n&quot;+
+    &quot;<b>下一步：</b>多用&quot;+fi.color+&quot;、往&quot;+fi.dir+&quot;發展，適合方向：&quot;+fi.job+&quot;。守得住的錢才是你的錢，傾向參考不保證賺賠。&quot;;
+}
+function workAnswer(ctx,yy){
+  var P=ctx.P,fi=EL_INFO[ctx.favor],yl=flowInfo(ctx,yy),tg=tenGodCounts(P);
+  var pos=godPositions(ctx,[&quot;正官&quot;,&quot;偏官&quot;,&quot;正印&quot;,&quot;偏印&quot;]);
+  return &quot;<b>結論：</b>&quot;+ctxHead(ctx)+&quot;事業分 <b>&quot;+ctx.scores.job+&quot; 分</b>，適合你的行業方向：&quot;+fi.job+&quot;。\n&quot;+
+    &quot;<b>依據：</b>官殺看職位責任（正官約&quot;+(tg[&quot;正官&quot;]||0).toFixed(1)+&quot;、偏官約&quot;+(tg[&quot;偏官&quot;]||0).toFixed(1)+&quot;），印星看貴人學習（正印約&quot;+(tg[&quot;正印&quot;]||0).toFixed(1)+&quot;、偏印約&quot;+(tg[&quot;偏印&quot;]||0).toFixed(1)+&quot;）&quot;+(pos.length?&quot;，落在&quot;+pos.join(&quot;、&quot;):&quot;&quot;)+&quot;。月柱&quot;+gzName(P.month.idx)+&quot;是事業宮位重點，月干&quot;+STEMS[P.month.stem]+&quot;為你的&quot;+tenGod(P.day.stem,P.month.stem)+&quot;。\n&quot;+
+    &quot;<b>時間：</b>今年流年&quot;+yl.name+&quot;（八字以立春換年），流年干是你的&quot;+yl.stemGod+&quot;、支藏主氣&quot;+yl.branchGod+&quot;。&quot;+REL_TEXT[yl.rel]+&quot;\n&quot;+
+    &quot;<b>注意：</b>想換工作先找到下一個再離開，不要裸辭；壓力大的年份先守規矩與健康。\n&quot;+
+    &quot;<b>下一步：</b>多用&quot;+fi.color+&quot;、往&quot;+fi.dir+&quot;找機會，把本事學在身上、口碑擦亮，機會來時才接得住。&quot;;
+}
+function healthAnswer(ctx,yy){
+  var P=ctx.P,yl=flowInfo(ctx,yy);
+  return &quot;<b>結論：</b>&quot;+ctxHead(ctx)+&quot;健康分 <b>&quot;+ctx.scores.health+&quot; 分</b>，五行最弱「&quot;+ELS[ctx.weakEl]+&quot;」。\n&quot;+
+    &quot;<b>依據：</b>四柱五行分量以喜用「&quot;+ELS[ctx.favor]+&quot;」補最合適，&quot;+EL_INFO[ctx.weakEl].thing+&quot;。今年&quot;+yy+&quot;年&quot;+yl.name+&quot;，流年干是你的&quot;+yl.stemGod+&quot;。&quot;+REL_TEXT[yl.rel]+&quot;\n&quot;+
+    &quot;<b>注意：</b>師傅只看傾向，身體不舒服一定要看醫生，不要只靠算命。\n&quot;+
+    &quot;<b>下一步：</b>睡飽、運動、按時回診，就是最好的補運。&quot;;
 }
 function aiAnswerTopic(q,ctx,yy){
   function has(){for(var i=0;i<arguments.length;i++)if(q.indexOf(arguments[i])>-1)return true;return false}
@@ -7956,22 +8106,22 @@ function aiAnswerTopic(q,ctx,yy){
     if(has(&quot;今天&quot;,&quot;今日&quot;))return todayAnswer(null);
     if(has(&quot;八字&quot;,&quot;命盤&quot;,&quot;算命&quot;,&quot;排盤&quot;))
       return &quot;好，我幫你排八字。把生日打給我就可以，例如「<b>1990年5月20日上午9點生</b>」——用講的說也可以，說「一九九零年五月二十號上午九點生」我也聽得懂。\n排好之後，你的四柱、日主、喜用神我都會講給你聽，再依命盤回答感情、財運和水晶。&quot;;
-    if(has(&quot;水晶&quot;))return &quot;水晶不能亂戴，要看你的喜用神，戴對才補得到你的命。\n&quot;+needBirth(&quot;配水晶&quot;);
-    if(has(&quot;吉日&quot;,&quot;好日子&quot;,&quot;哪天好&quot;,&quot;挑日子&quot;))return needBirth(&quot;挑吉日&quot;);
     if(has(&quot;感情&quot;,&quot;桃花&quot;,&quot;姻緣&quot;,&quot;對象&quot;,&quot;女朋友&quot;,&quot;男朋友&quot;,&quot;老婆&quot;,&quot;老公&quot;,&quot;結婚&quot;,&quot;單身&quot;,&quot;孤單&quot;,&quot;愛情&quot;))
-      return &quot;感情先講大方向：緣分在人群裡，不在家裡等。先把自己照顧好、走出去認識人，機會才找得到你。\n想看你自己的桃花哪一年最旺、適合什麼樣的人，把生日打給我（例如 1990年5月20日上午9點生），我依你的八字講給你聽。&quot;;
+      return needBirth(&quot;感情&quot;)+&quot;\n還沒排盤之前我不隨便講你的感情，排好我會看你的配偶星、夫妻宮、桃花位和今年流年，一項一項講。&quot;;
+    if(has(&quot;水晶&quot;))return needBirth(&quot;配水晶&quot;);
+    if(has(&quot;吉日&quot;,&quot;好日子&quot;,&quot;哪天好&quot;,&quot;挑日子&quot;))return needBirth(&quot;挑吉日&quot;);
     if(has(&quot;財&quot;,&quot;錢&quot;,&quot;股票&quot;,&quot;投資&quot;,&quot;賺&quot;,&quot;薪水&quot;,&quot;加薪&quot;,&quot;生意&quot;))
-      return &quot;財運先講大方向：先存一筆安全錢再投資，不借錢投資，保證獲利的訊息先當詐騙。守得住的錢，才是真的你的錢。\n想看你今年財運強不強、適合正財還是偏財，把生日打給我（例如 1990年5月20日上午9點生），我依你的八字講給你聽。&quot;;
+      return needBirth(&quot;財運&quot;)+&quot;\n排好我會看你的財星、日主能不能擔財和今年流年，再講今年適合進攻還是守成。&quot;;
     if(has(&quot;工作&quot;,&quot;事業&quot;,&quot;升職&quot;,&quot;升遷&quot;,&quot;老闆&quot;,&quot;換工作&quot;,&quot;面試&quot;))
-      return &quot;工作先講大方向：先把本事學在身上、口碑擦亮，機會來時才接得住；想換工作，先找到下一個再離開，不要裸辭。\n想看你適合什麼行業、哪一年升遷運好，把生日打給我（例如 1990年5月20日上午9點生），我依你的八字講給你聽。&quot;;
+      return needBirth(&quot;工作&quot;)+&quot;\n排好我會看你的官殺、印星和喜用行業，再講適合的方向。&quot;;
     if(has(&quot;健康&quot;,&quot;身體&quot;,&quot;生病&quot;,&quot;睡不好&quot;))
-      return &quot;健康先講大方向：睡飽、運動、按時回診，就是最好的補運；身體不舒服一定要看醫生，不要只靠算命。\n想看你五行缺什麼、平常怎麼補，把生日打給我（例如 1990年5月20日上午9點生），我依你的八字講給你聽。&quot;;
-    return &quot;你問的我聽到了。感情、財運、結婚、工作、水晶、吉日都可以問我。\n先把生日打給我（例如「<b>1990年5月20日上午9點生</b>」），我依你的八字回答，不亂猜；也可以先點下面的問題，我先講大方向給你聽。&quot;;
+      return needBirth(&quot;健康傾向&quot;)+&quot;\n身體不舒服一定要先看醫生，不要只靠算命；排好我再講五行哪裡弱、平常怎麼補。&quot;;
+    return &quot;你問的我聽到了。感情、財運、結婚、工作、水晶、吉日都可以問我。\n先把生日打給我（例如「<b>1990年5月20日上午9點生</b>」），或到上面從命盤庫選一個人，我依你的八字回答，不亂猜。&quot;;
   }
   var P=ctx.P,fi=EL_INFO[ctx.favor],yl=yearLine(ctx,yy);
   if(has(&quot;吉日&quot;,&quot;好日子&quot;,&quot;哪天好&quot;,&quot;挑日子&quot;,&quot;結婚日子&quot;,&quot;搬家&quot;,&quot;開幕&quot;,&quot;入厝&quot;)){
     var days=goodDays(ctx);
-    return &quot;依你的喜用神「<b>&quot;+ELS[ctx.favor]+&quot;</b>」幫你挑，最近三個好日子：\n<b>&quot;+days.join(&quot;\n&quot;)+&quot;</b>\n這幾天談重要事情、約會、簽約都比較順。當天多用&quot;+fi.color+&quot;，往&quot;+fi.dir+&quot;走，運氣更旺。&quot;+
+    return ctxHead(ctx)+&quot;\n依你的喜用神「<b>&quot;+ELS[ctx.favor]+&quot;</b>」幫你挑，最近三個好日子：\n<b>&quot;+days.join(&quot;\n&quot;)+&quot;</b>\n這幾天談重要事情、約會、簽約都比較順。當天多用&quot;+fi.color+&quot;，往&quot;+fi.dir+&quot;走，運氣更旺。&quot;+
       (q.indexOf(&quot;結婚&quot;)>-1?&quot;\n要挑結婚日子，到下面「<b>結婚喜慶排盤</b>」把兩個人都選好，師傅避開沖兩人生肖的日子、挑宜嫁娶的定日成日開日，農曆日期和迎娶吉時一起給你。&quot;:&quot;&quot;);
   }
   if(has(&quot;水晶&quot;,&quot;手珠&quot;,&quot;戴什麼&quot;)){
@@ -7979,25 +8129,16 @@ function aiAnswerTopic(q,ctx,yy){
     var love=has(&quot;桃花&quot;,&quot;感情&quot;,&quot;姻緣&quot;)?WISH.love:WISH.money;
     var second=pick(love.list,hash(ctx.y+&quot;chat&quot;));
     if(second[0]===main[0])second=love.list[0][0]===main[0]?love.list[1]:love.list[0];
-    return &quot;你的喜用神是「<b>&quot;+ELS[ctx.favor]+&quot;</b>」，主水晶戴<b>&quot;+main[0]+&quot;</b>較適合你（&quot;+main[3]+&quot;）。\n想求&quot;+love.name+&quot;，再搭<b>&quot;+second[0]+&quot;</b>（&quot;+second[3]+&quot;），戴&quot;+love.hand+&quot;，&quot;+love.why+&quot;。\n到「水晶配對」那區可以複製文案，賣水晶也能用。先講清楚：水晶是祝福和提醒，不保證改運。&quot;;
+    return ctxHead(ctx)+&quot;\n你的喜用神是「<b>&quot;+ELS[ctx.favor]+&quot;</b>」，主水晶戴<b>&quot;+main[0]+&quot;</b>較適合你（&quot;+main[3]+&quot;）。\n想求&quot;+love.name+&quot;，再搭<b>&quot;+second[0]+&quot;</b>（&quot;+second[3]+&quot;），戴&quot;+love.hand+&quot;，&quot;+love.why+&quot;。\n到「水晶配對」那區可以複製文案，賣水晶也能用。先講清楚：水晶是祝福和提醒，不保證改運。&quot;;
   }
-  if(has(&quot;感情&quot;,&quot;桃花&quot;,&quot;姻緣&quot;,&quot;對象&quot;,&quot;女朋友&quot;,&quot;男朋友&quot;,&quot;老婆&quot;,&quot;老公&quot;,&quot;結婚&quot;,&quot;單身&quot;,&quot;孤單&quot;,&quot;愛情&quot;,&quot;喜歡的人&quot;)){
-    var bestY=yy,bestS=-1;
-    for(var k=0;k<3;k++){
-      var s=ctx.scores.love-6+(hash(ctx.y+&quot;love&quot;+(yy+k))%15)+([2,6,4,-2,3][yearLine(ctx,yy+k).rel]);
-      if(s>bestS){bestS=s;bestY=yy+k}
-    }
-    return &quot;看你的命盤：感情分 <b>&quot;+ctx.scores.love+&quot; 分</b>。&quot;+DAYMASTER[P.day.stem][2]+&quot;\n今年是&quot;+yl.name+&quot;，&quot;+REL_TEXT[yl.rel]+&quot;\n未來三年以 <b>&quot;+bestY+&quot; 年</b>桃花最旺，想定下來那一年要主動。平常多穿&quot;+fi.color+&quot;、往&quot;+fi.dir+&quot;走走，緣分在人群裡，不在家裡等。&quot;;
-  }
-  if(has(&quot;財&quot;,&quot;錢&quot;,&quot;股票&quot;,&quot;投資&quot;,&quot;賺&quot;,&quot;薪水&quot;,&quot;加薪&quot;,&quot;生意&quot;,&quot;賣&quot;)){
-    return &quot;看你的命盤：財運分 <b>&quot;+ctx.scores.money+&quot; 分</b>。&quot;+DAYMASTER[P.day.stem][1]+&quot;\n今年是&quot;+yl.name+&quot;，&quot;+REL_TEXT[yl.rel]+&quot;\n師傅提醒三句：先存一筆安全錢再投資；不借錢投資；保證獲利的訊息先當詐騙。守得住的錢，才是真的你的錢。&quot;;
-  }
-  if(has(&quot;工作&quot;,&quot;事業&quot;,&quot;升職&quot;,&quot;升遷&quot;,&quot;老闆&quot;,&quot;換工作&quot;,&quot;督導&quot;,&quot;主管&quot;,&quot;面試&quot;)){
-    return &quot;看你的命盤：事業分 <b>&quot;+ctx.scores.job+&quot; 分</b>。適合你的行業方向：&quot;+fi.job+&quot;。\n今年是&quot;+yl.name+&quot;，&quot;+REL_TEXT[yl.rel]+&quot;\n想升上去，先把本事學在身上、口碑擦亮，機會來時才接得住。&quot;;
-  }
-  if(has(&quot;健康&quot;,&quot;身體&quot;,&quot;生病&quot;,&quot;睡不好&quot;,&quot;累&quot;)){
-    return &quot;看你的命盤：健康分 <b>&quot;+ctx.scores.health+&quot; 分</b>。五行最缺「&quot;+ELS[ctx.weakEl]+&quot;」，&quot;+EL_INFO[ctx.weakEl].thing+&quot;。\n師傅只看傾向，身體不舒服一定要看醫生，不要只靠算命。睡飽、運動、按時回診，就是最好的補運。&quot;;
-  }
+  if(has(&quot;感情&quot;,&quot;桃花&quot;,&quot;姻緣&quot;,&quot;對象&quot;,&quot;女朋友&quot;,&quot;男朋友&quot;,&quot;老婆&quot;,&quot;老公&quot;,&quot;結婚&quot;,&quot;單身&quot;,&quot;孤單&quot;,&quot;愛情&quot;,&quot;喜歡的人&quot;))
+    return loveAnswer(ctx,yy);
+  if(has(&quot;財&quot;,&quot;錢&quot;,&quot;股票&quot;,&quot;投資&quot;,&quot;賺&quot;,&quot;薪水&quot;,&quot;加薪&quot;,&quot;生意&quot;,&quot;賣&quot;))
+    return moneyAnswer(ctx,yy);
+  if(has(&quot;工作&quot;,&quot;事業&quot;,&quot;升職&quot;,&quot;升遷&quot;,&quot;老闆&quot;,&quot;換工作&quot;,&quot;督導&quot;,&quot;主管&quot;,&quot;面試&quot;))
+    return workAnswer(ctx,yy);
+  if(has(&quot;健康&quot;,&quot;身體&quot;,&quot;生病&quot;,&quot;睡不好&quot;,&quot;累&quot;))
+    return healthAnswer(ctx,yy);
   if(has(&quot;今天&quot;,&quot;今日&quot;))return todayAnswer(ctx);
   if(has(&quot;明年&quot;,&quot;後年&quot;)){
     var ny=yy+(has(&quot;後年&quot;)?2:1),nl=yearLine(ctx,ny);
@@ -8035,19 +8176,20 @@ function chatAsk(q){
   if(/講話|唸給我聽|用講的|聽不到|沒聲音/.test(q)){voiceRead=true;updateVoiceBtn()}
   chatAdd(&quot;me&quot;,escapeHtml(q));
   var row=chatAdd(&quot;ai&quot;,'<span class=&quot;typing&quot; aria-label=&quot;師傅思考中&quot;><i></i><i></i><i></i></span>');
-  /* 把對話框捲到眼前，不然回答在上面、畫面停在輸入框，看起來像沒回 */
   chatBox.scrollIntoView({behavior:&quot;auto&quot;,block:&quot;center&quot;});
-  /* 在按送出的當下先應一聲：iPhone 要先在按按鈕時講過話，之後的回答才有聲音 */
-  if(voiceRead)speakText(pick([&quot;好，我看一下。&quot;,&quot;嗯，我幫你看。&quot;,&quot;好問題，我算一下。&quot;,&quot;好，師傅想一下。&quot;],hash(q)),{interrupt:true});
+  /* 關鍵：在按送出/點問題的同一個手勢裡就把回答算好、整段排進語音佇列。
+     以前先唸「好，我看一下」、750毫秒後才排回答，iPhone WKWebView
+     常把手勢外排的語音整段吃掉，所以按了沒聲音。 */
+  var ans;
+  try{ans=aiAnswer(q)}catch(e){ans=&quot;師傅剛剛算到一半卡住了，你再問一次；如果一直這樣，先到命盤庫確認生日有存好。&quot;}
+  if(voiceRead)speakText(&quot;好，我看一下。&quot;+ans,{interrupt:true});
   setTimeout(function(){
-    var ans=aiAnswer(q);
     var bubble=row.querySelector(&quot;.bubble&quot;);
     bubble.innerHTML=ans;
     addSpeakBtn(bubble);
-    speakAnswer(ans);
     chatBox.scrollTop=chatBox.scrollHeight;
     chatBusy=false;$(&quot;chat-send&quot;).disabled=false;
-  },750+(hash(q)%550));
+  },600);
 }
 $(&quot;chat-form&quot;).addEventListener(&quot;submit&quot;,function(e){
   e.preventDefault();
@@ -11768,7 +11910,7 @@ function v11Pdf(title,resultId,btn,statusId){
  var doc=&quot;<!doctype html><html lang=\&quot;zh-Hant\&quot;><head><meta charset=\&quot;utf-8\&quot;><title>&quot;+escapeHtml(title)+&quot;</title>&quot;+
   &quot;<style>body{font-family:'PingFang TC','Microsoft JhengHei',sans-serif;color:#221a4a;line-height:1.8;padding:32px}h1{font-size:24px}pre{white-space:pre-wrap;font:inherit}.note{color:#554a78;border:1px dashed #c9971c;padding:10px 14px;border-radius:12px}@media print{.note{display:none}}</style></head><body>&quot;+
   &quot;<h1>&quot;+escapeHtml(title)+&quot;</h1><p class=\&quot;note\&quot;>這是本機產生的報告，沒有上傳。在列印視窗選「另存為PDF」即可下載；手機選分享／列印再存成PDF。</p>&quot;+
-  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.28 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
+  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.29 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
  w.document.open();w.document.write(doc);w.document.close();w.focus();
  if(status)status.textContent=&quot;已開列印視窗，請選「另存為PDF」下載。&quot;;
  setTimeout(function(){try{w.print()}catch(e){}},350);
@@ -12213,7 +12355,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>星座：</b>太陽月亮上升與行星位置用天文近似公式，靠近星座交界時請以專業星曆為準。</li>
         <li>全部解讀都是民俗文化與娛樂參考、傾向與時間窗參考，<b>不保證</b>結果，不取代醫療、法律與投資專業意見。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.28</b> · 2027-01-01（建置 v1.1.28）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.29</b> · 2027-01-01（建置 v1.1.29）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
     </div>
   </section>
 
@@ -12229,7 +12371,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>下載與分享：</b>八字、紫微、合婚可下載PDF（列印視窗選「另存為PDF」，本機產生）；LINE分享只帶結論與官網連結，不自動帶出生年月日。</li>
         <li><b>先講清楚：</b>真 AI 聊天、會員帳號、雲端備份、管理後台、付費驗證都是規劃中、未推出；目前是本機規則式問答。未來完整版規劃一次性參考 NT$60、不用訂閱。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.28</b> · 2027-01-01（建置 v1.1.28）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.29</b> · 2027-01-01（建置 v1.1.29）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
     </div>
   </section>
 
@@ -12338,10 +12480,10 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
       <li><b>離線：</b>網站第一次打開需網路，載入後主要排盤在本機計算；關閉後離線重開看瀏覽器快取、不保證。App 本機功能可離線使用，分享與寄信仍需網路。</li>
       <li><b>解讀：</b>照傳統命理規則排盤、白話講傾向與時間窗；民俗文化與娛樂參考，不保證準確或改運，不取代醫療、法律與投資專業意見。</li>
       <li><b>支援：</b><a href="#feedback">建議事項／修改事項／問題回報</a> · <a href="mailto:n0928191276@gmail.com">寄 Email 給作者</a> · <a href="https://www.facebook.com/profile.php?id=61597921484209" target="_blank" rel="noopener">FB 粉專</a>。請不要傳身分證字號、銀行帳號、密碼或驗證碼。</li>
-      <li><b>版本：</b>網站版本 v1.1.28 · 2026-12-31（建置 v1.1.28）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
+      <li><b>版本：</b>網站版本 v1.1.29 · 2026-12-31（建置 v1.1.29）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
     </ul>
   </div>
-  <p>© 2026 Musi天命AI · 網站版本 v1.1.28 · 2026-12-31</p>
+  <p>© 2026 Musi天命AI · 網站版本 v1.1.29 · 2026-12-31</p>
 </footer>
 
 <script>
