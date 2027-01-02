@@ -2815,7 +2815,7 @@
   <!-- ===== 解夢 ===== -->
   <section class=&quot;card&quot; id=&quot;dream&quot;>
     <h2>解夢<span class=&quot;seal&quot;>免費</span></h2>
-    <p class=&quot;sub&quot;>昨晚夢到什麼？打關鍵字或整句都可以（例如：夢到下雨、夢到牙齒掉了），師傅會自己抓裡面的關鍵字，用白話講給你聽。字庫收了七十多種常見的夢：蛇、水、火、飛、掉牙、考試、錢、懷孕、死亡、親人、車、被追、迷路、結婚、小孩、狗貓、血、廁所、房子、工作、老闆、前任、鬼、下雨、地震都有。真的查不到，師傅會依夢裡的情緒給方向。解夢是看心理和傾向，不是預言；連續做同一個夢、睡不好，先顧身體、看醫生，不要自己嚇自己。</p>
+    <p class=&quot;sub&quot;>昨晚夢到什麼？打關鍵字或整句都可以（例如：夢到下雨、夢到牙齒掉了），師傅會自己抓裡面的關鍵字，用白話講給你聽。字庫收了一百二十種常見的夢：蛇、水、火、飛、掉牙、考試、錢、懷孕、死亡、親人、車、被追、迷路、結婚、小孩、狗貓、血、廁所、房子、工作、老闆、前任、鬼、下雨、地震都有。真的查不到，師傅會依夢裡的情緒給方向。解夢是看心理和傾向，不是預言；連續做同一個夢、睡不好，先顧身體、看醫生，不要自己嚇自己。</p>
     <label class=&quot;f&quot; for=&quot;dream-input&quot;>你夢到了什麼？</label>
     <input type=&quot;text&quot; id=&quot;dream-input&quot; placeholder=&quot;例如：夢到下雨／夢到牙齒掉了&quot; maxlength=&quot;120&quot; autocomplete=&quot;off&quot;>
     <div class=&quot;chips&quot; id=&quot;dream-chips&quot;></div>
@@ -8125,7 +8125,7 @@ function aiAnswerTopic(q,ctx,yy){
         :&quot;這個夢字庫還沒收錄，師傅先講大方向：夢多半跟最近的壓力、掛心的事和身體狀態有關，回想夢裡是開心、害怕、生氣還是難過，那個情緒就是提醒。&quot;)+
         &quot;\n到下面「<b>解夢</b>」那一區把關鍵字補進去，例如蛇、水、被追，師傅再幫你解細一點。&quot;;
     }
-    return &quot;解夢到下面「<b>解夢</b>」那一區：打你夢到的關鍵字或整句（例如：我夢到前任在下雨天追我），師傅馬上抓關鍵字用白話講給你聽。字庫有七十多種常見的夢，蛇、水、火、掉牙、考試、錢、被追、前任、地震都有。夢是看傾向，不是預言，不要自己嚇自己；連續睡不好，先顧身體看醫生。&quot;;
+    return &quot;解夢到下面「<b>解夢</b>」那一區：打你夢到的關鍵字或整句（例如：我夢到前任在下雨天追我），師傅馬上抓關鍵字用白話講給你聽。字庫有一百二十種常見的夢，蛇、水、火、掉牙、考試、錢、被追、前任、地震都有。夢是看傾向，不是預言，不要自己嚇自己；連續睡不好，先顧身體看醫生。&quot;;
   }
   if(has(&quot;生肖運勢&quot;,&quot;屬什麼運勢&quot;,&quot;我的生肖&quot;))
     return &quot;生肖運勢到「<b>更多 → 生肖運勢</b>」點你的生肖，看今天和今年跟太歲合不合、沖不沖。&quot;+(ctx?&quot;你是屬&quot;+ZODIAC[ctx.P.year.branch]+&quot;的，點屬&quot;+ZODIAC[ctx.P.year.branch]+&quot;那一格就看得到。&quot;:&quot;不知道生肖，先把生日打給我，我排八字告訴你。&quot;);
@@ -10785,11 +10785,47 @@ var DREAMS=[
  [[&quot;外遇&quot;,&quot;劈腿&quot;,&quot;第三者&quot;,&quot;小三&quot;],&quot;外遇劈腿&quot;,&quot;夢到外遇，多半是沒安全感、怕被取代，不一定是真的有第三者。&quot;,&quot;感情先溝通信任，不要查手機猜心思；財運防感情詐騙。&quot;,&quot;不安就說出來，信任是談出來的，不是猜出來的。&quot;],
  [[&quot;唱歌&quot;,&quot;跳舞&quot;,&quot;表演&quot;,&quot;上台&quot;],&quot;唱歌跳舞&quot;,&quot;夢到唱歌跳舞上台，是想被看見、想表現自己，桃花和人緣運不錯。&quot;,&quot;感情適合展現魅力；工作適合爭取表現機會。&quot;,&quot;勇敢站出來一次，你的聲音值得被聽見。&quot;],
  [[&quot;書&quot;,&quot;讀書&quot;,&quot;看書&quot;,&quot;寫字&quot;],&quot;書&quot;,&quot;夢到書，是想學東西、想找答案，智慧運在動。&quot;,&quot;工作進修有幫助；財運學理財比亂投資穩。&quot;,&quot;每天看十分鐘書，腦袋和運氣一起升級。&quot;],
- [[&quot;門&quot;,&quot;開門&quot;,&quot;關門&quot;,&quot;窗戶&quot;],&quot;門窗&quot;,&quot;夢到門窗開關，是機會和界線：開門是機會來，關門是想保護自己。&quot;,&quot;感情該開的門打開，該守的界線守好；財運機會先評估再進。&quot;,&quot;想清楚哪扇門要開、哪扇要關，你做主。&quot;],
+ [[&quot;門窗&quot;,&quot;關門&quot;,&quot;窗戶&quot;,&quot;大門&quot;],&quot;門窗&quot;,&quot;夢到門窗開關，是機會和界線：開門是機會來，關門是想保護自己。&quot;,&quot;感情該開的門打開，該守的界線守好；財運機會先評估再進。&quot;,&quot;想清楚哪扇門要開、哪扇要關，你做主。&quot;],
  [[&quot;眼睛&quot;,&quot;看不見東西&quot;,&quot;眼睛痛&quot;],&quot;眼睛&quot;,&quot;夢到眼睛，是看清事情：眼睛亮是看透了，眼睛痛是看太多、太累。&quot;,&quot;感情看人要看行動不要只聽話；財運合約看清楚再簽。&quot;,&quot;讓眼睛休息，重要決定看清楚再下手。&quot;],
  [[&quot;牙痛&quot;,&quot;肚子痛&quot;,&quot;頭痛&quot;,&quot;身體痛&quot;],&quot;身體痛&quot;,&quot;夢到身體痛，多半是身體真的累了或有地方不舒服在提醒你。&quot;,&quot;先顧身體，財運不要用健康換錢；感情多休息少熬夜。&quot;,&quot;不舒服就看醫生、按時回診，不要只靠解夢。&quot;],
  [[&quot;游泳池&quot;,&quot;洗澡&quot;,&quot;泡澡&quot;],&quot;洗澡游泳&quot;,&quot;夢到洗澡游泳，是想洗掉煩惱、重新開始，心情在清理。&quot;,&quot;感情把舊情緒洗掉；財運整理帳目，清清爽爽。&quot;,&quot;洗個舒服的澡，早點睡，明天重新開始。&quot;],
- [[&quot;拜年&quot;,&quot;過年&quot;,&quot;紅包&quot;,&quot;生日&quot;,&quot;慶生&quot;],&quot;過年紅包生日&quot;,&quot;夢到過年紅包生日，是喜氣和祝福：家人緣、貴人運都不錯。&quot;,&quot;財運有小進帳或禮物；感情適合跟家人朋友聚聚。&quot;,&quot;把祝福傳出去，好運會繞一圈回來找你。&quot;]
+ [[&quot;拜年&quot;,&quot;過年&quot;,&quot;紅包&quot;,&quot;生日&quot;,&quot;慶生&quot;],&quot;過年紅包生日&quot;,&quot;夢到過年紅包生日，是喜氣和祝福：家人緣、貴人運都不錯。&quot;,&quot;財運有小進帳或禮物；感情適合跟家人朋友聚聚。&quot;,&quot;把祝福傳出去，好運會繞一圈回來找你。&quot;],
+ [[&quot;烏龜&quot;,&quot;龜&quot;],&quot;烏龜&quot;,&quot;夢到烏龜，是步調雖慢但很穩，長輩緣和健康運不錯，急事反而要慢慢來。&quot;,&quot;財運適合長期存錢、慢慢累積；感情細水長流比轟轟烈烈穩。&quot;,&quot;不要跟別人比快，把自己的步調走穩，烏龜最後都到得了。&quot;],
+ [[&quot;夢到馬&quot;,&quot;一匹馬&quot;,&quot;騎著馬&quot;,&quot;騎馬&quot;,&quot;馬跑&quot;,&quot;白馬&quot;,&quot;黑馬&quot;],&quot;馬&quot;,&quot;夢到馬，是有衝勁、想往前衝，工作或計畫正要加速。&quot;,&quot;事業適合主動爭取；財運進帳快也要守得住，不要衝過頭。&quot;,&quot;方向先看清楚再衝，馬跑得快，韁繩要握在自己手上。&quot;],
+ [[&quot;夢到羊&quot;,&quot;一隻羊&quot;,&quot;羊群&quot;,&quot;山羊&quot;,&quot;綿羊&quot;,&quot;小羊&quot;],&quot;羊&quot;,&quot;夢到羊，是溫和和合群，心裡想過安穩日子，也提醒你不要什麼都順著別人。&quot;,&quot;感情適合溫柔相處；財運穩穩賺，不要跟風亂投資。&quot;,&quot;好脾氣是福氣，但該說不的時候要說不。&quot;],
+ [[&quot;豬&quot;,&quot;小豬&quot;,&quot;肥豬&quot;],&quot;豬&quot;,&quot;夢到豬，傳統上是福氣和吃得飽，日子有餘裕，心情也比較放鬆。&quot;,&quot;財運有小進帳或口福；感情適合一起吃飯過日子。&quot;,&quot;福氣來了先存一點，不要一次吃光花光。&quot;],
+ [[&quot;雞蛋&quot;,&quot;蛋黃&quot;,&quot;生蛋&quot;,&quot;孵蛋&quot;],&quot;雞蛋&quot;,&quot;夢到雞蛋，是小小的希望正在孵：新計畫、新關係都還脆弱，要小心呵護。&quot;,&quot;財運小錢慢慢養大；感情剛開始不要太用力，順其自然。&quot;,&quot;把手邊的小計畫顧好，不要急著跟所有人宣布。&quot;],
+ [[&quot;牛&quot;,&quot;水牛&quot;,&quot;黃牛&quot;,&quot;耕牛&quot;],&quot;牛&quot;,&quot;夢到牛，是勤勞和實力：你靠自己一步一步耕耘，成果會慢慢出來。&quot;,&quot;工作適合踏實做；財運正財穩，偏財不要貪。&quot;,&quot;累了要休息，牛也要吃草，身體顧好才能走遠。&quot;],
+ [[&quot;熊&quot;,&quot;黑熊&quot;,&quot;熊追&quot;],&quot;熊&quot;,&quot;夢到熊，是遇到強勢的人或大壓力，心裡有點怕，但你其實有力量面對。&quot;,&quot;工作不要硬碰硬，先看局勢；感情不要被強勢牽著走。&quot;,&quot;先站穩、深呼吸，一步一步處理，熊沒有想的那麼可怕。&quot;],
+ [[&quot;猴子&quot;,&quot;猴&quot;],&quot;猴子&quot;,&quot;夢到猴子，是靈活和調皮：腦袋轉得快，適合想新方法，也提醒你不要太浮躁。&quot;,&quot;工作有巧思就有機會；財運小偏財可以試，大錢要守。&quot;,&quot;聰明要用在正地方，定下心來把一件事做完。&quot;],
+ [[&quot;夢到橋&quot;,&quot;一座橋&quot;,&quot;過橋&quot;,&quot;橋上&quot;,&quot;橋斷&quot;,&quot;吊橋&quot;],&quot;橋&quot;,&quot;夢到過橋，是正在從一個階段走到另一個階段：換工作、換關係或換心情。&quot;,&quot;感情和工作都在轉換期，走穩就好；財運先不要大動作。&quot;,&quot;橋上不要回頭看太久，一步一步走過去就到了。&quot;],
+ [[&quot;山洞&quot;,&quot;洞穴&quot;,&quot;洞裡&quot;],&quot;山洞&quot;,&quot;夢到山洞，是想躲起來休息，或是心裡有件事還沒想通，正在裡面找答案。&quot;,&quot;感情需要一點獨處；財運先守住，不要在想不通時做決定。&quot;,&quot;躲一下沒關係，休息夠了記得走出來見太陽。&quot;],
+ [[&quot;稻田&quot;,&quot;田地&quot;,&quot;種田&quot;,&quot;稻子&quot;],&quot;稻田&quot;,&quot;夢到稻田，是耕耘有收成：你付出的努力正在長大，豐收要等季節到。&quot;,&quot;財運靠本業和存錢最穩；感情用心經營會有回報。&quot;,&quot;不要拔苗助長，該澆水施肥就做，時間到自然收成。&quot;],
+ [[&quot;停電&quot;,&quot;沒電&quot;,&quot;燈滅&quot;,&quot;一片黑停電&quot;],&quot;停電&quot;,&quot;夢到停電，是突然失去依靠或方向，事情卡住，心裡有點慌。&quot;,&quot;工作先備份重要資料；財運留一筆緊急金，心就不慌。&quot;,&quot;先點一盞小燈：把能做的那一小步先做，電會回來的。&quot;],
+ [[&quot;漏水&quot;,&quot;水管破&quot;,&quot;天花板滴水&quot;],&quot;漏水&quot;,&quot;夢到漏水，是小問題一直漏：小錢漏財、小情緒累積，或是家裡真的要修了。&quot;,&quot;財運檢查訂閱和小額支出，把漏的堵住；感情小事要談開。&quot;,&quot;先找漏源頭，一次修好，不要一直拿桶子接。&quot;],
+ [[&quot;迷宮&quot;,&quot;走不出來迷宮&quot;],&quot;迷宮&quot;,&quot;夢到迷宮，是選項太多、想太多，腦袋打結找不到出口。&quot;,&quot;工作感情先不要做大決定；財運不要在混亂時投資。&quot;,&quot;把選項寫下來劃掉一半，出口通常就在最簡單那條路。&quot;],
+ [[&quot;排隊&quot;,&quot;等很久&quot;,&quot;排很長&quot;],&quot;排隊&quot;,&quot;夢到排隊等很久，是心裡覺得機會輪不到自己，或是事情進度太慢很心急。&quot;,&quot;工作耐心等時機，準備好的人先被叫到；感情不要急著要答案。&quot;,&quot;等待的時候先充實自己，輪到你的時候才接得住。&quot;],
+ [[&quot;面試&quot;,&quot;應徵&quot;,&quot;口試&quot;],&quot;面試&quot;,&quot;夢到面試，是怕被評價、想證明自己，最近可能有新機會或新挑戰。&quot;,&quot;工作適合主動爭取；財運談條件要帶數字和成果。&quot;,&quot;把自己的好先寫下來，機會來的時候大方說出來。&quot;],
+ [[&quot;升職&quot;,&quot;升官&quot;,&quot;得獎&quot;,&quot;被表揚&quot;,&quot;獎盃&quot;],&quot;升職得獎&quot;,&quot;夢到升職得獎，是想被肯定、想往上走，事業心正在動。&quot;,&quot;工作適合爭取表現；財運有加薪或獎金機會，但不要先花掉。&quot;,&quot;肯定要靠成果換，今天先把手邊的事做到最好。&quot;],
+ [[&quot;撿到東西&quot;,&quot;撿到錢包&quot;,&quot;撿到手機&quot;,&quot;撿到寶&quot;],&quot;撿到東西&quot;,&quot;夢到撿到東西，是意外的小幸運，也提醒你現實中撿到東西要還給失主。&quot;,&quot;財運有小偏財或小禮物；感情有意外的小緣分。&quot;,&quot;好運來了記得感恩，現實的東西不要貪，福氣才留得住。&quot;],
+ [[&quot;動不了&quot;,&quot;鬼壓床&quot;,&quot;身體不能動&quot;,&quot;喊不出來動不了&quot;],&quot;動不了&quot;,&quot;夢到身體動不了，多半是太累、睡姿壓到或壓力太大，身體在喊休息，不是凶兆。&quot;,&quot;先顧睡眠和身體；感情財運不要硬撐。&quot;,&quot;早點睡、睡前少滑手機；常發生或睡不好，就看醫生檢查。&quot;],
+ [[&quot;溺水&quot;,&quot;掉進水裡&quot;,&quot;沉下去水&quot;],&quot;溺水&quot;,&quot;夢到溺水，是情緒滿出來、覺得快撐不住，壓力真的太大了。&quot;,&quot;感情需要有人拉一把就開口；財運先守現金，不要再加壓力。&quot;,&quot;先上岸休息：把事情分給別人一點，你不用一個人扛全部。&quot;],
+ [[&quot;喘不過氣&quot;,&quot;呼吸困難&quot;,&quot;胸口悶&quot;],&quot;喘不過氣&quot;,&quot;夢到喘不過氣，是壓力悶在胸口，或是身體真的累了在提醒你。&quot;,&quot;先顧身體和睡眠；工作感情不要把話都悶著。&quot;,&quot;深呼吸、出去走走；胸口常悶或不舒服，要看醫生不要拖。&quot;],
+ [[&quot;電腦壞&quot;,&quot;電腦當機&quot;,&quot;資料不見&quot;,&quot;檔案不見&quot;],&quot;電腦壞掉&quot;,&quot;夢到電腦壞掉資料不見，是怕心血白費、怕出錯，最近工作壓力大。&quot;,&quot;工作重要檔案先備份；財運帳目也要留紀錄。&quot;,&quot;今天就把重要東西備份一份，心就安定一半。&quot;],
+ [[&quot;拍照&quot;,&quot;相機&quot;,&quot;拍照片&quot;,&quot;自拍&quot;],&quot;拍照&quot;,&quot;夢到拍照，是想留住美好時刻，也在意別人怎麼看你。&quot;,&quot;感情適合一起出遊留回憶；工作形象打理好有幫助。&quot;,&quot;多拍下生活的好時刻，以後看都是福氣。&quot;],
+ [[&quot;收到禮物&quot;,&quot;禮物&quot;,&quot;送禮物&quot;],&quot;收到禮物&quot;,&quot;夢到收到禮物，是被珍惜、被記得，心裡渴望溫暖，也可能有小驚喜要來。&quot;,&quot;感情適合主動送上心意；財運有小進帳或人情往來。&quot;,&quot;收到心意記得道謝，想送的人就趁現在送。&quot;],
+ [[&quot;包裹&quot;,&quot;收到信&quot;,&quot;信件&quot;,&quot;快遞&quot;],&quot;收到包裹&quot;,&quot;夢到收到包裹或信，是有消息要來：等很久的回覆、機會或人情。&quot;,&quot;工作留意訊息和郵件；感情有消息不要亂猜，看內容再說。&quot;,&quot;把該回的訊息回一回，機會常常藏在未讀裡面。&quot;],
+ [[&quot;大霧&quot;,&quot;霧很濃&quot;,&quot;起霧&quot;,&quot;霧裡&quot;],&quot;大霧&quot;,&quot;夢到大霧，是看不清楚方向：事情還沒明朗，心裡有點不安。&quot;,&quot;先不要做大決定，等霧散；財運守住現金最安全。&quot;,&quot;霧大的時候慢慢走，靠近一點看，路會一小段一小段出現。&quot;],
+ [[&quot;溫泉&quot;,&quot;泡湯&quot;,&quot;泡溫泉&quot;],&quot;溫泉&quot;,&quot;夢到泡溫泉，是身體和心都想放鬆療癒，最近真的太操了。&quot;,&quot;感情適合一起放鬆；財運適合犒賞自己但別過頭。&quot;,&quot;安排一次真正的休息，泡個熱水澡也算，身體會謝謝你。&quot;],
+ [[&quot;明星&quot;,&quot;偶像&quot;,&quot;藝人&quot;,&quot;歌手&quot;],&quot;明星&quot;,&quot;夢到明星，是想被看見、想過不一樣的生活，心裡有夢想在動。&quot;,&quot;感情桃花在人群裡；工作適合展現自己、經營形象。&quot;,&quot;夢想不用一步登天，先學一個小本事，慢慢發光。&quot;],
+ [[&quot;當兵&quot;,&quot;軍人&quot;,&quot;部隊&quot;,&quot;退伍&quot;],&quot;當兵&quot;,&quot;夢到當兵，是紀律和壓力：被管、被操，或是想念那段一起撐過來的日子。&quot;,&quot;工作照規矩來最安全；感情重義氣和陪伴。&quot;,&quot;把生活排整齊一點，紀律感回來，心就穩了。&quot;],
+ [[&quot;跑不動&quot;,&quot;腳很重&quot;,&quot;跑得很慢&quot;,&quot;追不上&quot;],&quot;跑不動&quot;,&quot;夢到跑不動腳很重，是心裡想衝但身體跟不上，太累了，或是目標太急。&quot;,&quot;工作先休息再衝；財運不要追高，慢慢來比較穩。&quot;,&quot;先睡飽吃飽，力氣回來了再跑，不用跟別人比速度。&quot;],
+ [[&quot;潛水&quot;,&quot;海底&quot;,&quot;水底下&quot;],&quot;潛水&quot;,&quot;夢到潛水去海底，是想探索內心深處，或是感情裡想看清對方真心。&quot;,&quot;感情慢慢了解不要急；財運深入研究再出手，不要只看表面。&quot;,&quot;水底有寶也有暗流，帶著呼吸慢慢看，安全第一。&quot;],
+ [[&quot;種菜&quot;,&quot;菜園&quot;,&quot;澆花&quot;,&quot;種花&quot;],&quot;種菜澆花&quot;,&quot;夢到種菜澆花，是用心照顧生活：感情、事業、健康都在慢慢長好。&quot;,&quot;財運適合長期存錢；感情用心陪伴會有收成。&quot;,&quot;每天澆一點水就好，急不得，好東西都是養出來的。&quot;],
+ [[&quot;打掃&quot;,&quot;掃地&quot;,&quot;整理房間&quot;,&quot;大掃除&quot;],&quot;打掃整理&quot;,&quot;夢到打掃整理，是想把生活和心情清乾淨，舊的去了新的才進得來。&quot;,&quot;財運整理帳目和訂閱；感情把舊情緒清一清。&quot;,&quot;今天就整理一個角落，心跟著亮起來。&quot;],
+ [[&quot;洗衣服&quot;,&quot;晾衣服&quot;,&quot;洗衣&quot;],&quot;洗衣服&quot;,&quot;夢到洗衣服，是想洗掉煩惱和壞心情，重新乾乾淨淨做人。&quot;,&quot;感情把誤會談開洗乾淨；財運整理債務和帳目。&quot;,&quot;洗個澡換身乾淨衣服，運氣從清爽開始。&quot;],
+ [[&quot;煮菜&quot;,&quot;做飯&quot;,&quot;廚房&quot;,&quot;炒菜&quot;],&quot;煮菜做飯&quot;,&quot;夢到煮菜做飯，是想照顧人、想過有煙火氣的日子，福氣運不錯。&quot;,&quot;感情一起吃飯感情加溫；財運適合在家吃省錢又健康。&quot;,&quot;煮一頓簡單的飯給自己或家人，日子就暖了。&quot;],
+ [[&quot;流星&quot;,&quot;流星雨&quot;],&quot;流星&quot;,&quot;夢到流星，是心裡有願望想實現，機會來得快，要把握當下。&quot;,&quot;感情適合主動表白；財運有短暫機會，看準再出手，不要追高。&quot;,&quot;把願望寫下來，機會來的時候勇敢伸手接住。&quot;]
 ];
 (function(){
   $(&quot;dream-chips&quot;).innerHTML=DREAMS.slice(0,12).map(function(d){
@@ -11974,7 +12010,7 @@ function v11Pdf(title,resultId,btn,statusId){
  var doc=&quot;<!doctype html><html lang=\&quot;zh-Hant\&quot;><head><meta charset=\&quot;utf-8\&quot;><title>&quot;+escapeHtml(title)+&quot;</title>&quot;+
   &quot;<style>body{font-family:'PingFang TC','Microsoft JhengHei',sans-serif;color:#221a4a;line-height:1.8;padding:32px}h1{font-size:24px}pre{white-space:pre-wrap;font:inherit}.note{color:#554a78;border:1px dashed #c9971c;padding:10px 14px;border-radius:12px}@media print{.note{display:none}}</style></head><body>&quot;+
   &quot;<h1>&quot;+escapeHtml(title)+&quot;</h1><p class=\&quot;note\&quot;>這是本機產生的報告，沒有上傳。在列印視窗選「另存為PDF」即可下載；手機選分享／列印再存成PDF。</p>&quot;+
-  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.30 · 2026-12-31 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
+  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.31 · 2027-01-02 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
  w.document.open();w.document.write(doc);w.document.close();w.focus();
  if(status)status.textContent=&quot;已開列印視窗，請選「另存為PDF」下載。&quot;;
  setTimeout(function(){try{w.print()}catch(e){}},350);
@@ -12544,10 +12580,10 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
       <li><b>離線：</b>網站第一次打開需網路，載入後主要排盤在本機計算；關閉後離線重開看瀏覽器快取、不保證。App 本機功能可離線使用，分享與寄信仍需網路。</li>
       <li><b>解讀：</b>照傳統命理規則排盤、白話講傾向與時間窗；民俗文化與娛樂參考，不保證準確或改運，不取代醫療、法律與投資專業意見。</li>
       <li><b>支援：</b><a href="#feedback">建議事項／修改事項／問題回報</a> · <a href="mailto:n0928191276@gmail.com">寄 Email 給作者</a> · <a href="https://www.facebook.com/profile.php?id=61597921484209" target="_blank" rel="noopener">FB 粉專</a>。請不要傳身分證字號、銀行帳號、密碼或驗證碼。</li>
-      <li><b>版本：</b>網站版本 v1.1.30 · 2026-12-31（建置 v1.1.30）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
+      <li><b>版本：</b>網站版本 v1.1.31 · 2027-01-02（建置 v1.1.30）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
     </ul>
   </div>
-  <p>© 2026 Musi天命AI · 網站版本 v1.1.30 · 2026-12-31</p>
+  <p>© 2027 Musi天命AI · 網站版本 v1.1.31 · 2027-01-02</p>
 </footer>
 
 <script>
