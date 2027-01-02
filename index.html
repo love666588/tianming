@@ -1958,7 +1958,7 @@
     <select id=&quot;bazi-school&quot;>
       <option value=&quot;balanced&quot; selected>扶抑兼調候（預設）</option>
       <option value=&quot;fuyi&quot;>扶抑為主（先看日主旺衰）</option>
-      <option value=&quot;tiaohou&quot;>調候為主（先看寒暖燥濕）</option>
+      <option value=&quot;tiaohou&quot;>調候角度看（喜用仍以扶抑為主，不改喜用）</option>
     </select>
     <p class=&quot;sub&quot; style=&quot;margin:8px 0 0&quot;>真太陽時＝鐘錶時間＋（出生地經度－所選時區標準經線）×4分鐘＋均時差；標準經線＝時區×15°。出生地經度請選與出生時區相符的地點。只知道時辰也可以排，會用時辰中間時間估算並標明；出生在時辰交界前後，填準確時間才不會排錯時柱。夏令時間請依出生當地當年規則自行換算成標準時間再填。</p>
 
@@ -3406,10 +3406,21 @@ function baziRelations(P){
  for(var i=0;i<4;i++)for(var j=i+1;j<4;j++){
   if((stems[i]+5)%10===stems[j])out.push(sn[i]+&quot;干&quot;+STEMS[stems[i]]+&quot;與&quot;+sn[j]+&quot;干&quot;+STEMS[stems[j]]+&quot;天干五合&quot;);
   if(Math.abs(stems[i]-stems[j])===6&amp;&amp;STEM_EL[stems[i]]!==STEM_EL[stems[j]])out.push(sn[i]+&quot;干&quot;+STEMS[stems[i]]+&quot;沖&quot;+sn[j]+&quot;干&quot;+STEMS[stems[j]]);
-  var bs=branchScore(br[i],br[j]);
-  if(bs.s!==3&amp;&amp;!(br[i]===br[j]&amp;&amp;bs.s===8))out.push(sn[i]+&quot;支&quot;+BRANCHES[br[i]]+&quot;與&quot;+sn[j]+&quot;支&quot;+BRANCHES[br[j]]+&quot;：&quot;+bs.t.split(&quot;，&quot;)[0]);
-  else if(br[i]===br[j])out.push(sn[i]+&quot;支與&quot;+sn[j]+&quot;支同為&quot;+BRANCHES[br[i]]+&quot;（伏吟，該面向反覆、要耐心）&quot;);
+  var rels=[];
+  if(br[i]===br[j])rels.push([4,6,9,11].indexOf(br[i])>-1?&quot;自刑&quot;:&quot;伏吟&quot;);
+  else{
+    if(pairIn(SIX_HE,br[i],br[j]))rels.push(&quot;六合&quot;);
+    if(Math.abs(br[i]-br[j])===6)rels.push(&quot;相沖&quot;);
+    if(pairIn(XING,br[i],br[j]))rels.push(&quot;相刑&quot;);
+    if(pairIn(HARM,br[i],br[j]))rels.push(&quot;相害&quot;);
+    if(pairIn(PO,br[i],br[j]))rels.push(&quot;相破&quot;);
+    TRIAD.forEach(function(tr){if(tr.indexOf(br[i])>-1&amp;&amp;tr.indexOf(br[j])>-1)rels.push(tr[1]===br[i]||tr[1]===br[j]?&quot;半合&quot;:&quot;拱合&quot;)});
+  }
+  if(rels.length)out.push(sn[i]+&quot;支&quot;+BRANCHES[br[i]]+&quot;與&quot;+sn[j]+&quot;支&quot;+BRANCHES[br[j]]+&quot;：&quot;+rels.join(&quot;＋&quot;));
  }
+ var uniq={};br.forEach(function(b){uniq[b]=1});
+ TRIAD.forEach(function(tr){if(tr.every(function(b){return uniq[b]}))out.push(tr.map(function(b){return BRANCHES[b]}).join(&quot;&quot;)+&quot;三合&quot;+ELS[BRANCH_EL[tr[1]]]+&quot;局齊全&quot;)});
+ [[11,0,1,&quot;水&quot;],[2,3,4,&quot;木&quot;],[5,6,7,&quot;火&quot;],[8,9,10,&quot;金&quot;]].forEach(function(tr){if(tr.slice(0,3).every(function(b){return uniq[b]}))out.push(tr.slice(0,3).map(function(b){return BRANCHES[b]}).join(&quot;&quot;)+&quot;三會&quot;+tr[3]+&quot;局齊全&quot;)});
  return out.length?out:[&quot;四柱干支無明顯合沖刑害，結構相對平穩&quot;];
 }
 
@@ -3749,7 +3760,9 @@ $(&quot;go&quot;).addEventListener(&quot;click&quot;,function(){
   var name=$(&quot;name&quot;).value.trim();
   var tzSel=$(&quot;bazi-tz&quot;),ziSel=$(&quot;bazi-zi-mode&quot;),schoolSel=$(&quot;bazi-school&quot;);
   var tzOffset=tzSel?+tzSel.value:8,ziMode=ziSel?ziSel.value:&quot;late23&quot;,baziSchool=schoolSel?schoolSel.value:&quot;balanced&quot;;
-  var ts=trueSolarTime(y,m,d,hour,+$(&quot;bazi-place&quot;).value,$(&quot;bazi-exact-time&quot;).value,tzOffset);
+  var _lon=+$(&quot;bazi-place&quot;).value;
+  if(Math.abs(_lon-tzOffset*15)>30){err.textContent=&quot;出生地經度與時區不相符（差超過30度），這樣排會差很多小時。請把出生地和時區選成同一個地方再按開始算命。&quot;;err.classList.add(&quot;show&quot;);return}
+  var ts=trueSolarTime(y,m,d,hour,_lon,$(&quot;bazi-exact-time&quot;).value,tzOffset);
   var P=pillars(ts.y,ts.m,ts.d,ts.hour,{ziMode:ziMode,minute:ts.minute});
   var list=[[&quot;年柱&quot;,P.year],[&quot;月柱&quot;,P.month],[&quot;日柱&quot;,P.day],[&quot;時柱&quot;,P.hour]];
   var dayStem=P.day.stem, dayEl=STEM_EL[dayStem];
@@ -4073,8 +4086,8 @@ function analyzeEl(P){
     favor=weakest([(dayEl+4)%5,dayEl]);
     favor2=favor===dayEl?(dayEl+4)%5:dayEl;
   }else{                   /* 中和：補最缺的五行；第二喜用避開忌神方向（偏旺不補印、偏弱不取官殺） */
-    favor=weakEl;
     var avoid2=ratio>=0.5?(dayEl+4)%5:(dayEl+3)%5;
+    favor=weakest([0,1,2,3,4].filter(function(e){return e!==avoid2}));
     favor2=weakest([0,1,2,3,4].filter(function(e){return e!==favor&amp;&amp;e!==avoid2}));
   }
   return {dayEl:dayEl,counts:counts,scores:scores,ratio:ratio,strong:strong,
@@ -7514,9 +7527,13 @@ function astroJD(y,m,d,hourLocal,lon){
   var offset=Math.abs(lon-103.82)<0.1?8:Math.round(lon/15); /* 新加坡UTC+8，不用經度推 */
   return Date.UTC(y,m-1,d)/86400000+2440587.5+(hourLocal-offset)/24;
 }
-function sunLongitude(J){
-  var n=J-2451545,L=280.460+0.9856474*n,g=(357.528+0.9856003*n)*Math.PI/180;
-  var lon=L+1.915*Math.sin(g)+0.020*Math.sin(2*g);
+function sunLongitude(J){ /* Meeus 視黃經，節氣交界誤差約1分鐘內 */
+  var T=(J-2451545)/36525;
+  var L0=280.46646+36000.76983*T+0.0003032*T*T;
+  var M=(357.52911+35999.05029*T-0.0001537*T*T)*Math.PI/180;
+  var C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M)+(0.019993-0.000101*T)*Math.sin(2*M)+0.000289*Math.sin(3*M);
+  var om=(125.04-1934.136*T)*Math.PI/180;
+  var lon=L0+C-0.00569-0.00478*Math.sin(om);
   return ((lon%360)+360)%360;
 }
 function moonLongitude(J){
@@ -8799,7 +8816,8 @@ if($(&quot;tarot-spread&quot;))$(&quot;tarot-spread&quot;).addEventListener(&quo
   });
   if($(&quot;gua-cast-mode&quot;))$(&quot;gua-cast-mode&quot;).addEventListener(&quot;change&quot;,function(){
     var alt=$(&quot;gua-alt-wrap&quot;);if(alt)alt.style.display=(this.value===&quot;number&quot;||this.value===&quot;word&quot;)?&quot;&quot;:&quot;none&quot;;
-    $(&quot;gua-manual&quot;).style.display=this.value===&quot;manual&quot;?&quot;&quot;:&quot;none&quot;;
+    $(&quot;gua-manual&quot;).style.display=(this.value===&quot;manual&quot;||this.value===&quot;number&quot;||this.value===&quot;word&quot;)?&quot;&quot;:&quot;none&quot;;
+    var _rows=$(&quot;gua-manual-rows&quot;);if(_rows)_rows.style.display=this.value===&quot;manual&quot;?&quot;&quot;:&quot;none&quot;;
     if(this.value===&quot;manual&quot;){mgRefresh();var mw=$(&quot;gua-manual&quot;);if(mw)mw.scrollIntoView({behavior:&quot;smooth&quot;,block:&quot;start&quot;});}
     divNote();
   });
@@ -9095,7 +9113,7 @@ function yongStrength(row,monthBranch,dayBranch,kw){
   else if(dRel===&quot;同&quot;||dRel===&quot;生&quot;){pts+=2;why.push(&quot;日辰生扶&quot;)}
   else if(dRel===&quot;剋&quot;){pts-=2;why.push(&quot;日辰來剋&quot;)}
   if(row.moving){pts+=1;why.push(&quot;用神發動&quot;)}
-  if(kw.indexOf(row.branch)>-1){pts-=3;why.push(&quot;用神逢空亡&quot;)}
+  if(kw.indexOf(row.branch)>-1){if(row.branch===dayBranch||row.branch===monthBranch){why.push(&quot;用神逢空但日辰／月建填實，不作真空&quot;)}else if(row.moving){pts-=1;why.push(&quot;用神動空（假空，扣分較輕）&quot;)}else{pts-=3;why.push(&quot;用神逢空亡&quot;)}}
   return {pts:pts,why:why,level:pts>=3?&quot;旺&quot;:pts>=0?&quot;平&quot;:pts>=-2?&quot;弱&quot;:&quot;休囚&quot;};
 }
 function pickYongRow(rows,qins,monthBranch,dayBranch,kw){
@@ -9113,6 +9131,8 @@ function yingQiReading(row,monthBranch,dayBranch,kw,hidden){
   var st=yongStrength(row,monthBranch,dayBranch,kw);
   var zhi=row.branch,he=BRANCH_HE[row.branch];
   var jt=row.moving?jinTuiShen(row):&quot;&quot;;
+  if(kw.indexOf(row.branch)>-1&amp;&amp;(row.branch===dayBranch||row.branch===monthBranch))
+    return &quot;用神&quot;+row.qin+row.stem+row.branch+row.el+&quot;雖逢空亡，但&quot;+(row.branch===dayBranch?&quot;今日日辰&quot;:&quot;本月月建&quot;)+&quot;正逢&quot;+zhi+&quot;填實，不作真空看，應期就在今天到這幾天，先看實際回應。時間窗是傾向，不保證。&quot;;
   if(kw.indexOf(row.branch)>-1)
     return &quot;用神&quot;+row.qin+row.stem+row.branch+row.el+&quot;逢空亡，現在先落空、急也沒用；等出空填實，也就是逢&quot;+zhi+&quot;日、或逢&quot;+he+&quot;日來合之後，約一旬（十天上下）內再看，事情才比較有著落。時間窗是傾向，不保證。&quot;;
   if(hidden)
@@ -9759,13 +9779,13 @@ function finishTarot(drawn){
   divLast={mode:&quot;tarot&quot;,topic:topicName,q:q,names:names,
     summary:&quot;【Musi天命AI · 塔羅&quot;+sp.name+&quot;】我問&quot;+topicName+&quot;：「&quot;+q+&quot;」\n&quot;+
       drawn.map(function(d,i){return DIV_POS[i]+&quot;：&quot;+names[i]}).join(&quot;／&quot;)+
-      &quot;\n關鍵：&quot;+drawn[coreIdx].card[field]+&quot;\n下一步：&quot;+drawn[lastIdx].card[8]+
+      &quot;\n關鍵：&quot;+(drawn[coreIdx].rev?drawn[coreIdx].card[7]:drawn[coreIdx].card[field])+&quot;\n下一步：&quot;+drawn[lastIdx].card[8]+
       &quot;\n—— 你也來親手選塔羅牌，單張、三張、十字、凱爾特十字都可以！&quot;,
     deepPreview:'<div class=&quot;deep-preview&quot;><span class=&quot;paid-badge&quot;>付費完整版</span> <b>完整解牌</b><br>'+
       '<button type=&quot;button&quot; class=&quot;deep-price deep-unlock&quot;>付費完整版 NT$60 · 按此開啟（測試免費，不扣款）</button><br>'+
       sp.name+&quot;連起來看，你的&quot;+topicName+&quot;關鍵在「&quot;+DIV_POS[coreIdx]+&quot;」這張「&quot;+drawn[coreIdx].card[0]+&quot;」，下面逐張講清：&quot;+
       '<div class=&quot;deep-locked&quot; aria-hidden=&quot;true&quot;>'+
-      attractiveHtml({score:drawn.filter(function(d){return d.rev}).length>drawn.length/2?55:72,conclusion:drawn[coreIdx].card[8],keyDates:&quot;先看七天內實際回應，最後一張「&quot;+drawn[lastIdx].card[0]+&quot;」是下一步節奏。&quot;,noble:&quot;關鍵牌「&quot;+drawn[coreIdx].card[0]+&quot;」：&quot;+drawn[coreIdx].card[field],obstacle:drawn.filter(function(d){return d.rev}).length?&quot;逆位牌提醒卡住處：&quot;+drawn.filter(function(d){return d.rev}).map(function(d){return d.card[0]}).join(&quot;、&quot;):&quot;阻礙不大，怕太急。&quot;,dont:&quot;不要在情緒最高時做不可逆決定，錢與承諾先寫下來。&quot;,lucky:{love:&quot;粉紅色、東南方、數字 6&quot;,money:&quot;金色、西方、數字 8&quot;,work:&quot;藍色、北方、數字 1&quot;}[tarotSnap.topic]||&quot;金色、東方、數字 7&quot;,today:todayAction(tarotSnap.topic)+&quot; &quot;+drawn[lastIdx].card[8],script:contactScript(tarotSnap.topic)})+&quot;<br><b>逐張牽動：</b><br>&quot;+drawn.map(function(d,i){var c=d.card;return &quot;<b>&quot;+DIV_POS[i]+&quot;「&quot;+c[0]+&quot;」&quot;+(d.rev?&quot;逆位&quot;:&quot;正位&quot;)+&quot;：</b>&quot;+(d.rev?c[7]:c[3]+&quot; &quot;+c[field])+&quot; 建議：&quot;+c[8]}).join(&quot;<br>&quot;)+
+      attractiveHtml({score:drawn.filter(function(d){return d.rev}).length>drawn.length/2?55:72,conclusion:drawn[coreIdx].card[8],keyDates:&quot;先看七天內實際回應，最後一張「&quot;+drawn[lastIdx].card[0]+&quot;」是下一步節奏。&quot;,noble:&quot;關鍵牌「&quot;+drawn[coreIdx].card[0]+&quot;」：&quot;+(drawn[coreIdx].rev?drawn[coreIdx].card[7]:drawn[coreIdx].card[field]),obstacle:drawn.filter(function(d){return d.rev}).length?&quot;逆位牌提醒卡住處：&quot;+drawn.filter(function(d){return d.rev}).map(function(d){return d.card[0]}).join(&quot;、&quot;):&quot;阻礙不大，怕太急。&quot;,dont:&quot;不要在情緒最高時做不可逆決定，錢與承諾先寫下來。&quot;,lucky:{love:&quot;粉紅色、東南方、數字 6&quot;,money:&quot;金色、西方、數字 8&quot;,work:&quot;藍色、北方、數字 1&quot;}[tarotSnap.topic]||&quot;金色、東方、數字 7&quot;,today:todayAction(tarotSnap.topic)+&quot; &quot;+drawn[lastIdx].card[8],script:contactScript(tarotSnap.topic)})+&quot;<br><b>逐張牽動：</b><br>&quot;+drawn.map(function(d,i){var c=d.card;return &quot;<b>&quot;+DIV_POS[i]+&quot;「&quot;+c[0]+&quot;」&quot;+(d.rev?&quot;逆位&quot;:&quot;正位&quot;)+&quot;：</b>&quot;+(d.rev?c[7]:c[3]+&quot; &quot;+c[field])+&quot; 建議：&quot;+c[8]}).join(&quot;<br>&quot;)+
       &quot;<br><b>整組節奏：</b>正位 &quot;+drawn.filter(function(d){return !d.rev}).length+&quot; 張、逆位 &quot;+drawn.filter(function(d){return d.rev}).length+&quot; 張；逆位多代表先處理卡住與內在阻力，正位多代表順勢推進。關鍵牌「&quot;+drawn[coreIdx].card[0]+&quot;」先看，最後一張「&quot;+drawn[lastIdx].card[0]+&quot;」是下一步：&quot;+drawn[lastIdx].card[8]+
       &quot;<br><b>時機與避開：</b>先做最後一張建議的小事，七天內看實際回應再決定要不要加大；避開在情緒最高時做不可逆決定，錢與承諾先寫下來。&quot;+
       &quot;<br><b>七天行動計畫（一步一步）：</b><br>&quot;+sevenDayPlan(tarotSnap.topic,drawn.filter(function(d){return d.rev}).length>drawn.length/2?55:72,drawn[lastIdx].card[8],null)+&quot;</div>&quot;+
@@ -12010,7 +12030,7 @@ function v11Pdf(title,resultId,btn,statusId){
  var doc=&quot;<!doctype html><html lang=\&quot;zh-Hant\&quot;><head><meta charset=\&quot;utf-8\&quot;><title>&quot;+escapeHtml(title)+&quot;</title>&quot;+
   &quot;<style>body{font-family:'PingFang TC','Microsoft JhengHei',sans-serif;color:#221a4a;line-height:1.8;padding:32px}h1{font-size:24px}pre{white-space:pre-wrap;font:inherit}.note{color:#554a78;border:1px dashed #c9971c;padding:10px 14px;border-radius:12px}@media print{.note{display:none}}</style></head><body>&quot;+
   &quot;<h1>&quot;+escapeHtml(title)+&quot;</h1><p class=\&quot;note\&quot;>這是本機產生的報告，沒有上傳。在列印視窗選「另存為PDF」即可下載；手機選分享／列印再存成PDF。</p>&quot;+
-  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.32 · 2027-01-02 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
+  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.33 · 2027-01-02 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
  w.document.open();w.document.write(doc);w.document.close();w.focus();
  if(status)status.textContent=&quot;已開列印視窗，請選「另存為PDF」下載。&quot;;
  setTimeout(function(){try{w.print()}catch(e){}},350);
@@ -12455,7 +12475,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>星座：</b>太陽月亮上升與行星位置用天文近似公式，靠近星座交界時請以專業星曆為準。</li>
         <li>全部解讀都是民俗文化與娛樂參考、傾向與時間窗參考，<b>不保證</b>結果，不取代醫療、法律與投資專業意見。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.32</b> · 2027-01-02（建置 v1.1.32）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.33</b> · 2027-01-02（建置 v1.1.33）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
     </div>
   </section>
 
@@ -12471,7 +12491,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>下載與分享：</b>八字、紫微、合婚可下載PDF（列印視窗選「另存為PDF」，本機產生）；LINE分享只帶結論與官網連結，不自動帶出生年月日。</li>
         <li><b>先講清楚：</b>真 AI 聊天、會員帳號、雲端備份、管理後台、付費驗證都是規劃中、未推出；目前是本機規則式問答。未來完整版規劃一次性參考 NT$60、不用訂閱。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.32</b> · 2027-01-02（建置 v1.1.32）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.33</b> · 2027-01-02（建置 v1.1.33）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
     </div>
   </section>
 
@@ -12580,10 +12600,10 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
       <li><b>離線：</b>網站第一次打開需網路，載入後主要排盤在本機計算；關閉後離線重開看瀏覽器快取、不保證。App 本機功能可離線使用，分享與寄信仍需網路。</li>
       <li><b>解讀：</b>照傳統命理規則排盤、白話講傾向與時間窗；民俗文化與娛樂參考，不保證準確或改運，不取代醫療、法律與投資專業意見。</li>
       <li><b>支援：</b><a href="#feedback">建議事項／修改事項／問題回報</a> · <a href="mailto:n0928191276@gmail.com">寄 Email 給作者</a> · <a href="https://www.facebook.com/profile.php?id=61597921484209" target="_blank" rel="noopener">FB 粉專</a>。請不要傳身分證字號、銀行帳號、密碼或驗證碼。</li>
-      <li><b>版本：</b>網站版本 v1.1.32 · 2027-01-02（建置 v1.1.32）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
+      <li><b>版本：</b>網站版本 v1.1.33 · 2027-01-02（建置 v1.1.33）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
     </ul>
   </div>
-  <p>© 2027 Musi天命AI · 網站版本 v1.1.31 · 2027-01-02</p>
+  <p>© 2027 Musi天命AI · 網站版本 v1.1.33 · 2027-01-02</p>
 </footer>
 
 <script>
