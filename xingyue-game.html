@@ -444,7 +444,7 @@ body{padding-bottom:96px}
   <button type="button" class="xy-backGame" data-xyp="home">⬅️ 返回遊戲（星月本人）</button>
   <h3>📋 每日任務</h3>
   <div class="xy-card" id="xy-taskList"></div>
-  <div class="xy-card"><h3>🔥 連續登入獎勵</h3><p class="xy-note">第1天 10⭐、第3天 30⭐、第7天 100⭐。以本機日期計算。</p>
+  <div class="xy-card"><h3>🔥 連續登入獎勵</h3><p class="xy-note">七天一輪：第1天 5⭐、第2天 5⭐、第3天 8⭐、第4天 8⭐、第5天 12⭐、第6天 12⭐、第7天 30⭐。以本機日期計算，首頁簽到與遊戲共用同一份星星，星星可回首頁慢慢看解答小提示。</p>
   <button type="button" class="xy-btn alt" id="xy-claimStreak">領今日登入獎勵</button></div>
  </div>
 
@@ -853,7 +853,7 @@ function renderTasks(){
 $("xy-claimStreak").addEventListener("click",function(){
  if(S.claimed===today()){toast("今天登入獎勵領過了");return}
  S.claimed=today();
- var reward=S.streak>=7?100:S.streak>=3?30:10;
+ var reward=[5,5,8,8,12,12,30][((Math.max(1,S.streak)-1)%7)];
  S.stars+=reward;toast("連續登入 "+S.streak+" 天，+"+reward+"⭐");gainXP(10);render();
 });
 function spawnHearts(eat){
