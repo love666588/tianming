@@ -3446,7 +3446,8 @@ function trueSolarTime(y,m,d,hourSelect,lon,exact,tzOffset){
   var corrMin=lonMin+eot;
   var total=Math.round(clockMin+corrMin);
   var dt=new Date(Date.UTC(y,m-1,d)+total*60000);
-  return {y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate(),
+  var utcMs=Date.UTC(y,m-1,d)+(clockMin-tz*60)*60000; /* 出生絕對時刻：鐘錶時間減時區，節氣/起運/司令共用，真太陽時只定日界時柱 */
+  return {utcMs:utcMs,y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate(),
     hour:dt.getUTCHours(),minute:dt.getUTCMinutes(),clockMin:clockMin,
     lonMin:lonMin,eotMin:eot,corrMin:corrMin,tz:tz,stdLon:stdLon,exactUsed:exactUsed,lon:lon};
 }
@@ -3507,7 +3508,7 @@ function fmtMsTaipei(ms){
 function liangQian(q){var l=Math.floor(q/10),qq=q%10;return l===0?qq+'錢':(qq===0?l+'兩':l+'兩'+qq+'錢')}
 function baziProPanel(P,ts,y,m,d,hour,gender,age,unknownHour){
   var dayStem=P.day.stem;
-  var birthMs=Date.UTC(ts.y,ts.m-1,ts.d,ts.hour-8,ts.minute||0);
+  var birthMs=(ts&amp;&amp;ts.utcMs!==undefined)?ts.utcMs:Date.UTC(ts.y,ts.m-1,ts.d,ts.hour-8,ts.minute||0);
   var jieMs=jieMomentMs(birthMs,P.month.branch,false);
   var nextBranch=mod12(P.month.branch+1);
   var nextMs=jieMomentMs(birthMs,nextBranch,true);
@@ -3542,7 +3543,7 @@ function baziProPanel(P,ts,y,m,d,hour,gender,age,unknownHour){
   var wangXiang=ELS[me]+'旺、'+ELS[(me+1)%5]+'相、'+ELS[(me+4)%5]+'休、'+ELS[(me+3)%5]+'囚、'+ELS[(me+2)%5]+'死';
   var yangYear=P.year.stem%2===0;
   var forward=(yangYear&amp;&amp;gender==='男')||(!yangYear&amp;&amp;gender==='女');
-  var startAge=calcStartAge(ts.y,ts.m,ts.d,forward,ts.hour);
+  var startAge=calcStartAge(ts.y,ts.m,ts.d,forward,ts.hour,ts.utcMs);
   var xyStart=gender==='男'?2:8,xyDir=gender==='男'?1:-1,xyList=[];
   var xyEnd=10;
   for(var a2=1;a2<=xyEnd;a2++)xyList.push(a2+'歲'+gzName(((xyStart+xyDir*(a2-1))%60+60)%60));
@@ -3660,7 +3661,7 @@ function pillars(y,m,d,hour,opts){ /* opts.ziMode: late23（預設23時換日）
   /* 節氣換月、立春換年照太陽黃經算（立春315°起寅月，每30°換一節），
      比固定日期準：立春有時在2月3日晚上，固定2月4日就會排錯年柱月柱。
      出生時間只到時辰，節氣交界前後兩小時內出生的，月柱可能差一柱，先講清楚。 */
-  var lon=sunLongitude(astroJD(y,m,d,hour+((opts&amp;&amp;opts.minute)||0)/60,120));
+  var lon=(opts&amp;&amp;opts.utcMs!==undefined)?sunLongitude(opts.utcMs/86400000+2440587.5):sunLongitude(astroJD(y,m,d,hour+((opts&amp;&amp;opts.minute)||0)/60,120));
   var effYear=y;
   if(m<=2&amp;&amp;lon>=270&amp;&amp;lon<315)effYear=y-1;      /* 冬至後、立春前，還是上一年 */
   var yStem=((effYear-4)%10+10)%10, yBranch=((effYear-4)%12+12)%12;
@@ -3763,7 +3764,7 @@ $(&quot;go&quot;).addEventListener(&quot;click&quot;,function(){
   var _lon=+$(&quot;bazi-place&quot;).value;
   if(Math.abs(_lon-tzOffset*15)>30){err.textContent=&quot;出生地經度與時區不相符（差超過30度），這樣排會差很多小時。請把出生地和時區選成同一個地方再按開始算命。&quot;;err.classList.add(&quot;show&quot;);return}
   var ts=trueSolarTime(y,m,d,hour,_lon,$(&quot;bazi-exact-time&quot;).value,tzOffset);
-  var P=pillars(ts.y,ts.m,ts.d,ts.hour,{ziMode:ziMode,minute:ts.minute});
+  var P=pillars(ts.y,ts.m,ts.d,ts.hour,{ziMode:ziMode,minute:ts.minute,utcMs:ts.utcMs});
   var list=[[&quot;年柱&quot;,P.year],[&quot;月柱&quot;,P.month],[&quot;日柱&quot;,P.day],[&quot;時柱&quot;,P.hour]];
   var dayStem=P.day.stem, dayEl=STEM_EL[dayStem];
   myDayEl=dayEl;
@@ -3864,7 +3865,7 @@ $(&quot;go&quot;).addEventListener(&quot;click&quot;,function(){
   /* 一生大運：起運後每十年一柱，全部列到90歲以後那一柱 */
   var yangYear=P.year.stem%2===0;
   var forward=(yangYear&amp;&amp;gender===&quot;男&quot;)||(!yangYear&amp;&amp;gender===&quot;女&quot;);
-  var startAge=calcStartAge(ts.y,ts.m,ts.d,forward,ts.hour);
+  var startAge=calcStartAge(ts.y,ts.m,ts.d,forward,ts.hour,ts.utcMs);
   var DAYUN_TEND={&quot;正財&quot;:&quot;財運重穩定收入與存錢，感情重實際陪伴&quot;,&quot;偏財&quot;:&quot;財運機會多但起伏大，感情緣分較活絡&quot;,
     &quot;正官&quot;:&quot;事業重責任與升遷，感情較容易定下來&quot;,&quot;偏官&quot;:&quot;事業壓力與挑戰大，健康注意作息，忌衝動&quot;,
     &quot;正印&quot;:&quot;利學習、貴人與安穩，感情重被照顧&quot;,&quot;偏印&quot;:&quot;利專業研究與偏門機會，感情較需要獨處&quot;,
@@ -3978,10 +3979,10 @@ $(&quot;go&quot;).addEventListener(&quot;click&quot;,function(){
   r.scrollIntoView({behavior:&quot;auto&quot;,block:&quot;start&quot;});
 });
 
-function calcStartAge(y,m,d,forward,hour){
+function calcStartAge(y,m,d,forward,hour,utcMs){
   /* 起運：順行數到下一個節、逆行數到上一個節，三天折一年（一天四個月）。
      節氣時刻照太陽黃經算，不用固定日期；出生只到時辰，起運月數是約數。 */
-  var base=Date.UTC(y,m-1,d,(hour||12)-8),step=(forward?1:-1)*3600000,days=15;
+  var base=(utcMs!==undefined&amp;&amp;utcMs!==null)?utcMs:Date.UTC(y,m-1,d,(hour||12)-8),step=(forward?1:-1)*3600000,days=15;
   var prev=Math.floor(((sunLongitude(base/86400000+2440587.5)-315+360)%360)/30);
   for(var i=1;i<=24*45;i++){
     var t=new Date(base+step*i);
@@ -9750,6 +9751,31 @@ function tarotYesNoText(drawn,names){
     return &quot;先不要急著做，或再等等——答案牌「&quot;+names[0]+&quot;」&quot;+(a.rev?&quot;逆位&quot;:&quot;牌性偏阻&quot;)+&quot;，原因牌「&quot;+names[1]+&quot;」是卡住的地方，提醒牌「&quot;+names[2]+&quot;」先做到再決定。&quot;;
   return &quot;傾向可以往前一步——答案牌「&quot;+names[0]+&quot;」正位且牌性順，但原因牌「&quot;+names[1]+&quot;」和提醒牌「&quot;+names[2]+&quot;」要一起看，不要只看答案。&quot;;
 }
+
+function tarotRelationNote(spread,drawn,names){
+  var hard=[13,15,16,18,52,54,56,57,58,59,68];
+  function pts(d){return (d.rev?-1:1)+(hard.indexOf(d.idx)>-1?-1:0)+(d.idx<22?0.5:0)}
+  function nm(i){return &quot;「&quot;+names[i]+&quot;」&quot;}
+  if(spread===&quot;choice&quot;&amp;&amp;drawn.length>=3){
+    var a=pts(drawn[0]),b=pts(drawn[1]);
+    var lean=a===b?&quot;兩邊牌性接近，先看選擇提醒&quot;+nm(2)+&quot;再決定，不要只比牌名&quot;:(a>b?&quot;選項A&quot;+nm(0)+&quot;牌性較順（正逆位與牌性合看），傾向先選A，但仍要對照選擇提醒&quot;:&quot;選項B&quot;+nm(1)+&quot;牌性較順（正逆位與牌性合看），傾向先選B，但仍要對照選擇提醒&quot;);
+    return &quot;二選一串聯：A&quot;+nm(0)+(drawn[0].rev?&quot;逆位，阻力或內在卡點較多&quot;:&quot;正位，推進較順&quot;)+&quot;；B&quot;+nm(1)+(drawn[1].rev?&quot;逆位，阻力或內在卡點較多&quot;:&quot;正位，推進較順&quot;)+&quot;。&quot;+lean+&quot;；選擇提醒&quot;+nm(2)+&quot;是做決定前先做到的那件事。&quot;;
+  }
+  if(spread===&quot;love&quot;&amp;&amp;drawn.length>=3){
+    var same=(drawn[0].rev===drawn[1].rev);
+    return &quot;感情串聯：你的心&quot;+nm(0)+&quot;對上對方的心&quot;+nm(1)+&quot;，&quot;+(same?&quot;兩邊正逆位同向，節奏較接近&quot;:&quot;一邊正位一邊逆位，感受節奏不同步，先講清楚不要猜&quot;)+&quot;；關係走向&quot;+nm(2)+(drawn[2].rev?&quot;逆位，先處理卡住處再談下一步&quot;:&quot;正位，照走向牌建議往前一步&quot;)+&quot;。&quot;;
+  }
+  if(spread===&quot;celtic&quot;&amp;&amp;drawn.length>=10){
+    return &quot;凱爾特十字串聯：現況&quot;+nm(0)+&quot;與挑戰&quot;+nm(1)+&quot;先看卡在哪；根源&quot;+nm(2)+&quot;對目標&quot;+nm(4)+&quot;看想要的與根源是否一致；過去&quot;+nm(3)+&quot;到近未來&quot;+nm(5)+&quot;看趨勢；自己&quot;+nm(6)+&quot;對環境&quot;+nm(7)+&quot;看你與外在誰較吃力；希望與恐懼&quot;+nm(8)+&quot;對結果&quot;+nm(9)+&quot;看期待落差，結果牌是照目前走法的傾向，不是保證。&quot;;
+  }
+  if(spread===&quot;cross&quot;&amp;&amp;drawn.length>=5){
+    return &quot;十字串聯：現況&quot;+nm(0)+&quot;、挑戰&quot;+nm(1)+&quot;先分清問題與阻力；過去&quot;+nm(2)+&quot;到未來&quot;+nm(3)+&quot;看趨勢；建議&quot;+nm(4)+&quot;是下一步先做的事。&quot;;
+  }
+  if(spread===&quot;three&quot;&amp;&amp;drawn.length>=3){
+    return &quot;三張串聯：過去&quot;+nm(0)+&quot;影響現在&quot;+nm(1)+&quot;，未來&quot;+nm(2)+(drawn[2].rev?&quot;逆位，先處理現在的卡點&quot;:&quot;正位，照現在方向推進&quot;)+&quot;。&quot;;
+  }
+  return &quot;&quot;;
+}
 function finishTarot(drawn){
   divBusy=false;tarotPhase=&quot;done&quot;;clearTarotState();
   var btn=$(&quot;div-draw&quot;);btn.disabled=false;
@@ -9770,10 +9796,10 @@ function finishTarot(drawn){
   var sp=tarotSpreadInfo(),coreIdx=Math.min(sp.core,drawn.length-1),lastIdx=drawn.length-1;
   $(&quot;div-verdict&quot;).innerHTML=&quot;<b>基本解牌（&quot;+sp.name+&quot;）：</b>上面每張牌已寫這張的意思，這裡只串起來看：&quot;+
     drawn.map(function(d,i){
-      var role=i===coreIdx?&quot;這是整組的關鍵，先看這張的提醒&quot;:(i===lastIdx&amp;&amp;drawn.length>1?&quot;這是下一步，照這張的方向做&quot;:&quot;這張補看背景與過程&quot;);
+      var role=i===coreIdx?&quot;這是整組的關鍵，先看這張的提醒&quot;:(i===lastIdx&amp;&amp;drawn.length>1?&quot;這是下一步，照這張的方向做&quot;:({choice:i===0?&quot;這是選項A，先看這條路的順逆&quot;:i===1?&quot;這是選項B，跟A對照看&quot;:&quot;這是選擇提醒&quot;,love:i===0?&quot;這是你的心&quot;:i===1?&quot;這是對方的心&quot;:&quot;這是關係走向&quot;,celtic:&quot;照凱爾特十字位置看這張&quot;,cross:&quot;照十字位置看這張&quot;}[tarotSnap.spread]||&quot;這張補看背景與過程&quot;));
       return &quot;<br>&quot;+DIV_POS[i]+&quot;「&quot;+names[i]+&quot;」（&quot;+d.card[2]+&quot;）——&quot;+role+&quot;。&quot;;
     }).join(&quot;&quot;)+
-    (tarotSnap.spread===&quot;yesno&quot;?&quot;<br><b>答案傾向：</b>&quot;+tarotYesNoText(drawn,names):&quot;&quot;)+
+    (tarotSnap.spread===&quot;yesno&quot;?&quot;<br><b>答案傾向：</b>&quot;+tarotYesNoText(drawn,names):&quot;&quot;)+(tarotRelationNote(tarotSnap.spread,drawn,names)?&quot;<br><b>牌陣串聯：</b>&quot;+tarotRelationNote(tarotSnap.spread,drawn,names):&quot;&quot;)+
     &quot;<br><b>整組看：</b>&quot;+tarotGroupNote(drawn)+
     &quot;<br><b>下一步：</b>&quot;+drawn[lastIdx].card[8];
   divLast={mode:&quot;tarot&quot;,topic:topicName,q:q,names:names,
@@ -9803,7 +9829,7 @@ function finishTarot(drawn){
   r.scrollIntoView({behavior:&quot;auto&quot;,block:&quot;start&quot;});
 }
 window.__pro2={pillars:pillars,baziAuxPillars:baziAuxPillars,changshengOf:changshengOf,trueSolarTime:trueSolarTime,ziweiChart:ziweiChart,natalChart:natalChart,aspectOf:aspectOf,planetLongitude:planetLongitude,astroJD:astroJD,STEMS:STEMS,BRANCHES:BRANCHES,SIGNS:SIGNS,ZW_PALACES:ZW_PALACES,ZW_SIHUA:ZW_SIHUA,lunarOf:lunarOf};
-window.__tarotState=function(){return {phase:tarotPhase,picks:tarotPicks.length,deck:tarotDeck.length,spread:tarotSpread,positions:DIV_POS.slice()}};
+window.__tarotRelationNote=tarotRelationNote;window.__tarotState=function(){return {phase:tarotPhase,picks:tarotPicks.length,deck:tarotDeck.length,spread:tarotSpread,positions:DIV_POS.slice()}};
 function setCoinFace(i,val){
   var coin=$(&quot;coin-&quot;+i),label=$(&quot;coin-label-&quot;+i);
   if(!coin)return;
@@ -9917,8 +9943,10 @@ function doDivDraw(){ /* 文王卦專用；塔羅走洗牌＋扇形選牌 */
       $(&quot;div-who&quot;).innerHTML=&quot;你問的是<b>&quot;+topicName+&quot;</b>：「&quot;+escapeHtml(q)+&quot;」&quot;+
         &quot;<br>起卦時間：&quot;+tp.date.getFullYear()+&quot;年&quot;+(tp.date.getMonth()+1)+&quot;月&quot;+tp.date.getDate()+&quot;日，月建<b>&quot;+monthBranchName+&quot;</b>、日辰<b>&quot;+dayName+&quot;</b>，旬空<b>&quot;+kw.join(&quot;、&quot;)+&quot;</b>&quot;+
         (firstFree?&quot;<br><b>第一次免費、之後一直免費測試基本解卦</b>&quot;:&quot;&quot;);
-      /* 用神：財運看妻財、工作看官鬼、感情妻財官鬼合看 */
-      var yongQins={love:[&quot;妻財&quot;,&quot;官鬼&quot;],money:[&quot;妻財&quot;],work:[&quot;官鬼&quot;],lost:[&quot;妻財&quot;]}[divTopic];
+      /* 用神：財運看妻財、工作看官鬼、感情照性別分取（男妻財、女官鬼），另一爻另段對照，不合池挑最強 */
+      var askGender=(typeof chatCtx!==&quot;undefined&quot;&amp;&amp;chatCtx&amp;&amp;chatCtx.gender)?chatCtx.gender:gender;
+      var loveMainQin=askGender===&quot;女&quot;?&quot;官鬼&quot;:&quot;妻財&quot;,loveOtherQin=askGender===&quot;女&quot;?&quot;妻財&quot;:&quot;官鬼&quot;;
+      var yongQins={love:[loveMainQin],money:[&quot;妻財&quot;],work:[&quot;官鬼&quot;],lost:[&quot;妻財&quot;]}[divTopic];
       var yongRows=rows.filter(function(r){return yongQins.indexOf(r.qin)>-1});
       var yongMain0=pickYongRow(rows,yongQins,BRANCHES[P.month.branch],BRANCHES[P.day.branch],kongWang(P.day.idx));
       var shiRow=rows[pal.shi],yingRow=rows[pal.ying];
@@ -9956,8 +9984,12 @@ function doDivDraw(){ /* 文王卦專用；塔羅走洗牌＋扇形選牌 */
       var yongText=yongRows.length?
         &quot;用神看<b>&quot;+yongQins.join(&quot;、&quot;)+&quot;</b>（&quot;+yongQins.map(function(x){return QIN_MEAN[x]}).join(&quot;；&quot;)+&quot;），在&quot;+
         yongRows.map(function(r){return GUA_LINE_NAMES[r.i]+&quot;（&quot;+r.qin+r.stem+r.branch+r.el+(r.shi?&quot;，持世&quot;:&quot;&quot;)+(r.ying?&quot;，臨應&quot;:&quot;&quot;)+(r.moving?&quot;，發動&quot;:&quot;&quot;)+(kw.indexOf(r.branch)>-1?&quot;，逢空亡&quot;:&quot;&quot;)+&quot;）&quot;}).join(&quot;、&quot;)+&quot;。&quot;+
-        &quot;主要用神取&quot;+GUA_LINE_NAMES[yongMain0.i]+yongMain0.qin+yongMain0.stem+yongMain0.branch+yongMain0.el+&quot;（旺衰較強者）&quot;+(divTopic===&quot;love&quot;?&quot;；感情通例男問看妻財、女問看官鬼，這裡兩者合看，請對照自己的身分看對應那一爻&quot;:&quot;&quot;)+&quot;。月建&quot;+monthBranchName+&quot;對它&quot;+({&quot;生&quot;:&quot;生扶它&quot;,&quot;剋&quot;:&quot;來剋它&quot;,&quot;同&quot;:&quot;與它同氣&quot;,&quot;被生&quot;:&quot;被它所生（洩氣）&quot;,&quot;被剋&quot;:&quot;被它所剋&quot;}[elRel(BRANCH_EL_NAME[monthBranchName],yongMain0.el)])+&quot;，日辰&quot;+dayName+&quot;對它&quot;+({&quot;生&quot;:&quot;生扶它&quot;,&quot;剋&quot;:&quot;來剋它&quot;,&quot;同&quot;:&quot;與它同氣&quot;,&quot;被生&quot;:&quot;被它所生（洩氣）&quot;,&quot;被剋&quot;:&quot;被它所剋&quot;}[elRel(BRANCH_EL_NAME[BRANCHES[P.day.branch]],yongMain0.el)])+&quot;，生扶多就旺、剋多就弱。&quot;:
+        &quot;主要用神取&quot;+GUA_LINE_NAMES[yongMain0.i]+yongMain0.qin+yongMain0.stem+yongMain0.branch+yongMain0.el+&quot;（旺衰較強者）&quot;+(divTopic===&quot;love&quot;?&quot;（照目前性別設定&quot;+askGender+&quot;分取，男看妻財、女看官鬼；性別設定不對請先在八字區改）&quot;:&quot;&quot;)+&quot;。月建&quot;+monthBranchName+&quot;對它&quot;+({&quot;生&quot;:&quot;生扶它&quot;,&quot;剋&quot;:&quot;來剋它&quot;,&quot;同&quot;:&quot;與它同氣&quot;,&quot;被生&quot;:&quot;被它所生（洩氣）&quot;,&quot;被剋&quot;:&quot;被它所剋&quot;}[elRel(BRANCH_EL_NAME[monthBranchName],yongMain0.el)])+&quot;，日辰&quot;+dayName+&quot;對它&quot;+({&quot;生&quot;:&quot;生扶它&quot;,&quot;剋&quot;:&quot;來剋它&quot;,&quot;同&quot;:&quot;與它同氣&quot;,&quot;被生&quot;:&quot;被它所生（洩氣）&quot;,&quot;被剋&quot;:&quot;被它所剋&quot;}[elRel(BRANCH_EL_NAME[BRANCHES[P.day.branch]],yongMain0.el)])+&quot;，生扶多就旺、剋多就弱。&quot;:
         fuText;
+      if(divTopic===&quot;love&quot;){
+        var otherRow=pickYongRow(rows,[loveOtherQin],monthBranchName,BRANCHES[P.day.branch],kw);
+        yongText+=&quot;<br><b>感情對照爻（&quot;+loveOtherQin+&quot;）：</b>&quot;+(otherRow?GUA_LINE_NAMES[otherRow.i]+otherRow.qin+otherRow.stem+otherRow.branch+otherRow.el+&quot;，應期：&quot;+yingQiReading(otherRow,monthBranchName,BRANCHES[P.day.branch],kw,false):&quot;不上卦，看伏神與世應&quot;)+&quot;。主要用神應期：&quot;+(yongMain0?yingQiReading(yongMain0,monthBranchName,BRANCHES[P.day.branch],kw,false):&quot;用神不上卦，照伏神應期看&quot;)+&quot;。分數與主要應期只照&quot;+loveMainQin+&quot;算，不拿兩爻合池挑最強。&quot;;
+      }
       /* 六爻排盤表（上爻到初爻） */
       var tableHtml='<div class=&quot;liuyao&quot;><div class=&quot;liuyao-head&quot;><span>爻位</span><span>六神</span><span style=&quot;text-align:left&quot;>六親 · 納甲</span><span>爻象</span><span>世應動</span></div>'+
         rows.slice().reverse().map(function(r){
@@ -12030,7 +12062,7 @@ function v11Pdf(title,resultId,btn,statusId){
  var doc=&quot;<!doctype html><html lang=\&quot;zh-Hant\&quot;><head><meta charset=\&quot;utf-8\&quot;><title>&quot;+escapeHtml(title)+&quot;</title>&quot;+
   &quot;<style>body{font-family:'PingFang TC','Microsoft JhengHei',sans-serif;color:#221a4a;line-height:1.8;padding:32px}h1{font-size:24px}pre{white-space:pre-wrap;font:inherit}.note{color:#554a78;border:1px dashed #c9971c;padding:10px 14px;border-radius:12px}@media print{.note{display:none}}</style></head><body>&quot;+
   &quot;<h1>&quot;+escapeHtml(title)+&quot;</h1><p class=\&quot;note\&quot;>這是本機產生的報告，沒有上傳。在列印視窗選「另存為PDF」即可下載；手機選分享／列印再存成PDF。</p>&quot;+
-  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.33 · 2027-01-02 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
+  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.34 · 2027-01-02 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
  w.document.open();w.document.write(doc);w.document.close();w.focus();
  if(status)status.textContent=&quot;已開列印視窗，請選「另存為PDF」下載。&quot;;
  setTimeout(function(){try{w.print()}catch(e){}},350);
@@ -12475,7 +12507,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>星座：</b>太陽月亮上升與行星位置用天文近似公式，靠近星座交界時請以專業星曆為準。</li>
         <li>全部解讀都是民俗文化與娛樂參考、傾向與時間窗參考，<b>不保證</b>結果，不取代醫療、法律與投資專業意見。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.33</b> · 2027-01-02（建置 v1.1.33）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.34</b> · 2027-01-02（建置 v1.1.34）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
     </div>
   </section>
 
@@ -12491,7 +12523,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>下載與分享：</b>八字、紫微、合婚可下載PDF（列印視窗選「另存為PDF」，本機產生）；LINE分享只帶結論與官網連結，不自動帶出生年月日。</li>
         <li><b>先講清楚：</b>真 AI 聊天、會員帳號、雲端備份、管理後台、付費驗證都是規劃中、未推出；目前是本機規則式問答。未來完整版規劃一次性參考 NT$60、不用訂閱。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.33</b> · 2027-01-02（建置 v1.1.33）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.34</b> · 2027-01-02（建置 v1.1.34）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
     </div>
   </section>
 
@@ -12600,10 +12632,10 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
       <li><b>離線：</b>網站第一次打開需網路，載入後主要排盤在本機計算；關閉後離線重開看瀏覽器快取、不保證。App 本機功能可離線使用，分享與寄信仍需網路。</li>
       <li><b>解讀：</b>照傳統命理規則排盤、白話講傾向與時間窗；民俗文化與娛樂參考，不保證準確或改運，不取代醫療、法律與投資專業意見。</li>
       <li><b>支援：</b><a href="#feedback">建議事項／修改事項／問題回報</a> · <a href="mailto:n0928191276@gmail.com">寄 Email 給作者</a> · <a href="https://www.facebook.com/profile.php?id=61597921484209" target="_blank" rel="noopener">FB 粉專</a>。請不要傳身分證字號、銀行帳號、密碼或驗證碼。</li>
-      <li><b>版本：</b>網站版本 v1.1.33 · 2027-01-02（建置 v1.1.33）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
+      <li><b>版本：</b>網站版本 v1.1.34 · 2027-01-02（建置 v1.1.34）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
     </ul>
   </div>
-  <p>© 2027 Musi天命AI · 網站版本 v1.1.33 · 2027-01-02</p>
+  <p>© 2027 Musi天命AI · 網站版本 v1.1.34 · 2027-01-02</p>
 </footer>
 
 <script>
