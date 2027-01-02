@@ -1697,7 +1697,7 @@
   <!-- ===== 命盤庫：存很多人的生日，選一個自動帶入 ===== -->
   <section class=&quot;card&quot; id=&quot;profiles&quot;>
     <h2>命盤數據管理 · 一個人一筆<span class=&quot;seal&quot;>免費</span></h2>
-    <p class=&quot;sub&quot;>一人一筆，資料收在裡面，點名字才打開看。點開後按「用這個人算」，會自動帶入，不用重打生日。</p>
+    <p class=&quot;sub&quot;>一人一筆，資料收在裡面。點名字就直接在這裡顯示完整命盤結果，不用跳出去、不用重新按計算，也不用重打生日。</p>
     <div class=&quot;profile-note&quot;><b>先講清楚：</b>命盤只存在<b>這支手機的 App 本機儲存</b>，不會上傳，也沒有帳號雲端同步；刪除 App 或清除 App 資料就會消失。換手機前，請先用下面的「匯出備份／匯入備份」自己保管備份檔。<br><b>共用手機／瀏覽器提醒：</b>命盤資料存在這台裝置的瀏覽器裡，如果手機或瀏覽器跟別人共用，別人打開這個網站／App 就可能看到命盤庫裡的姓名、生日等資料；共用裝置請不要存，或用完按下面「刪除全部個人資料」清掉。<br><b>匯出備份檔提醒：</b>備份檔含姓名／暱稱、生日、出生時間等個人資料，自己保管好，不要亂傳給別人、不要公開貼到社群。</div>
     <div class=&quot;profile-status&quot; id=&quot;profile-status&quot; aria-live=&quot;polite&quot;></div>
 
@@ -1707,6 +1707,13 @@
     </div>
 
     <div class=&quot;profile-list&quot; id=&quot;profile-list&quot; aria-live=&quot;polite&quot;></div>
+    <div id=&quot;profile-result&quot; hidden style=&quot;margin-top:14px&quot;>
+      <button type=&quot;button&quot; class=&quot;ghost-btn&quot; id=&quot;profile-result-back&quot;>⬅️ 返回命盤庫列表</button>
+      <h3 id=&quot;profile-result-title&quot; style=&quot;margin:12px 0 4px&quot;></h3>
+      <p class=&quot;sub&quot; style=&quot;margin:0 0 8px&quot;>這是從命盤庫直接算好的完整結果，不用跳出去、不用重新按計算。看完按返回就回到列表。</p>
+      <div id=&quot;profile-result-slot&quot;></div>
+      <button type=&quot;button&quot; class=&quot;ghost-btn&quot; id=&quot;profile-result-back2&quot;>⬅️ 返回命盤庫列表</button>
+    </div>
     <div class=&quot;profile-toolbar&quot;>
       <span class=&quot;profile-count&quot; id=&quot;profile-count&quot;>共 0 筆</span>
       <button type=&quot;button&quot; class=&quot;profile-add-round&quot; id=&quot;profile-add-round&quot; aria-label=&quot;新增一個人&quot;>＋</button>
@@ -11313,7 +11320,7 @@ function profileChartLabel(p){
     var a=p.birth.split(&quot;-&quot;),P=pillars(+a[0],+a[1],+a[2],+profileHourValue(p));
     var four=[P.year,P.month,P.day,P.hour].map(function(x){return STEMS[x.stem]+BRANCHES[x.branch]}).join(&quot; &quot;);
     return &quot;免費查盤：&quot;+four+&quot;（年 月 日 時）· 日主&quot;+STEMS[P.day.stem]+ELS[STEM_EL[P.day.stem]]+&quot; · 屬&quot;+ZODIAC[P.year.branch]+(p.hour===&quot;unknown&quot;?&quot; · 時辰未知，時柱估算&quot;:&quot;&quot;);
-  }catch(e){return &quot;免費查盤：點「用這個人算」看四柱&quot;}
+  }catch(e){return &quot;免費查盤：點名字直接看完整結果&quot;}
 }
 function profileRender(){
   var q=($(&quot;profile-search&quot;).value||&quot;&quot;).trim();
@@ -11340,7 +11347,7 @@ function profileRender(){
         html+='<div class=&quot;profile-detail&quot;><div class=&quot;profile-meta&quot;>'+profileRowLabel(p)+'</div>'+
         '<div class=&quot;profile-chart&quot;>'+profileChartLabel(p)+'</div>'+
         '<div class=&quot;profile-btns&quot;>'+
-        '<button type=&quot;button&quot; class=&quot;use&quot; data-act=&quot;use&quot; data-id=&quot;'+escapeHtml(p.id)+'&quot;>用這個人算</button>'+
+        '<button type=&quot;button&quot; class=&quot;use&quot; data-act=&quot;use&quot; data-id=&quot;'+escapeHtml(p.id)+'&quot;>📿 直接看命盤結果</button>'+
         '<button type=&quot;button&quot; data-act=&quot;edit&quot; data-id=&quot;'+escapeHtml(p.id)+'&quot;>修改</button>'+
         (isDefault
           ?'<button type=&quot;button&quot; data-act=&quot;use&quot; data-id=&quot;'+escapeHtml(p.id)+'&quot;>已是預設</button>'
@@ -11532,17 +11539,56 @@ $(&quot;profile-form&quot;).addEventListener(&quot;submit&quot;,function(e){
     profileStatus(&quot;「&quot;+name+&quot;」存好了，只留一筆，已經帶入各功能。要存家人朋友，再按「＋ 新增一個人」。&quot;);
   }
 });
+/* v1.1.40 命盤庫點開直接出結果：原地顯示完整八字結果，不跳頁、不重按計算；舊存檔只有生日也自動算 */
+var profileResultHome=null;
+function profileHideResult(){
+  var res=$(&quot;result&quot;),panel=$(&quot;profile-result&quot;);
+  if(res&&profileResultHome&&res.parentNode!==profileResultHome.parent){
+    profileResultHome.parent.insertBefore(res,profileResultHome.next);
+  }
+  if(panel)panel.hidden=true;
+}
+function profileShowResult(p){
+  if(!p)return;
+  profileApply(p,true);
+  var nc=$(&quot;name-check-input&quot;),nb=$(&quot;name-check-birth&quot;);
+  if(nc)nc.value=p.name; if(nb)nb.value=p.birth;
+  var go=$(&quot;go&quot;); if(go)go.click();
+  var res=$(&quot;result&quot;),panel=$(&quot;profile-result&quot;),slot=$(&quot;profile-result-slot&quot;);
+  if(!res||!panel||!slot)return;
+  if(!profileResultHome)profileResultHome={parent:res.parentNode,next:res.nextSibling};
+  slot.appendChild(res);
+  $(&quot;profile-result-title&quot;).textContent=&quot;📿 &quot;+p.name+&quot; 的命盤結果&quot;;
+  panel.hidden=false;
+  profileStatus(&quot;「&quot;+p.name+&quot;」的完整命盤結果在下面直接顯示了，不用跳出去、不用重新計算。&quot;);
+  panel.scrollIntoView({behavior:&quot;auto&quot;,block:&quot;start&quot;});
+}
+function profileBackToList(){
+  profileHideResult();
+  var list=$(&quot;profile-list&quot;);
+  if(list)list.scrollIntoView({behavior:&quot;auto&quot;,block:&quot;start&quot;});
+}
+[&quot;profile-result-back&quot;,&quot;profile-result-back2&quot;].forEach(function(id){
+  var b=$(id); if(b)b.addEventListener(&quot;click&quot;,profileBackToList);
+});
+document.addEventListener(&quot;click&quot;,function(e){
+  var t=e.target.closest?e.target.closest(&quot;[data-page]&quot;):null;
+  if(t&&t.getAttribute(&quot;data-page&quot;)!==&quot;profiles&quot;)profileHideResult();
+});
 $(&quot;profile-list&quot;).addEventListener(&quot;click&quot;,function(e){
   var b=e.target.closest(&quot;button[data-act]&quot;);if(!b)return;
   var p=profileById(b.dataset.id);if(!p)return;
   var act=b.dataset.act;
   if(act!==&quot;delete&quot;)profileDeleteArmedId=&quot;&quot;;
   if(act===&quot;toggle&quot;){
-    profileExpandedId=profileExpandedId===p.id?&quot;&quot;:p.id;
+    var opening=profileExpandedId!==p.id;
+    profileExpandedId=opening?p.id:&quot;&quot;;
     profileRender();
+    if(opening&&!(typeof profileBatchMode!==&quot;undefined&quot;&&profileBatchMode))profileShowResult(p);
+    else if(!opening)profileHideResult();
   }else if(act===&quot;use&quot;){
-    profileApply(p);
-    $(&quot;bazi&quot;).scrollIntoView({behavior:&quot;auto&quot;,block:&quot;start&quot;});
+    profileExpandedId=p.id;profileRender();
+    profileShowResult(p);
   }else if(act===&quot;edit&quot;){
     profileOpenForm(p);
     $(&quot;profile-form&quot;).scrollIntoView({behavior:&quot;auto&quot;,block:&quot;start&quot;});
@@ -11559,6 +11605,7 @@ $(&quot;profile-list&quot;).addEventListener(&quot;click&quot;,function(e){
       return;
     }
     profileDeleteArmedId=&quot;&quot;;
+    profileHideResult();
     if(profileExpandedId===p.id)profileExpandedId=&quot;&quot;;
     var wasActive=profileState.activeId===p.id,wasDefault=profileState.defaultId===p.id;
     var wasA=profileState.matchAId===p.id,wasB=profileState.matchBId===p.id;
@@ -11596,8 +11643,14 @@ Array.prototype.forEach.call(document.querySelectorAll(&quot;.profile-picker&quo
       profileApply(p,true);
       profileStatus(&quot;合八字第一個人選好「&quot;+p.name+&quot;」了，各功能也一起帶入這張命盤。第二個人在下面那格選。&quot;);
     }else{
-      profileApply(p);
+      profileApply(p,true);
+      var goMap={bazi:&quot;go&quot;,ziwei:&quot;zw-go&quot;,zodiac:&quot;zo-go&quot;,crystal:&quot;crystal-go&quot;};
+      var gid=goMap[target];
+      if(gid&&$(gid))$(gid).click();
+      profileStatus(&quot;已經帶入「&quot;+p.name+&quot;」並直接算好結果了，不用再按計算。&quot;);
     }
+    if((target===&quot;match-a&quot;||target===&quot;match-b&quot;)&&$(&quot;a-birth&quot;).value&&$(&quot;b-birth&quot;).value)$(&quot;match-go&quot;).click();
+    if((target===&quot;wedding-a&quot;||target===&quot;wedding-b&quot;)&&$(&quot;wa-birth&quot;).value&&$(&quot;wb-birth&quot;).value)$(&quot;wed-go&quot;).click();
   });
 });
 $(&quot;profile-export&quot;).addEventListener(&quot;click&quot;,function(){
@@ -12066,7 +12119,7 @@ function v11Pdf(title,resultId,btn,statusId){
  var doc=&quot;<!doctype html><html lang=\&quot;zh-Hant\&quot;><head><meta charset=\&quot;utf-8\&quot;><title>&quot;+escapeHtml(title)+&quot;</title>&quot;+
   &quot;<style>body{font-family:'PingFang TC','Microsoft JhengHei',sans-serif;color:#221a4a;line-height:1.8;padding:32px}h1{font-size:24px}pre{white-space:pre-wrap;font:inherit}.note{color:#554a78;border:1px dashed #c9971c;padding:10px 14px;border-radius:12px}@media print{.note{display:none}}</style></head><body>&quot;+
   &quot;<h1>&quot;+escapeHtml(title)+&quot;</h1><p class=\&quot;note\&quot;>這是本機產生的報告，沒有上傳。在列印視窗選「另存為PDF」即可下載；手機選分享／列印再存成PDF。</p>&quot;+
-  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.39 · 2027-01-02 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
+  &quot;<pre>&quot;+escapeHtml(text)+&quot;</pre><p>Musi天命AI v1.1.40 · 2027-01-02 · https://love666588.github.io/tianming/ · 命理為民俗文化與娛樂參考，不保證結果。</p></body></html>&quot;;
  w.document.open();w.document.write(doc);w.document.close();w.focus();
  if(status)status.textContent=&quot;已開列印視窗，請選「另存為PDF」下載。&quot;;
  setTimeout(function(){try{w.print()}catch(e){}},350);
@@ -12513,7 +12566,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>星座：</b>太陽月亮上升與行星位置用天文近似公式，靠近星座交界時請以專業星曆為準。</li>
         <li>全部解讀都是民俗文化與娛樂參考、傾向與時間窗參考，<b>不保證</b>結果，不取代醫療、法律與投資專業意見。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.39</b> · 2027-01-02（建置 v1.1.39）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.40</b> · 2027-01-02（建置 v1.1.40）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
     </div>
   </section>
 
@@ -12529,7 +12582,7 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
         <li><b>下載與分享：</b>八字、紫微、合婚可下載PDF（列印視窗選「另存為PDF」，本機產生）；LINE分享只帶結論與官網連結，不自動帶出生年月日。</li>
         <li><b>先講清楚：</b>真 AI 聊天、會員帳號、雲端備份、管理後台、付費驗證都是規劃中、未推出；目前是本機規則式問答。未來完整版規劃一次性參考 NT$60、不用訂閱。</li>
       </ul>
-      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.39</b> · 2027-01-02（建置 v1.1.39）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
+      <p class="sub" style="margin:8px 0 0">網站版本：<b>v1.1.40</b> · 2027-01-02（建置 v1.1.40）網站版只做算命（八字、紫微、塔羅、文王卦、合婚、姓名學等），星月塔羅遊戲只放 App 打包版，網站不放遊戲。</p>
     </div>
   </section>
 
@@ -12638,10 +12691,10 @@ chatAdd(&quot;ai&quot;,profileWelcomeText());
       <li><b>離線：</b>網站第一次打開需網路，載入後主要排盤在本機計算；關閉後離線重開看瀏覽器快取、不保證。App 本機功能可離線使用，分享與寄信仍需網路。</li>
       <li><b>解讀：</b>照傳統命理規則排盤、白話講傾向與時間窗；民俗文化與娛樂參考，不保證準確或改運，不取代醫療、法律與投資專業意見。</li>
       <li><b>支援：</b><a href="#feedback">建議事項／修改事項／問題回報</a> · <a href="mailto:n0928191276@gmail.com">寄 Email 給作者</a> · <a href="https://www.facebook.com/profile.php?id=61597921484209" target="_blank" rel="noopener">FB 粉專</a>。請不要傳身分證字號、銀行帳號、密碼或驗證碼。</li>
-      <li><b>版本：</b>網站版本 v1.1.39 · 2027-01-02（建置 v1.1.39）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
+      <li><b>版本：</b>網站版本 v1.1.40 · 2027-01-02（建置 v1.1.40）· <a href="https://love666588.github.io/tianming/">https://love666588.github.io/tianming/</a></li>
     </ul>
   </div>
-  <p>© 2027 Musi天命AI · 網站版本 v1.1.39 · 2027-01-02</p>
+  <p>© 2027 Musi天命AI · 網站版本 v1.1.40 · 2027-01-02</p>
 </footer>
 
 <script>
